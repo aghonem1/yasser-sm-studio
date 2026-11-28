@@ -399,6 +399,52 @@
     "2026-11-28_my-prayer_phrase-03-alhamdulillah_9x16_v1_cover.jpg"
    ],
    "version": "v1 (kit v2)"
+  },
+  {
+   "track": "A",
+   "n": 11,
+   "word": "فَسَاد",
+   "slug": "fasad",
+   "date": "2026-11-29",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.6 p.54–55 (Righteousness and Corruption: removed from its sound condition; water; religion misused to spread hatred) + p.59–60 (Can Extremism Be Righteous?, 2:11–12; the most dangerous corruption; every warning treated as an attack; not what we call our actions but what they bring)",
+   "verses": [
+    "2:11",
+    "2:12"
+   ],
+   "duration_s": 68.3,
+   "short_cut_s": 18.3,
+   "hook": "Sure you're only doing good? The Qur'an warns: maybe not.",
+   "hook_onscreen": "SURE YOU'RE ONLY / DOING GOOD? → MAYBE NOT.",
+   "hook_type": "real-life question",
+   "hook_score": 100.0,
+   "hook_score_start": 48.6,
+   "test": "first-3-seconds (ep08–11, last episode of the test): hook spoken from 0.03 s, Arabic word on frame 1, the GOOD tag swinging and a check drawing from frame 1, no branding animation before the hook (hook wording is a real-life question per the task brief)",
+   "end_question": "When someone warns you, what do you hear first: an attack, or a correction? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b0b5eff5551820f7b37e98b",
+    "episode_tt_yt": "6b0b5f171c20a341c614573e",
+    "short_tt_yt": "6b0b5f221c20a341c614577b"
+   },
+   "dm_automation_ids": [
+    "6b0b5f0ad8bc97be2327f128",
+    "6b0b5f0b1f626be638c0b7b1"
+   ],
+   "dm_target": "All reflections (https://yasserfares.com/reflections/): no published reflection on corruption or extremism yet (mirror of 28 Nov: The Mirror has kufr, judging hearts, duty to make others believe)",
+   "scheduled_for": {
+    "episode": "2026-11-29T19:00:00+08:00",
+    "short_cut": "2026-11-29T21:30:00+08:00"
+   },
+   "files": [
+    "2026-11-29_the-mirror_one-word-11-fasad_9x16_v1.mp4 / _v1_cover.jpg",
+    "2026-11-29_the-mirror_one-word-11-fasad_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg"
+   ],
+   "short_cut": "0.00–4.60 s (hook + MAYBE NOT stamp) + 39.49–49.05 s (most dangerous: harm believed good; every warning feels like an attack; the door to correction closes) + 64.15 s–end (follow line + end card); no verse",
+   "short_ig": "not posted: RUNBOOK (27 Nov) Instagram Trial Reels need 1,000+ followers and learnings rule 1 keeps IG at one reel a day",
+   "check": "whisper-ar hears فصاد/فساد on the original fasād (ṣ/s confusion); the single-word re-take (ar, 0.85) was worse (فاستد/فصيد) and was not spliced. Mix -14.0 LUFS, true peak -1.0 dB (short -13.8 / -2.4); music -240 dB in the verse window 25.21–37.93 s; parakeet transcribes every line of the final mix and of the short.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)"
   }
  ]
 }

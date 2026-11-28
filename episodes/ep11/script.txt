@@ -1,0 +1,13 @@
+One Word · 11 · فَسَاد (fasād) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 29 Nov 2026 SGT)
+Sources: The Mirror Ch.6 "Be People Who Bring Good": p.54–55 "Righteousness and Corruption" ("Corruption occurs when something is removed from
+its sound and beneficial condition until it no longer fulfils its purpose or begins to cause harm. Water becomes corrupted when it can no longer
+be safely used ... Religion was revealed to guide and reform human life. When it is misused to spread hatred, poor understanding turns a source
+of reform into a source of harm."); p.59–60 "Can Extremism Be Righteous?" (2:11–12 in the book's English; "One of the most dangerous forms of
+corruption is to cause harm while believing that one is doing good. The person may then close the door to correction because he treats every
+warning as an attack upon his supposed righteousness. The important question is not what we call our actions, but what our actions bring into
+the lives of others.").
+Verse window (no music): lines 10–14 (God says: + 2:11–12). End question from choices the episode names (attack / correction).
+ASR: whisper-ar hears فصاد / فساد on the original word (fasād; ص/س is a known whisper confusion on this voice). A single-word re-take (ar,
+speed 0.85, "فَسَاد.", url_fasad.txt) came back worse (فاستد / فصيد), so the original was kept. parakeet transcribes every English line.
+
+[curious] Sure you're only doing good? The Qur'an warns: maybe not. One word: فَسَاد. [thoughtful] Corruption: something is removed from its sound condition, until it stops serving its purpose, or starts to cause harm. Water is corrupted when it can no longer be used safely. Religion was revealed to reform. Misused to spread hatred, a source of reform becomes a source of harm. God says: When they are told, "Do not spread corruption on the earth," they say, "We are only bringing reform." In truth, they are the ones causing corruption, but they do not realise it. [lowering their voice] Here's the hard part. One of the most dangerous forms: causing harm while believing you're doing good. Then every warning feels like an attack, and the door to correction closes. [warm] So the question isn't what we call our actions. It's what they bring into the lives of others. Sure you're only doing good? Look at what it brings. When someone warns you, what do you hear first: an attack, or a correction? Tell me below. One Qur'anic word a day. Follow for tomorrow's.

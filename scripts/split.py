@@ -3,43 +3,42 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep10 salih (the last two lines are the follow line, spoken over the end card)
-    ('Hours of prayer,', 0, 2),
-    ('and still not righteous?', 3, 6),
-    ('Ask your neighbour.', 7, 9),
-    ('One word: ṣāliḥ.', 10, 12),
-    ('Its root: ṣād, lām, ḥā,', 13, 17),
-    ('means sound: fit for its good purpose.', 18, 24),
-    ('Land is ṣāliḥah when it can produce life.', 25, 32),
-    ('Water is ṣāliḥ when it can be used safely.', 33, 41),
-    ('A deed is ṣāliḥ when its effect is right and beneficial.', 42, 52),
-    ("So it's not merely about appearance.", 53, 58),
-    ("It's about the effect.", 59, 62),
-    ('God says:', 63, 64),
-    ('“Surely, those who believe and do righteous deeds…”', 65, 72),
-    ('Faith is the root.', 73, 76),
-    ('Righteous conduct is its fruit.', 77, 81),
-    ("Here's the hard part.", 82, 85),
-    ('A person may pray for a long time,', 86, 93),
-    ('and still harm his neighbour.', 94, 98),
-    ('Roots, but no fruit?', 99, 102),
-    ('The claim has no visible proof.', 103, 108),
-    ('One sign of righteousness:', 109, 112),
-    ('your neighbour feels safe around you.', 113, 118),
-    ('Prayer is a righteous deed.', 119, 123),
-    ('So is honesty at work.', 124, 128),
-    ('Hours of prayer, and a neighbour who feels safe:', 129, 137),
-    ('that is ṣāliḥ.', 138, 140),
-    ('Where is goodness harder for you:', 141, 146),
-    ('at work, or next door?', 147, 151),
-    ('Tell me below.', 152, 154),
-    ("One Qur'anic word a day.", 155, 159),
-    ("Follow for tomorrow's.", 160, 162),
+LINES = [   # ep11 fasad (the last two lines are the follow line, spoken over the end card)
+    ("Sure you're only doing good?", 0, 4),
+    ("The Qur'an warns: maybe not.", 5, 9),
+    ('One word: fasād.', 10, 12),
+    ('Corruption: something is removed from its sound condition,', 13, 20),
+    ('until it stops serving its purpose,', 21, 26),
+    ('or starts to cause harm.', 27, 31),
+    ('Water is corrupted when it can no longer be used safely.', 32, 42),
+    ('Religion was revealed to reform.', 43, 47),
+    ('Misused to spread hatred,', 48, 51),
+    ('a source of reform becomes a source of harm.', 52, 60),
+    ('God says:', 61, 62),
+    ("“When they are told, 'Do not spread corruption on the earth,'", 63, 73),
+    ("they say, 'We are only bringing reform.'", 74, 80),
+    ('In truth, they are the ones causing corruption,', 81, 88),
+    ('but they do not realise it.”', 89, 94),
+    ("Here's the hard part.", 95, 98),
+    ('One of the most dangerous forms:', 99, 104),
+    ("causing harm while believing you're doing good.", 105, 111),
+    ('Then every warning feels like an attack,', 112, 118),
+    ('and the door to correction closes.', 119, 124),
+    ("So the question isn't what we call our actions.", 125, 133),
+    ("It's what they bring into the lives of others.", 134, 142),
+    ("Sure you're only doing good?", 143, 147),
+    ('Look at what it brings.', 148, 152),
+    ('When someone warns you,', 153, 156),
+    ('what do you hear first:', 157, 161),
+    ('an attack, or a correction?', 162, 166),
+    ('Tell me below.', 167, 169),
+    ("One Qur'anic word a day.", 170, 174),
+    ("Follow for tomorrow's.", 175, 177),
 ]
-VOICE_END_LINE = 29   # ep10: the end card starts with the follow line
+VOICE_END_LINE = 28   # ep11: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.32, {1: 0.36, 2: 0.42, 3: 0.45, 5: 0.36, 8: 0.38, 10: 0.45, 12: 0.5, 14: 0.5, 15: 0.5, 17: 0.4, 19: 0.45, 23: 0.42, 25: 0.55, 27: 0.36, 28: 0.4}
+MAXG, KEEP_LONG = 0.3, {0: 0.4, 1: 0.45, 2: 0.4, 5: 0.3, 9: 0.45, 10: 0.3, 14: 0.55, 15: 0.45, 17: 0.4, 19: 0.45, 21: 0.5, 23: 0.42, 26: 0.4, 27: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8
