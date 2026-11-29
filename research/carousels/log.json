@@ -94,5 +94,27 @@
   "source": "mirror",
   "reflection_published": "2026-11-28",
   "note": "10:17 scheduled run stopped (no add_repo, GitHub connector refused the site repo, web fetch unanswered). Built in a live session from the new in-repo site mirror (mirror-site.yml). Slideshow 16.0 s, -13.9 LUFS, music zeroed under slide 5 (English quotation of 88:21-22)."
+ },
+ {
+  "date": "2026-11-29",
+  "slug": "what-name-did-allah-choose-for-us",
+  "book": "Hold Firmly",
+  "slides": 10,
+  "cover_hook": "What's your first question to Muslims?",
+  "hook_score_before": 77.8,
+  "hook_score_after": 81.4,
+  "zernio_post_ids": {
+   "carousel": "6b0b8ca7f9a0e22fa7d5d21f",
+   "slideshow_reel": "6b0b8cb6f9a0e22fa7d5d26e",
+   "slideshow_youtube": "6b0b8cc1ef3590ef8812e5c6"
+  },
+  "scheduled_for": {
+   "carousel": "2026-11-29T12:30:00+08:00",
+   "slideshow_reel": "2026-11-29T16:30:00+08:00",
+   "slideshow_youtube": "2026-11-29T16:30:00+08:00"
+  },
+  "source": "mirror",
+  "reflection_published": "2026-11-29",
+  "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT (no scheduled mirror runs today before that). Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB/YT. Slideshow 16.0 s, -13.9 LUFS, music zeroed under slide 4 (English quotation of 22:78)."
  }
 ]
