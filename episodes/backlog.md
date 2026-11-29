@@ -22,11 +22,16 @@ Never invent a hadith, a scholarly position or a reference. Anything not in the 
 | 12 | وِزْر | واو زاي راء | Ch.3 p.30 | 6:164 | "Nobody carries your group's guilt." | blocked: verse.py SOURCES DISAGREE on 6:164 (26 Nov). Needs a manual check |
 | 13 | صَالِح | صاد لام حاء | Ch.6 p.53–55 | 2:277, 2:220 | "Hours of prayer, and still not righteous? Ask your neighbour." (hook 27.6→80.0; aired as 10, 2:277 only) | done |
 | 14 | فَسَاد | فاء سين دال | Ch.6 p.59–60 | 2:11–12 | "Sure you're only doing good? The Qur'an warns: maybe not." (hook 48.6→100; aired as 11, + p.54–55) | done |
-| 15 | إِصْلَاح | صاد لام حاء | Ch.6 p.56 | 11:88 | "Fix what you can reach." | todo |
+| 15 | إِصْلَاح | صاد لام حاء | Ch.6 p.56 | 11:88 | "Who should you fix first? Not them. You." (hook 37.8→100; aired as 12) | done |
 | 16 | مُذَكِّر | ذال كاف راء | Ch.2 p.16 | 88:21–22 | "You are only a reminder." | todo |
 | 17 | أُسْوَة | همزة سين واو | Ch.7 p.63–72 | 33:21 | "A city that didn't need sameness." | todo |
 | 18 | شُكْر | شين كاف راء | Ch.1 p.10 | 14:7, 76:3 | "The opposite of kufr isn't faith." | todo |
 | 19 | تُزَكُّوا | زاي كاف واو | Ch.5 p.47 | 53:32 | "Don't call yourself pure." | todo |
+| 20 | شَنَآن | شين نون همزة | Ch.2 p.19; Ch.5 p.46 (When Emotion Becomes a Door to Manipulation) | 5:8 | "Angry at them? Still be fair." | todo |
+| 21 | جَٰدِلْهُم | جيم دال لام | Ch.2 p.21–22; Ch.4 p.36–37 | 16:125 | "Won the argument, lost the person?" | todo |
+| 22 | تَنْهَىٰ | نون هاء ياء | Ch.6 p.57–58 (A Righteous Person Makes Others Feel Safe) | 29:45 | "Does your prayer follow you home?" | todo |
+| 23 | أَجْر | همزة جيم راء | Ch.4 p.38 (Kindness Is Never Lost) | 9:120 | "Kind, and never thanked?" | todo |
+| 24 | يَحْكُمُ | حاء كاف ميم | Ch.2 p.20–21 (Final Judgement Requires Complete Knowledge) | 22:69 | "Who settles your religious arguments?" | todo |
 
 Hadith-based ideas (only with the book's exact wording and source line, Arabic from the book page image, and Yasser's check):
 - "His character was the Qur'an" — Sahih Muslim (book p.76)

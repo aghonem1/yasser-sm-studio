@@ -3,42 +3,41 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep11 fasad (the last two lines are the follow line, spoken over the end card)
-    ("Sure you're only doing good?", 0, 4),
-    ("The Qur'an warns: maybe not.", 5, 9),
-    ('One word: fasād.', 10, 12),
-    ('Corruption: something is removed from its sound condition,', 13, 20),
-    ('until it stops serving its purpose,', 21, 26),
-    ('or starts to cause harm.', 27, 31),
-    ('Water is corrupted when it can no longer be used safely.', 32, 42),
-    ('Religion was revealed to reform.', 43, 47),
-    ('Misused to spread hatred,', 48, 51),
-    ('a source of reform becomes a source of harm.', 52, 60),
-    ('God says:', 61, 62),
-    ("“When they are told, 'Do not spread corruption on the earth,'", 63, 73),
-    ("they say, 'We are only bringing reform.'", 74, 80),
-    ('In truth, they are the ones causing corruption,', 81, 88),
-    ('but they do not realise it.”', 89, 94),
-    ("Here's the hard part.", 95, 98),
-    ('One of the most dangerous forms:', 99, 104),
-    ("causing harm while believing you're doing good.", 105, 111),
-    ('Then every warning feels like an attack,', 112, 118),
-    ('and the door to correction closes.', 119, 124),
-    ("So the question isn't what we call our actions.", 125, 133),
-    ("It's what they bring into the lives of others.", 134, 142),
-    ("Sure you're only doing good?", 143, 147),
-    ('Look at what it brings.', 148, 152),
-    ('When someone warns you,', 153, 156),
-    ('what do you hear first:', 157, 161),
-    ('an attack, or a correction?', 162, 166),
-    ('Tell me below.', 167, 169),
-    ("One Qur'anic word a day.", 170, 174),
-    ("Follow for tomorrow's.", 175, 177),
+LINES = [   # ep12 islah (the last two lines are the follow line, spoken over the end card)
+    ('Who should you fix first?', 0, 4),
+    ('Not them. You.', 5, 7),
+    ('One word: iṣlāḥ.', 8, 10),
+    ('Reform: restoring something to a sound condition.', 11, 17),
+    ('No one can repair the whole world.', 18, 24),
+    ('But everyone can begin within reach:', 25, 30),
+    ('the self, the family,', 31, 34),
+    ('the workplace, and the words we share online.', 35, 42),
+    ("The Qur'an records the words of the Prophet Shu‘ayb:", 43, 51),
+    ('“I desire only to bring reform', 52, 57),
+    ('as far as I am able.”', 58, 63),
+    ('As far as I am able.', 64, 69),
+    ('Responsibility, and mercy.', 70, 72),
+    ("You're not asked to carry what's beyond you.", 73, 80),
+    ("Here's the hard part.", 81, 84),
+    ('Reform begins within.', 85, 87),
+    ("If you haven't disciplined your anger,", 88, 93),
+    ('you may spread anger in the name of religious passion.', 94, 103),
+    ('It can begin with an apology.', 104, 109),
+    ('Returning a right.', 110, 112),
+    ('A word that ends an argument.', 113, 118),
+    ('Not sharing the post that spreads anger.', 119, 125),
+    ('Who should you fix first?', 126, 130),
+    ('The first mirror we must clean is the self.', 131, 139),
+    ('Which is harder for you:', 140, 144),
+    ('an apology, or not sharing?', 145, 149),
+    ('Tell me below.', 150, 152),
+    ("One Qur'anic word a day.", 153, 157),
+    ("Follow for tomorrow's.", 158, 160),
 ]
-VOICE_END_LINE = 28   # ep11: the end card starts with the follow line
+VOICE_END_LINE = 27   # ep12: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {0: 0.4, 1: 0.45, 2: 0.4, 5: 0.3, 9: 0.45, 10: 0.3, 14: 0.55, 15: 0.45, 17: 0.4, 19: 0.45, 21: 0.5, 23: 0.42, 26: 0.4, 27: 0.4}
+MAXG, KEEP_LONG = 0.3, {0: 0.42, 1: 0.45, 2: 0.4, 3: 0.32, 4: 0.3, 7: 0.4, 10: 0.5, 11: 0.4, 12: 0.32, 13: 0.45, 14: 0.45, 15: 0.42, 17: 0.5, 21: 0.45, 22: 0.38, 23: 0.45, 25: 0.4, 26: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8

@@ -479,6 +479,51 @@
     "2026-11-29_my-prayer_phrase-04-rahman-rahim_9x16_v1_cover.jpg"
    ],
    "version": "v1 (kit v2; new kit props BrokenHeart, Scale, CurveArrow)"
+  },
+  {
+   "track": "A",
+   "n": 12,
+   "word": "إِصْلَاح",
+   "slug": "islah",
+   "date": "2026-11-30",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.6 p.56–57 (Begin with Yourself: no one can repair the whole world; begin within reach: self, family, workplace, words shared online; 11:88 'as far as I am able' = responsibility and mercy; reform may begin with an apology, the return of a right, a word that ends an argument, not sharing what spreads anger; true reform begins within, undisciplined anger spreads anger in the name of religious passion; the first mirror we must clean is the self) + p.55 (restoring to a sound condition)",
+   "verses": [
+    "11:88"
+   ],
+   "duration_s": 62.4,
+   "short_cut_s": 19.1,
+   "hook": "Who should you fix first? Not them. You.",
+   "hook_onscreen": "WHO SHOULD YOU / FIX FIRST? → THEM struck → YOU.",
+   "hook_type": "real-life question",
+   "hook_score": 100.0,
+   "hook_score_start": 37.8,
+   "test": "first-3-seconds format held (ep12; the ep08–11 test is judged at the first audit from 1 Dec, and the queued hook-wording test starts only after that verdict): hook spoken from 0.03 s, Arabic word on frame 1, the tool swinging over THEM from frame 1, no branding animation before the hook; hook wording is a real-life question per the task brief",
+   "end_question": "Which is harder for you: an apology, or not sharing? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b0cb261494acc405e186481",
+    "episode_tt_yt": "6b0cb27b84f25d02c33f571c",
+    "short_tt_yt": "6b0cb28684f25d02c33f5744"
+   },
+   "dm_automation_ids": [
+    "6b0cb26fb27c9ffe11327596",
+    "6b0cb27074389a55f3156054"
+   ],
+   "dm_target": "Can we judge what is in another person's heart? (The Mirror; closest published reflection to 'not them, you': begin with the self, leave other hearts to God)",
+   "scheduled_for": {
+    "episode": "2026-11-30T19:00:00+08:00",
+    "short_cut": "2026-11-30T21:30:00+08:00"
+   },
+   "files": [
+    "2026-11-30_the-mirror_one-word-12-islah_9x16_v1.mp4 / _v1_cover.jpg",
+    "2026-11-30_the-mirror_one-word-12-islah_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg"
+   ],
+   "short_cut": "0.00–3.30 s (hook + THEM struck + YOU. stamp) + 34.30–41.68 s (reform begins within; undisciplined anger spreads in the name of religious passion) + 49.40–53.65 s (callback: who should you fix first? the first mirror we must clean is the self) + 58.30 s–end (follow line + end card); no verse",
+   "short_ig": "not posted: RUNBOOK (27 Nov) Instagram Trial Reels need 1,000+ followers and learnings rule 1 keeps IG at one reel a day",
+   "check": "whisper-ar hears إسلاح on iṣlāḥ (ṣ/s confusion, ḥ present), kept; Shu'ayb re-taken as a single word (ar, 0.85) and spliced at 22.53–23.30 s, whisper-ar شعيب. Mix -14.0 LUFS, true peak -1.0 dB (short -14.0 / -1.6); music -240 dB in the verse window 18.11–28.08 s; parakeet transcribes every line of the final mix and of the short. Review round 1 (render 1): Shu'ayb heading out before the card, boulder off the right edge, empty frames before the end card and at the callback, gold YOU. stamp text, share-off icon read as scissors (now share + ban ring), no quoted verse text on screen outside the verse window; fixed and re-rendered.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)"
   }
  ]
 }

@@ -1,0 +1,15 @@
+One Word · 12 · إِصْلَاح (iṣlāḥ) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 30 Nov 2026 SGT)
+Sources: The Mirror Ch.6 "Be People Who Bring Good": p.55 ("One restores things to a sound and beneficial condition", of the one who brings
+reform, 2:220 context); p.56–57 "Begin with Yourself" (11:88 in the book's English: "I desire only to bring reform as far as I am able."; "No
+individual can repair the whole world, but everyone can begin with what lies within reach: the self, the family, the workplace, the
+neighbourhood and the words spoken or shared online."; "The words 'as far as I am able' contain both responsibility and mercy. We must do what
+we can, but we are not expected to carry what lies beyond our ability."; "Reform may begin with an apology, the return of a right, a word that
+ends an argument, or a decision not to share material that spreads anger and prejudice."; "True reform begins within. A person who has not
+disciplined his anger may spread anger in the name of religious passion."; "The first mirror we must clean is the self.").
+Verse window (no music): lines 8–11 (the Qur'an records the words of the Prophet Shu'ayb + 11:88 + "As far as I am able.").
+End question from choices the episode names (an apology / not sharing).
+ASR: whisper-ar hears إسلاح on iṣlāḥ (ص/س is the known whisper confusion on this voice; the ḥ is there): kept. Shu'ayb came back as فتحي /
+المصر in the long take (English ASR: "Shuaib"), so a single-word re-take (ar, speed 0.85, "شُعَيْب.", url_shuayb.txt) was spliced in at
+22.53–23.30 s from its onset (RMS-matched, 10 ms fades); whisper-ar on the splice: شعيب. parakeet transcribes every English line of the mix.
+
+[curious] Who should you fix first? Not them. You. One word: إِصْلَاح. [thoughtful] Reform: restoring something to a sound condition. No one can repair the whole world. But everyone can begin within reach: the self, the family, the workplace, and the words we share online. The Qur'an records the words of the Prophet شُعَيْب: "I desire only to bring reform as far as I am able." As far as I am able. Responsibility, and mercy. You're not asked to carry what's beyond you. [lowering their voice] Here's the hard part. Reform begins within. If you haven't disciplined your anger, you may spread anger in the name of religious passion. [warm] It can begin with an apology. Returning a right. A word that ends an argument. Not sharing the post that spreads anger. Who should you fix first? The first mirror we must clean is the self. Which is harder for you: an apology, or not sharing? Tell me below. One Qur'anic word a day. Follow for tomorrow's.
