@@ -65,7 +65,11 @@ Keep reading
 
 ## More reflections
 
-My Prayer · 27 Nov 2026 ·
+Hold Firmly · 29 Nov 2026 ·
+### What name did Allah choose for us?
+
+Hold Firmly begins its first chapter with the name Allah gave this Ummah, before any name we gave ourselves.
+Read the reflection · My Prayer · 27 Nov 2026 ·
 ### How can wudu prepare the heart for prayer?
 
 The third chapter of My Prayer follows the water from limb to limb and asks what each one has been doing.
@@ -73,10 +77,6 @@ Read the reflection · The Evil I · 26 Nov 2026 ·
 ### How does temptation begin?
 
 The second chapter of The Evil I finds the start of Adam’s fall a moment before his hand reached the tree.
-Read the reflection · Hold Firmly · 25 Nov 2026 ·
-### How should we weigh differing opinions?
-
-Before its first chapter, Hold Firmly says how it will weigh every idea, including its own.
 Read the reflection ·
 
 Watch and follow
