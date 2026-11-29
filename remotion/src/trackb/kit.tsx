@@ -564,3 +564,62 @@ export const Worlds: React.FC<{p: number; t: number; o?: number; list: [number, 
 export const Rise: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r = 14, o = 1}) => o <= 0.001 ? null : (
   <g opacity={o}><circle cx={x} cy={y} r={r * 3} fill={C.sun} opacity={0.35} /><circle cx={x} cy={y} r={r} fill={C.white} /></g>
 );
+
+
+// =====================================================================================
+// B04 props (29 Nov 2026): flat, inked, simple.
+// =====================================================================================
+// a heart with a crack; split 0→1 opens the two halves a little (brokenness)
+export const BrokenHeart: React.FC<{x: number; y: number; r: number; split?: number; o?: number; c?: string; glow?: number}> = ({x, y, r, split = 0, o = 1, c = C.acc, glow = 0.4}) => {
+  if (o <= 0.001 || r <= 0) return null;
+  const hp = `M0 ${r * 0.9} C ${-r * 1.4} ${-r * 0.1}, ${-r * 0.75} ${-r * 1.15}, 0 ${-r * 0.45} C ${r * 0.75} ${-r * 1.15}, ${r * 1.4} ${-r * 0.1}, 0 ${r * 0.9} Z`;
+  const crack = `M0 ${-r * 0.45} L${-r * 0.22} ${-r * 0.05} L${r * 0.16} ${r * 0.25} L${-r * 0.08} ${r * 0.9}`;
+  const s = split * r * 0.18;
+  return (
+    <g transform={`translate(${x} ${y})`} opacity={o}>
+      {glow > 0 && <circle r={r * 2.4} fill={c} opacity={0.15 * glow} />}
+      <defs>
+        <clipPath id={`bhL${Math.round(x)}`}><path d={`M${-r * 2} ${-r * 2} L0 ${-r * 2} L0 ${-r * 0.45} L${-r * 0.22} ${-r * 0.05} L${r * 0.16} ${r * 0.25} L${-r * 0.08} ${r * 0.9} L0 ${r * 2} L${-r * 2} ${r * 2} Z`} /></clipPath>
+        <clipPath id={`bhR${Math.round(x)}`}><path d={`M${r * 2} ${-r * 2} L0 ${-r * 2} L0 ${-r * 0.45} L${-r * 0.22} ${-r * 0.05} L${r * 0.16} ${r * 0.25} L${-r * 0.08} ${r * 0.9} L0 ${r * 2} L${r * 2} ${r * 2} Z`} /></clipPath>
+      </defs>
+      <g transform={`translate(${-s} ${s * 0.3}) rotate(${-8 * split})`}><path d={hp} fill={c} stroke={C.ink} strokeWidth={Math.max(3, r * 0.09)} clipPath={`url(#bhL${Math.round(x)})`} /></g>
+      <g transform={`translate(${s} ${s * 0.3}) rotate(${8 * split})`}><path d={hp} fill={c} stroke={C.ink} strokeWidth={Math.max(3, r * 0.09)} clipPath={`url(#bhR${Math.round(x)})`} /></g>
+      {split < 0.2 && <path d={crack} stroke={C.ink} strokeWidth={Math.max(3, r * 0.08)} fill="none" strokeLinejoin="round" strokeLinecap="round" />}
+    </g>
+  );
+};
+// a balance (the account); x, y = top of the post; tilt in degrees; glow 0→1
+export const Scale: React.FC<{x: number; y: number; s?: number; tilt?: number; o?: number; glow?: number; ink?: string}> = ({x, y, s = 1, tilt = 0, o = 1, glow = 0, ink = C.ink}) => {
+  if (o <= 0.001 || s <= 0) return null;
+  const a = (tilt * Math.PI) / 180, L = 170;
+  const ends = [-1, 1].map((d) => [d * L * Math.cos(a), d * L * Math.sin(a)]);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+      {glow > 0 && <circle cy={90} r={260} fill={C.sun} opacity={0.3 * glow} />}
+      <rect x={-9} y={0} width={18} height={300} rx={6} fill="#c9a24a" stroke={ink} strokeWidth={6} />
+      <path d="M-80 300 L80 300 L60 270 L-60 270 Z" fill="#c9a24a" stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+      <line x1={ends[0][0]} y1={ends[0][1]} x2={ends[1][0]} y2={ends[1][1]} stroke={ink} strokeWidth={14} strokeLinecap="round" />
+      <circle r={18} fill="#e6a93b" stroke={ink} strokeWidth={6} />
+      {ends.map(([ex, ey], i) => <g key={i} transform={`translate(${ex} ${ey})`}>
+        <path d="M0 0 L-62 120 M0 0 L62 120" stroke={ink} strokeWidth={5} />
+        <path d="M-78 118 L78 118 Q 60 160 0 160 Q -60 160 -78 118 Z" fill="#e6a93b" stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+      </g>)}
+    </g>
+  );
+};
+// a curved arrow from (x0,y0) to (x1,y1) bowing up by `bow`, drawn p 0→1, solid filled head
+export const CurveArrow: React.FC<{x0: number; y0: number; x1: number; y1: number; bow?: number; p: number; o?: number; c?: string; sw?: number}> = ({x0, y0, x1, y1, bow = 80, p, o = 1, c = C.ink, sw = 8}) => {
+  if (p <= 0 || o <= 0.001) return null;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - bow;
+  const q = clamp(p);
+  // end point and tangent on the quadratic at q
+  const bx = (1 - q) * (1 - q) * x0 + 2 * (1 - q) * q * mx + q * q * x1, by = (1 - q) * (1 - q) * y0 + 2 * (1 - q) * q * my + q * q * y1;
+  const tx = 2 * (1 - q) * (mx - x0) + 2 * q * (x1 - mx), ty = 2 * (1 - q) * (my - y0) + 2 * q * (y1 - my);
+  const ang = (Math.atan2(ty, tx) * 180) / Math.PI;
+  return (
+    <g opacity={o}>
+      <path d={`M${x0} ${y0} Q ${mx} ${my} ${x1} ${y1}`} stroke={c} strokeWidth={sw} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - q} />
+      <path d="M0 0 L-30 -17 L-30 17 Z" fill={c} transform={`translate(${bx} ${by}) rotate(${ang})`} />
+    </g>
+  );
+};
