@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Slideshow reel (9:16) from rendered carousel slides, with the series' Hijaz-style music bed.
 
-usage: python3 tools/carousel/reel.py SLIDES_DIR OUT.mp4 [--quran 4,7] [--cover 2.5] [--each 1.8] [--xfade 0.3]
+usage: python3 tools/carousel/reel.py SLIDES_DIR OUT.mp4 --spec SPEC_REEL.json [--quran 3] [--xfade 0.3]
+       (legacy fixed timing: omit --spec and use --cover 2.5 --each 1.8)
 
 - Each slide_NN.png is centred on a 1080x1920 navy (#09101e) canvas.
-- Cover --cover s, other slides --each s, --xfade s crossfades. H.264, 30 fps.
+- READING PACE (from 1 Dec 2026, Ahmed: viewers told Yasser the 1.8 s slides were too fast to read):
+  with --spec, each slide stays up max(3.0, 0.8 + 0.25 x its word count) s, i.e. ~4 words a second.
+  The spec must be the one the slides were rendered from (same order, same count). --xfade s crossfades.
+  H.264, 30 fps.
 - Music: the pad / sub / pluck synthesis of scripts/audio.py (same progression, tempo and reverb),
   faded in and out, loudness-normalised to -14 LUFS.
 - QUR'AN RULE: --quran lists the 1-based slides that show Qur'an text. The music is hard-zeroed from the
@@ -17,10 +21,20 @@ ap = argparse.ArgumentParser()
 ap.add_argument('slides'); ap.add_argument('out')
 ap.add_argument('--quran', default=''); ap.add_argument('--cover', type=float, default=2.5)
 ap.add_argument('--each', type=float, default=1.8); ap.add_argument('--xfade', type=float, default=0.3)
+ap.add_argument('--spec', default='', help='spec the slides were rendered from: enables reading-pace timing')
 a = ap.parse_args()
 SL = sorted(pathlib.Path(a.slides).glob('slide_[0-9][0-9].png'))
 n = len(SL); X = a.xfade
-dur = [a.cover] + [a.each] * (n - 1)
+def words(s):
+    t = ' '.join(str(s.get(k, '')) for k in ('title', 'promise', 'head', 'body', 'quote', 'source', 'ask', 'en', 'ref'))
+    return len((t + ' ' + ' '.join(s.get('items', []))).split())
+if a.spec:
+    SS = json.load(open(a.spec))['slides']
+    if len(SS) != n: sys.exit(f'spec has {len(SS)} slides but {a.slides} has {n} PNGs: render the slides from this spec')
+    dur = [round(max(3.0, 0.8 + 0.25 * words(s)), 1) for s in SS]
+else:
+    dur = [a.cover] + [a.each] * (n - 1)
+print('slide seconds:', dur)
 start = [sum(dur[:i]) - X * i for i in range(n)]          # when slide i starts fading in
 TOTAL = sum(dur) - X * (n - 1)
 quran = [int(q) - 1 for q in a.quran.split(',') if q.strip()]
