@@ -1,65 +1,86 @@
 # What our own numbers say (updated by the audit task; the daily reel and carousel tasks read this)
 
-Source: Zernio analytics for all four accounts (Instagram, Facebook, TikTok, YouTube). Raw rows, one per post per platform: episodes/metrics_zernio.csv (replaced each audit). Only posts at least 2 days old are judged; younger posts are listed as early signals.
+Source: Zernio analytics for all four accounts (Instagram, Facebook, TikTok, YouTube). Raw rows, one per post per platform, with `platform` and `track` columns: episodes/metrics_zernio.csv (replaced each audit). Only posts at least 2 days old are judged; younger posts are listed as early signals (marked *). Zernio does not report Instagram follows per reel or YouTube watch time; its comment counts include our own firstComment.
 
-## 2026-11-26 · TikTok is where followers come from; the opening is still the bottleneck
-Judged: 6 videos per platform (wife standalone, ep01–05; ep06 was never posted) + 2 carousels (prayer, kufr). Early (under 2 days): ep07, ep08, 25–26 Nov carousels, the first slideshow reel.
+## 2026-11-30 · Followers on pace; Track B and the formats around it carry Instagram; openings still fail on both tracks
+Judged (≥2 days, posted 26–28 Nov): Track A ep08–10, Track B B01–02, short cuts ep09s, quiz q01, list l02, Khadijah teaser, carousels and slideshows 26–28 Nov. Early: B03, B04, ep11, ep10s/ep11s, l03, 29–30 Nov carousels; ep12 is day 0 (not read).
 
-**Followers: 79 combined** (TikTok 38 · Instagram 22 · YouTube 16 · Facebook 3), no change since the 26 Nov baseline (Zernio refreshes counts once a day). Checkpoint 300 by 10 Dec needs **+221 in 14 days ≈ 16 a day**; the pace so far is ~7 a day.
+**Followers: 148 combined** (Instagram 51 · TikTok 49 · YouTube 34 · Facebook 14), up **+69 since the 26 Nov audit (79)**, about 17 a day. Instagram 22→51 (daily 25, 26, 34, 45, 51: the jump came with ep09 and the B/list/quiz reels), YouTube 16→34, Facebook 3→14, TikTok 38→49. Checkpoint **300 by 10 Dec needs +152 in 10 days ≈ 15 a day: on pace if this week's rate holds.**
 
-| Instagram reel | views | × median (596) | 3-s skip | avg watch | shares+saves / view |
-|---|---|---|---|---|---|
-| Wife (question, 40 s) | 1,463 | 2.46 | 65.0% | 7.0 s | 1.9% |
-| ep02 Layyin (surprise fact) | 928 | 1.56 | 71.1% | 7.9 s | 1.5% |
-| ep03 Taaruf (quote) | 709 | 1.19 | 75.2% | 6.7 s | 1.1% |
-| ep01 Kufr (surprise fact, 65 s) | 482 | 0.81 | **63.7%** | **13.2 s** | **2.5%** |
-| ep04 Balagh (neg. command) | 180 | 0.30 | 74.1% | 6.8 s | 2.2% |
-| ep05 Ikrah (neg. command) | 170 | 0.29 | 72.2% | 6.9 s | 1.8% |
-| *early* ep07 Ghuluw (1 day) | 164 | – | **57.7%** | 10.4 s | 1.8% |
-| *early* ep08 Ahsan (day 0) | 145 | – | 76.6% | 5.1 s | 0 |
-IG carousels: 61 and 67 views (0.1× reels, 0 follows). Zernio does not report IG follows for reels.
-
-| TikTok | views | × median (369) | still watching at 3 s | avg watch | follows | follows / view |
+| Instagram reel (median 393 views) | track | views | × median | 3-s skip | avg watch | shares+saves / view |
 |---|---|---|---|---|---|---|
-| Wife video (29 s) | 428 | 1.16 | 25% | 4.9 s | 0 | 0 |
-| ep05 Ikrah | 392 | 1.06 | 28% | 10.4 s | **7** | **1.8%** |
-| Kufr photo carousel | 381 | 1.03 | – | 9.4 s | 4 | 1.0% |
-| ep04 Balagh | 369 | 1.00 | 31% | 6.2 s | 2 | 0.5% |
-| ep03 Taaruf | 368 | 1.00 | 34% | 8.9 s | 4 | 1.1% (shares+saves 6.5%) |
-| Prayer photo carousel | 364 | 0.99 | – | 14.8 s | 0 | 0 |
-| ep02 Layyin | 329 | 0.89 | 34% | 8.9 s | 1 | 0.3% |
-| ep01 Kufr | 132 | 0.36 | 36% | 13.3 s | 0 | 0 |
-| *early* ep07 Ghuluw (1 day) | **564** | – | **51%** | **19.6 s** | **19** | **3.4%** |
-| *early* Differing-opinions carousel (1 day) | 358 | – | – | 4.4 s | 0 | 0 |
+| ep09 Qist ("Your parents are wrong…") | A | **2,398** | **6.1** | **55.9%** | **11.9 s** | **5.7%** (56 shares, 81 saves) |
+| q01 quiz | quiz | 1,439 | 3.7 | 66.4% | 11.7 s | 0.6% |
+| l02 7 du'as for family | list | 1,298 | 3.3 | 76.2% | 6.4 s | 2.5% |
+| B02 Bismillah | B | 1,234 | 3.1 | 72.2% | 4.9 s | 1.7% |
+| B01 Allahu Akbar | B | 839 | 2.1 | 73.5% | 23.4 s | 2.5% |
+| Khadijah teaser (138 s) | teaser | 302 | 0.8 | 68.5% | 8.3 s | 0.7% |
+| ep08 Ahsan | A | 249 | 0.6 | 72.7% | 6.1 s | 1.2% |
+| ep10 Salih | A | 224 | 0.6 | 75.5% | 4.2 s | 3.1% |
+| *B04 / *B03 / *l03 / *ep11 | B/B/list/A | 1,246 / 1,138 / 1,470 / 309 | – | 78.2 / 69.7 / 80.5 / 71.3% | 3.8 / 6.7 / 5.7 / 7.3 s | 1.2 / 2.2 / 3.5 / 0.6% |
+Slideshow reels (16 s) 132–175 views, 68–88% skip, 2–4 s watch; carousels 16–81 views. No Instagram reel has reached under 55% skip.
 
-Facebook reels: 244–271 views each (median 257), avg watch 2.2–3.9 s (Kufr 10.1 s), 0 saves, 1 share and 1 follow across 5 reels; FB carousels reach 0–3. YouTube Shorts: ep01 1,189 views (3.3× median 362), ep03–05 359–428, ep02 and the wife short ~50; Zernio gives YouTube views and likes only (no watch time, no subscribers per post). Posting time: analytics_get_best_time_to_post has one post per slot on IG and TikTok, so no timing signal yet.
+| TikTok (median 384 views) | track | views | still watching at 3 s | avg watch | follows | follows / 1,000 views |
+|---|---|---|---|---|---|---|
+| B02 Bismillah | B | 432 | 28% | **13.2 s** | 0 | 0 |
+| B01 Allahu Akbar | B | 416 | 25% | 5.7 s | 1 | 2.4 |
+| ep09 Qist | A | 394 | 31% | 5.9 s | 0 | 0 |
+| ep09s short cut (22 s) | A-short | 386 | 31% | 5.7 s | 1 | 2.6 |
+| q01 quiz | quiz | 381 | 43% at 2 s | 7.6 s | 2 | 5.2 |
+| ep08 Ahsan | A | 365 | 26% | 5.4 s | 2 | 5.5 |
+| l02 list | list | 354 | 31% at 2 s | 3.9 s | 0 | 0 |
+| ep10 Salih | A | 347 | ~24% | 4.0 s | 2 | 5.8 |
+| photo carousels wudu / duty | carousel | 349 / 346 | – | 6.2 / 7.3 s | 1 / 1 | 2.9 |
+| *B04 / *B03 / *ep11s / *l03 | | 407 / 390 / 367 / 371 | 24 / 30 / 26 / 21% | 3.9 / 5.1 / 3.6 / 3.9 s | 0 | 0 (l03: 16 saves) |
+| *ep10s short / *ep11 main | A | **4 / 9** | – | – | 0 | – |
+Only 10 TikTok follows came from posts since 26 Nov (ep07 alone gave 19). 16 of 17 judged TikTok posts since 22 Nov got the same 346–432 first batch (the exception: ep07, 621).
 
-Rules (max 4; they never override RUNBOOK content rules):
-1. **Fix the opening before adding Instagram volume.** 0 of 6 judged IG reels got under 55% 3-second skips (63.7–75.2%, median 71.7%; avg watch median 7.0 s), and new reels since 22 Nov get ~0.3× the median reach. Keep IG at one reel a day. *Confidence medium (6 reels, same as 25 Nov).*
-2. **TikTok is the growth engine; its lever is 3-second retention.** TikTok gave 37 of the 38 tracked follows. 7 of 8 judged TikTok posts got the same first batch of 329–428 views whatever the topic or format; the only breakout so far (ep07 Ghuluw: 564 views and climbing, 19 follows) is the only post that kept ≥50% of viewers at 3 s (the rest 25–36%). Target on TikTok: ≥50% still watching at 3 s. *Confidence medium on the flat first batch (8 posts); low on the 50% threshold (one post, 1 day old).*
-3. **Keep a TikTok photo carousel every day.** Judged carousels got the same first batch as videos (381 and 364 vs 369), and the kufr carousel converted at 1.0% follows per view. The 26 Nov carousel went to IG and FB only (no TikTok copy in Zernio); post the 12:30 carousel to TikTok too. *Confidence low (2 judged carousels + 1 early).*
-4. **Facebook is a free cross-post, not a channel to build for.** ~250 views per reel with 2–4 s average watch, almost no shares, saves or follows (1 in 5 reels). Keep cross-posting automatically; do not make FB-specific versions or judge tests on FB numbers. *Confidence medium (5 reels).*
+YouTube (median 103): ep09 **761** (7.4×), l02 577, B01 153, wudu slideshow 137, ep10 129, q01 60, ep08 42, B02 27, teaser 8–29; early ep11 184, ep10s 183, *ummah-name slideshow 350, l03 214, B03 87, B04 76. Track B is weak on YouTube; subscribers still rose 16→34. Facebook (median 243): B02 **1,199** (4.9×, 2 follows) is the outlier; every other reel 111–259 views at 1.5–5 s watch; Facebook carousels got 0 views in 6 of 6.
 
-Not claimed (fewer than 3 posts on a side): hook type, topic and length. Surprise-fact openings (ep01, ep02) sit in the top half for IG skips and TikTok 3-s retention and the negative commands ep04/ep05 in the bottom half, but ep07, also a negative command, is the best opening so far on both IG and TikTok. Episodes 46–66 s vs the 29–40 s wife reel: one short video, no conclusion. No short cuts (15–25 s) have been posted yet.
+**Track A vs Track B (posts 26–30 Nov, both tracks running; A posts 19:00 SGT, B 23:15 SGT, so time of day is mixed in with the track)**
+| Platform | Metric (median) | Track A | Track B |
+|---|---|---|---|
+| Instagram | views, judged | 249 (n=3) | 1,037 (n=2) |
+| Instagram | views, incl. early | 279 (n=4) | 1,186 (n=4) |
+| Instagram | 3-s skip | 72.0% (n=4) | 72.9% (n=4) |
+| Instagram | avg watch | 6.7 s | 5.8 s |
+| Instagram | shares+saves / view | 2.2% | 1.9% |
+| TikTok | views | 356 (n=4) | 412 (n=4) |
+| TikTok | still watching at 3 s | 26% | 26.5% |
+| TikTok | avg watch | 4.7 s | 5.4 s |
+| TikTok | follows (per 1,000 views) | 4 (3.6) | 1 (0.6) |
+| YouTube | views | 157 (n=4) | 82 (n=4) |
+| Facebook | views / follows | 226 / 1 | 247 / 3 |
+| all | viewer comments | ~0 beyond our own firstComment | 1 ("READ", English), **0 Arabic** |
+No winner: A has 5 episodes and B 4 since 26 Nov; the rule is 7 of each (first possible verdict ~5 Dec). Where they differ: B gets ~4× the Instagram views, A gets more TikTok follows and YouTube views; the openings are the same (both ~72% IG skip, ~26% TikTok at 3 s). The Arabic-speaking second audience does not show in comments yet (0 of 1 viewer comment).
 
-## 2026-11-25 (superseded by 26 Nov, kept for the trend)
-IG reels: Kufr 63.7% skip / 13.2 s; wife 65.0% / 7.0 s; ep02–05 71–75% / ~7 s; reach per reel fell from 600–1,300 to ~130 with daily posting from 22 Nov. Opening rule from that audit still applies (RUNBOOK §2a): a claim that contradicts what the viewer assumes, ≤7 spoken words, starting at 0.0 s, Arabic word on frame 1, motion in the first second. Carousels on IG reach ~30 accounts, so they serve the website funnel; the slideshow-reel version is under test.
+Rules (max 4; they never override RUNBOOK.md / RUNBOOK_B.md content rules: book-sourced only, Qur'an rules, no faces):
+1. **Both tracks: the opening is still the bottleneck.** 0 of 8 track reels got under 55% IG skip (median A 72.0%, B 72.9%; best ep09 55.9%), and both sit at ~26% still watching at 3 s on TikTok against the ≥50% target. The one breakout (ep09: 6.1× IG, 7.4× YouTube, 137 saves+shares, IG followers +19 over the next two days) is the reel with the best opening. Targets unchanged: IG skip <55%, TikTok ≥50% at 3 s. *Confidence medium-high (8 judged + 4 early reels).*
+2. **Both tracks: a second daily reel is not hurting Instagram; keep A + B there, no third.** Since 26 Nov Instagram carries 2–3 reels a day and every B, list and quiz reel got 839–1,470 views (8 posts, 2–3.7× median) while followers went 22→51; the 25 Nov finding that extra volume lowered reach is superseded. Still no second Track A reel and no Trial Reels (need 1,000 followers) until skips are under 55%. Caveat: B posts at 23:15 SGT, and best-time data puts 15:00 UTC (23:00 SGT) at the top on 4 weekdays, 1–2 posts per slot. *Confidence medium (8 posts; timing not separated).*
+3. **Both tracks: TikTok gives everything the same first batch; only retention converts.** 16 of 17 judged posts since 22 Nov got 346–432 views whatever the format; follows came from the posts that held viewers (ep07, 52% at 3 s: 19 follows). Photo carousels convert at 3.3 follows per 1,000 views vs 4.0 for videos without ep07, so keep the daily TikTok carousel. *Watch, not yet a rule (2 cases):* on 28 and 29 Nov one of the two same-day Track A TikTok posts (19:00 episode / 21:30 short cut) got 4 and 9 views while the other got ~350; if a third day shows it, move the TikTok short cut to the next morning or drop it. *Confidence medium.*
+4. **Both tracks: Facebook is a free cross-post.** Reels 111–293 views at 1.5–5 s watch (B02's 1,199 is the one exception); carousels 0 views in 6 of 6. Keep cross-posting; do not judge tests on Facebook. *Confidence medium (16 reels).*
+
+## Before 30 Nov (summary)
+- **26 Nov:** 79 followers (TikTok 38, IG 22, YouTube 16, FB 3). TikTok gave 37 of 38 tracked follows; ep07 Ghuluw was the only post ≥50% still watching at 3 s (it ended at 621 views, 19 follows). IG reels ep01–05 skipped 63.7–75.2% (median 71.7%), 7.0 s median watch. IG carousels ~60 views; TikTok photo carousels ~360 with ~1% follows per view. Facebook ~250 views per reel, almost no follows.
+- **25 Nov:** reach per new IG reel fell to ~130 with daily posting from 22 Nov (since reversed, see rule 2). Opening rule from that audit still applies (RUNBOOK §2a): a claim that contradicts what the viewer assumes, ≤7 spoken words, starting at 0.0 s, Arabic word on frame 1, motion in the first second.
 
 ## Growth plan (agreed 26 Nov 2026) · goal 10,000 combined followers by end Feb 2027
-Baseline 26 Nov: 79 (TikTok 38, IG 22, YouTube 16, FB 3). Checkpoints: 300 by 10 Dec · 1,500 by 31 Dec · 4,000–5,000 by end Jan.
-Cadence (Singapore time): carousel 12:30 (IG, FB, TikTok photo mode) · slideshow test 16:30 (IG, FB; ends 2 Dec) · episode reel 19:00 (IG, FB, TikTok, YouTube) · short cut 15–25 s 21:30 (TikTok, YouTube, IG Trial Reel). TikTok = 3 posts/day; IG second daily reel only once 3-second skips < 55%.
-Why: TikTok converts ~1% of views to follows vs ~0.3% on IG; TikTok photo carousels get ~360 views vs ~30 on IG; more IG volume did not raise total reach (25 Nov).
+Baseline 26 Nov: 79 (TikTok 38, IG 22, YouTube 16, FB 3). 30 Nov: 148. Checkpoints: 300 by 10 Dec · 1,500 by 31 Dec · 4,000–5,000 by end Jan.
+Cadence (Singapore time): carousel 12:30 (IG, FB, TikTok photo mode) · slideshow test 16:30 (IG, FB, YouTube; ends 2 Dec) · Track A episode 19:00 (IG, FB, TikTok, YouTube) · Track A short cut 15–25 s 21:30 (TikTok, YouTube; IG Trial Reels need 1,000 followers) · Track B 23:15 (all four) · The List Wed and The One Word Challenge Sat. IG: no second Track A reel until 3-second skips < 55%.
+Why: TikTok converts views to follows at ~3–7 per 1,000 vs ~0 measurable on IG reels; IG reach now comes from B, lists and the quiz (rule 2).
 Comment replies: automatic every 3 h (research/comments/log.json).
 Waiting on Ahmed: Yasser on camera (not yet), collaborations, paid test.
 
 ## Two reel tracks (from 27 Nov 2026)
-Track A = One Word (RUNBOOK.md), 19:00 + short cut 21:30. Track B = "a phrase you say every day" from My Prayer, stick figure + English/Arabic captions, light style (RUNBOOK_B.md), 23:15 Singapore; pilot B01 Allahu Akbar goes out 27 Nov. The audit compares them side by side (episodes/log.json `track`); no winner before 7 episodes of each. Rules below apply to Track A unless marked "B" or "both". Music test (B only, from B02): the beat-free ambient bed (scripts/trackb_music.py, measured from the winning reels) replaces the Hijaz pluck/pulse score; B01 aired with the old score. episodes/log.json `music` field. Comments push (both tracks, from 27 Nov): end question + READ comment-to-DM; baseline ≈3 comments per 1,000 views (26 Nov).
+Track A = One Word (RUNBOOK.md), 19:00 + short cut 21:30. Track B = "a phrase you say every day" from My Prayer, stick figure + English/Arabic captions, light style (RUNBOOK_B.md), 23:15 Singapore; pilot B01 Allahu Akbar went out 26 Nov 23:58. The audit compares them side by side (episodes/log.json `track`); no winner before 7 episodes of each (A ep08–12 and B01–05 aired by 30 Nov, so A reaches 7 with ep14 on 2 Dec and B with B07 on 2 Dec; first verdict at the audit after both are 2 days old, ~5 Dec). Rules apply to Track A unless marked "B" or "both". Music test (B only, from B02): the beat-free ambient bed (scripts/trackb_music.py) replaces the Hijaz pluck/pulse score; B01 aired with the old score. episodes/log.json `music` field. Comments push (both tracks, from 27 Nov): end question + READ comment-to-DM; baseline ≈3 comments per 1,000 views (26 Nov). 30 Nov: B posts drew 1 viewer comment ("READ") in ~8,400 views across the four platforms, so the end question is not yet producing comments.
 
-## Experiment log (one variable per episode; recorded in episodes/log.json as `test`)
-- ep05–07: hook type = negative command / question. Only ep05 and ep07 were posted (ep06 never went out), so this test never reached 4 episodes. The 25 Nov "no improvement" verdict used ep07 on day 0; ep07 is now the best opening on IG (57.7% skip) and TikTok (51% at 3 s). Verdict corrected to **inconclusive**.
-- **Current (from ep08): "first-3-seconds"**: word fact, Arabic word on frame 1, hook spoken from ~0.03 s, first visual change by 1.0 s, no branding before the hook. 1 episode posted (ep08, day 0: IG skip 76.6%, TikTok 23% at 3 s, too young to read). Keep it through **ep11** and judge at the first audit after ep11 is 2 days old. Success = median IG skip under 55% or TikTok ≥50% at 3 s across ep08–11.
-- **Queued next (starts ep12, only after the current test is judged): hook wording.** Keep the first-3-seconds format and alternate a viewer-directed command (ep07 style: "Don't confuse extreme with faithful") with a word fact (ep01 style), 2 + 2 episodes, wording still drawn only from the book.
-- Carousels: slideshow reel vs carousel, 26 Nov–2 Dec. Day 0: IG slideshow 129 views vs carousel 37; FB 92 vs 0 (slideshow avg watch 2.8 s on IG, 78% skip). Judge on 2 Dec with at least 4 pairs. **Change from 1 Dec (Ahmed, 30 Nov):** several viewers texted Yasser that the slides moved too fast to read (1.8 s for ~25 words), so the slideshow is now a 7-slide cut at reading pace (~4 words/s, 35–45 s; tools/carousel/README.md). Judge the 26–30 Nov pairs (fast, 16 s) and the 1 Dec+ pairs (reading pace) separately.
+## Experiment log (one variable per episode per track; recorded in episodes/log.json as `test`)
+- ep05–07: hook type = negative command / question. Never reached 4 episodes (ep06 not posted). Verdict **inconclusive**.
+- **Track A, current: "first-3-seconds" (ep08–11)**: Arabic word on frame 1, hook spoken from ~0.03 s, first visual change by 1.0 s, no branding before the hook (ep09–11 hooks were real-life questions). Success = median IG skip under 55% or TikTok ≥50% at 3 s across ep08–11. Interim 30 Nov (ep11 is 1 day old): IG skip 72.7 / 55.9 / 75.5 / *71.3% (median 72.0%), TikTok at 3 s 26 / 31 / ~24% (ep11's TikTok main got 9 views). On track to **fail**; formal verdict at the first audit from 1 Dec 11:00 UTC. ep12 held the format.
+- **Track A, next (from the first episode after the verdict): hook wording.** Keep the first-3-seconds format and alternate a viewer-directed command (ep07 style) with a real-life dilemma question (ep09 style: "Your parents are wrong. Would you still testify against them?"), 2 + 2 episodes, wording drawn only from the book.
+- **Track B, current: music v2 (beat-free ambient bed), B02–B05.** B05 airs 30 Nov 23:15 SGT; judge at the first audit after it is 2 days old (from 2 Dec 15:15 UTC). Interim: IG views B02–B04 1,138–1,246 vs B01 (Hijaz) 839, but IG avg watch 3.8–6.7 s vs B01's 23.4 s; TikTok 390–432 views either way. One control episode only, so the most it can show is "no harm".
+- **Track B, next (from the first episode after the music verdict): hook wording.** All four B hooks so far are the same "X isn't only Y" correction (IG skip 69.7–78.2%). Alternate it with a real-life question from the same My Prayer passage (e.g. a moment in prayer the viewer recognises), 2 + 2 episodes, English + Arabic captions unchanged.
+- Carousels: slideshow reel vs carousel, 26 Nov–2 Dec. Interim (26–29 Nov, 29 Nov early): slideshow out-reaches the carousel on IG 4 of 4 (132–175 vs 16–81 views) and FB 4 of 4 (107–241 vs 0), but holds viewers 2–4 s (68–88% IG skip) with 0 follows. Judge on 2 Dec as planned. **Change from 1 Dec (Ahmed, 30 Nov):** the slideshow is now a 7-slide cut at reading pace (~4 words/s, 35–45 s; tools/carousel/README.md). Judge the 26–30 Nov pairs (fast, 16 s) and the 1 Dec+ pairs (reading pace) separately.
 
 ## Earlier (22 Nov, from Instagram web Insights)
 Kufr had the most shares and follows per viewer; the wife reel had the most reach and saves; 10 follows from ~2,900 viewers.
