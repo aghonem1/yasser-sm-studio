@@ -524,6 +524,35 @@
    "music": "hijaz-v1",
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)"
+  },
+  {
+   "track": "list",
+   "id": "l03",
+   "date": "2026-11-30",
+   "status": "scheduled",
+   "scheduled_for": "2026-11-30T12:30:00+08:00",
+   "duration_s": 59.0,
+   "title": "6 du'as of the prophets for forgiveness",
+   "theme": "the-evil-i",
+   "items": [
+    "7:23",
+    "11:47",
+    "2:128",
+    "28:16",
+    "38:35",
+    "21:87"
+   ],
+   "zernio_post_id": "6b0cc7de4b53976e0607590a",
+   "zernio_post_id_tt_yt": "6b0cc7e8bbc484bf94ad6009",
+   "dm_automation_ids": [
+    "6b0cc7f6984865678bbae2fe",
+    "6b0cc80951d9e55ec8dd44f9"
+   ],
+   "files": [
+    "2026-11-30_the-list-03_9x16_v1.mp4",
+    "2026-11-30_the-list-03_cover.jpg"
+   ],
+   "note": "Backlog L03 (The Evil I theme). Adam's English from The Evil I p.28 (verbatim); rest Saheeh International. 2:128 used words 9-16 only (sources differ in words 6-7). Yunus named via 21:87 'the man of the fish' with 37:139-142. DM carries all six Arabic + the Adam reflection link (how-does-temptation-begin), no buttons. New symbols: leaf, ark, kaaba, door, crown, fish."
   }
  ]
 }
