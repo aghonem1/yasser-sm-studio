@@ -553,6 +553,40 @@
     "2026-11-30_the-list-03_cover.jpg"
    ],
    "note": "Backlog L03 (The Evil I theme). Adam's English from The Evil I p.28 (verbatim); rest Saheeh International. 2:128 used words 9-16 only (sources differ in words 6-7). Yunus named via 21:87 'the man of the fish' with 37:139-142. DM carries all six Arabic + the Adam reflection link (how-does-temptation-begin), no buttons. New symbols: leaf, ark, kaaba, door, crown, fish."
+  },
+  {
+   "track": "B",
+   "id": "b05",
+   "n": 5,
+   "word": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+   "slug": "maliki-yawm-al-din",
+   "date": "2026-11-30",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.5 'Al-Fatihah - The Conversation That Maps the Way through Life' → 'Master of the Day of Judgement', p.36",
+   "verses": [
+    "1:4"
+   ],
+   "duration_s": 55.9,
+   "hook": "Maliki yawm al-din: not only a warning. Your lost right isn't lost.",
+   "hook_type": "correction aimed at you",
+   "hook_score": 85.6,
+   "hook_score_start": 77.8,
+   "test": "Track B: music v2 (beat-free ambient bed), fourth episode; end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "What comes to mind first: the account, or a right you lost? One word below.",
+   "zernio_post_id": "6b0d1432b9b26eaa05967a56",
+   "zernio_post_id_tt_yt": "6b0d1446b9b26eaa05967a9a",
+   "dm_automation_ids": [
+    "6b0d1453fc2e46cc42aa9cf2",
+    "6b0d1454ce3da0bcb687a275"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/for-whom-am-i-standing/",
+   "scheduled_for": "2026-11-30T23:15+08:00",
+   "files": [
+    "2026-11-30_my-prayer_phrase-05-maliki-yawm-al-din_9x16_v1.mp4",
+    "2026-11-30_my-prayer_phrase-05-maliki-yawm-al-din_9x16_v1_cover.jpg"
+   ],
+   "version": "v1 (kit v2; new kit props Sack, House, MineTag, Key, Crown)"
   }
  ]
 }

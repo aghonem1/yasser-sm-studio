@@ -623,3 +623,65 @@ export const CurveArrow: React.FC<{x0: number; y0: number; x1: number; y1: numbe
     </g>
   );
 };
+
+
+// =====================================================================================
+// B05 props (30 Nov 2026): flat, inked, simple. (x, y = centre of the bottom edge unless noted)
+// =====================================================================================
+// a tied cloth sack (a person's right / what is his); lost 0→1 turns it into a dashed empty outline
+export const Sack: React.FC<{x: number; y: number; s?: number; o?: number; rot?: number; glow?: number; lost?: number; ink?: string}> = ({x, y, s = 1, o = 1, rot = 0, glow = 0, lost = 0, ink = C.ink}) => {
+  if (o <= 0.001 || s <= 0) return null;
+  const body = 'M-62 0 Q -86 -40 -66 -82 Q -48 -112 -22 -118 L 22 -118 Q 48 -112 66 -82 Q 86 -40 62 0 Z';
+  const l = clamp(lost);
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+      {glow > 0 && <circle cy={-70} r={125} fill={C.sun} opacity={0.5 * glow} />}
+      <path d={body} fill="#b9773f" opacity={1 - l} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-22 -118 Q -40 -150 -16 -156 L 16 -156 Q 40 -150 22 -118" fill="#b9773f" opacity={1 - l} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-28 -120 L28 -120" stroke={C.acc} strokeWidth={10} strokeLinecap="round" opacity={1 - l} />
+      {l > 0 && <><path d={body} fill="none" stroke={ink} strokeWidth={5} strokeDasharray="14 12" opacity={l * 0.7} />
+        <path d="M-22 -118 Q -40 -150 -16 -156 L 16 -156 Q 40 -150 22 -118" fill="none" stroke={ink} strokeWidth={5} strokeDasharray="12 10" opacity={l * 0.7} /></>}
+    </g>
+  );
+};
+// a small house
+export const House: React.FC<{x: number; s?: number; o?: number; ink?: string}> = ({x, s = 1, o = 1, ink = C.ink}) => o <= 0.001 ? null : (
+  <g transform={`translate(${x} ${GROUND}) scale(${s})`} opacity={o}>
+    <rect x={-120} y={-190} width={240} height={190} fill={C.teal} stroke={ink} strokeWidth={7} />
+    <path d="M-150 -186 L0 -320 L150 -186 Z" fill="#8a6a4a" stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+    <rect x={-34} y={-110} width={68} height={110} fill="#e6a93b" stroke={ink} strokeWidth={6} />
+    <rect x={56} y={-150} width={44} height={44} fill={C.white} stroke={ink} strokeWidth={5} />
+    <rect x={-100} y={-150} width={44} height={44} fill={C.white} stroke={ink} strokeWidth={5} />
+  </g>
+);
+// a paper tag on a string that says MINE; x, y = where the string hangs from; fall 0→1 drops it away
+export const MineTag: React.FC<{x: number; y: number; s?: number; o?: number; p?: number; fall?: number; t?: number; text?: string}> = ({x, y, s = 1, o = 1, p = 1, fall = 0, t = 0, text = 'MINE'}) => {
+  if (o <= 0.001 || p <= 0) return null;
+  const f = clamp(fall); const sw = Math.sin(t * 3 + x) * 5 * (1 - f);
+  return (
+    <g transform={`translate(${x + f * 40} ${y + f * f * 420}) rotate(${sw + f * 70}) scale(${s * outBack(clamp(p))})`} opacity={o * (1 - clamp((f - 0.6) / 0.4))}>
+      <line x1={0} y1={0} x2={0} y2={34} stroke={C.ink} strokeWidth={4} />
+      <path d="M-58 34 L44 34 L64 62 L44 90 L-58 90 Z" fill={C.white} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
+      <circle cx={46} cy={62} r={6} fill="none" stroke={C.ink} strokeWidth={4} />
+      <text x={-8} y={73} textAnchor="middle" fontFamily={FT.enB} fontSize={30} letterSpacing={2} fill={C.acc}>{text}</text>
+    </g>
+  );
+};
+// a key (ownership); x, y = centre
+export const Key: React.FC<{x: number; y: number; s?: number; o?: number; rot?: number; glow?: number}> = ({x, y, s = 1, o = 1, rot = 0, glow = 0}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    {glow > 0 && <circle r={120} fill={C.sun} opacity={0.45 * glow} />}
+    <circle cx={-56} r={36} fill="#e6a93b" stroke={C.ink} strokeWidth={6} /><circle cx={-56} r={13} fill={C.white} stroke={C.ink} strokeWidth={5} />
+    <path d="M-22 -9 L70 -9 L70 9 L-22 9 Z" fill="#e6a93b" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M40 9 L40 32 L54 32 L54 9 M62 9 L62 26 L72 26 L72 9" fill="#e6a93b" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
+  </g>
+);
+// a crown (sovereignty); x, y = centre of the band's bottom
+export const Crown: React.FC<{x: number; y: number; s?: number; o?: number; rot?: number; glow?: number}> = ({x, y, s = 1, o = 1, rot = 0, glow = 0}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    {glow > 0 && <circle cy={-50} r={125} fill={C.sun} opacity={0.45 * glow} />}
+    <path d="M-80 0 L-90 -92 L-44 -50 L0 -112 L44 -50 L90 -92 L80 0 Z" fill="#e6a93b" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+    <rect x={-82} y={-22} width={164} height={22} fill="#c9a24a" stroke={C.ink} strokeWidth={5} />
+    {[-90, 0, 90].map((cx, i) => <circle key={i} cx={cx} cy={i === 1 ? -116 : -96} r={10} fill={C.acc} stroke={C.ink} strokeWidth={4} />)}
+  </g>
+);

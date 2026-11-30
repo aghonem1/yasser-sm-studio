@@ -1,0 +1,14 @@
+Track B · 05 · مَٰلِكِ يَوۡمِ ٱلدِّينِ — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 30 Nov 2026 SGT)
+Source: My Prayer, Ch.5 "Al-Fatihah - The Conversation That Maps the Way through Life" → "Master of the Day of Judgement", printed p.36
+("Then comes the reminder of the Day of Judgement, the day of account and recompense, when illusions of independent ownership fall away
+and it becomes clear that the affair belongs to Allah. In this world an oppressor may escape human judgement and a right may appear lost,
+but "Master of the Day of Judgement" restores the scale of the heart: nothing is lost with Allah. The recognised Qur'anic readings of this
+verse bring together complete ownership and complete sovereignty. Nothing escapes the dominion of Allah or His judgement.")
+Verse: 1:4 via quran/verse.py (both sources agree). Voice spelling = verse.py text with U+0671→U+0627, U+06E1→U+0652 and fatha+U+0670→fatha+alif (mechanical, no typing).
+Backlog working hook "Right after mercy: judgement. Why that order?" (39.2) not used: the section does not explain the order.
+Verse windows (no music): the hook's phrase, line 4 (the verse), line 12 (the verse). music.wav −240 dB in all three.
+Hooks: round 1 best 77.8, round 2 80.0, round 3 85.6 (chosen; faithful to "a right may appear lost … nothing is lost with Allah").
+ASR (ar) on src and final mix: "مالك يوم الدين" ×3. ASR (en) on final mix: every line. Mix −14.0 LUFS, true peak −1.0 dBFS. Duration 55.9 s.
+DM reflection: for-whom-am-i-standing (same book; no reflection on this verse yet).
+
+[curious] مَالِكِ يَوْمِ الدِّينِ: not only a warning. Your lost right isn't lost. [thoughtful] It names the Day of account and recompense. That Day, the illusion of owning anything on your own falls away. The whole affair belongs to Allah. [sincere] مَالِكِ يَوْمِ الدِّينِ. [thoughtful] In this world, an oppressor may escape people's judgement. A right may look lost. [warm] This verse restores the scale of your heart: nothing is lost with Allah. Its recognised readings join complete ownership and complete sovereignty. Nothing escapes His dominion or His judgement. Next prayer, when you reach it, let it set your heart's scale right. مَالِكِ يَوْمِ الدِّينِ. Nothing is lost. [curious] What comes to mind first: the account, or a right you lost? One word below. One phrase from your prayer, every day. Follow for the next one.

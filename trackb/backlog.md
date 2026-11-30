@@ -11,7 +11,7 @@ Hooks below are working ideas: write 5, score with tools/ig/hookscore.py, keep t
 | B02 | Bismillah al-Rahman al-Rahim | verse.py 1:1 | Ch.5 "In the Name of Allah, the Entirely Merciful…" p.34 | 1:1 | "Bismillah before Al-Fatihah: you don't start with your strength." (83.0→85.6) | done (27 Nov) |
 | B03 | Al-hamdu lillahi Rabb al-'alamin | verse.py 1:2 | Ch.5 "All praise belongs to Allah, Lord of all worlds" p.35 | 1:2 | "Alhamdulillah isn't only 'thank you.' You didn't make yourself, Allah did." (52.2→93.8) | done (28 Nov) |
 | B04 | Al-Rahman al-Rahim | verse.py 1:3 | Ch.5 "The Entirely Merciful, the Especially Merciful" p.35 | 1:3 | "Ar-Rahman ar-Rahim isn't only a feeling. It brings you back after a mistake." (61.2→88.0; "Why twice?" dropped: the section does not answer it) | done (29 Nov) |
-| B05 | Maliki yawm al-din | verse.py 1:4 | Ch.5 "Master of the Day of Judgement" p.36 | 1:4 | "Right after mercy: judgement. Why that order?" | todo |
+| B05 | Maliki yawm al-din | verse.py 1:4 | Ch.5 "Master of the Day of Judgement" p.36 | 1:4 | "Maliki yawm al-din: not only a warning. Your lost right isn't lost." (77.8→85.6; "Why that order?" dropped: the section does not explain the order) | done (30 Nov) |
 | B06 | Iyyaka na'budu | verse.py 1:5 | Ch.5 "You alone we worship" p.36 | 1:5 | "'You alone.' Then who else have you been working for?" | todo |
 | B07 | wa iyyaka nasta'in | verse.py 1:5 | Ch.5 "And You alone we ask for help" p.37 | 1:5 | "You say 'help me' in every rak'ah. Do you mean it?" | todo |
 | B08 | Ihdina al-sirat al-mustaqim | verse.py 1:6 | Ch.5 "Guide us to the straight path" p.37 | 1:6 | "Already Muslim, and still asking for guidance. Why?" | todo |
