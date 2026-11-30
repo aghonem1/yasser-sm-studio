@@ -116,5 +116,27 @@
   "source": "mirror",
   "reflection_published": "2026-11-29",
   "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT (no scheduled mirror runs today before that). Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB/YT. Slideshow 16.0 s, -13.9 LUFS, music zeroed under slide 4 (English quotation of 22:78)."
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "where-does-repentance-begin",
+  "book": "The Evil I",
+  "slides": 10,
+  "cover_hook": "Still defending yourself before Allah?",
+  "hook_score_before": 87.0,
+  "hook_score_after": 87.0,
+  "zernio_post_ids": {
+   "carousel": "6b0cde4a8db1637434d57604",
+   "slideshow_reel": "6b0cde58ea9b7020d991b399",
+   "slideshow_youtube": "6b0cde605fd89a520f8d1e11"
+  },
+  "scheduled_for": {
+   "carousel": "2026-11-30T12:30:00+08:00",
+   "slideshow_reel": "2026-11-30T16:30:00+08:00",
+   "slideshow_youtube": "2026-11-30T16:30:00+08:00"
+  },
+  "source": "mirror",
+  "reflection_published": "2026-11-30",
+  "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB/YT. Slideshow 16.0 s, -13.9 LUFS, music zeroed under slide 3 (English quotation of 20:122). Direct curl PUT uploads worked (no relay)."
  }
 ]
