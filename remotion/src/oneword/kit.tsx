@@ -1,0 +1,525 @@
+import React from 'react';
+import {AbsoluteFill, Img, staticFile, continueRender, delayRender, spring, getInputProps} from 'remotion';
+import {Mark} from '../lib/icons';
+
+// =====================================================================================
+// One Word kit (Track A), v1 — 1 Dec 2026, Ahmed: "professional, consistent videos for reel A, like The List and Track B".
+// Locked like list/List.tsx and trackb/kit.tsx: an episode only supplies its storyboard, its timeline and which templates
+// and props go in each slot. Do not restyle per episode. What the kit guarantees:
+//  - ONE transition grammar: the content area (380–1265) is a strip of "slots"; moving to the next idea is a sideways glide
+//    of the whole page (0.5 s, slight dip), never a fade-out/fade-in in place, so two scenes can never double-expose.
+//    Inside a slot, beats change in place: headline swaps (old lifts out fully before the new rises), strikes, ticks, pops.
+//  - Strikes are measured: <Struck> sits on the exact text box (trailing letter-spacing removed, no rotation), so the
+//    line always crosses the word it means, end to end.
+//  - ONE drawing style: every prop is a filled, gold-gradient object with a dark outline and a highlight (no thin stock
+//    icons), sized from a fixed scale (S, M, L).
+//  - Fixed zones and fixed template geometry: headline 384–700 · stage 700–1265 · captions 1290–1490 · bar 1512.
+//  - QA: every template registers its boxes; with inputProps {qa: true} the frame reports overlaps, zone breaches and
+//    off-screen items to the browser console (remotion/qa_oneword.mjs fails on any).
+// =====================================================================================
+
+export const FPS = 30, W = 1080, H = 1920, CX = 540, STAGE_Y = 985;
+export const INK = '#070c17', NAVY = '#0d172a', GOLD = '#c9a457', GOLDL = '#f1d08a', CREAM = '#efe7d6', SLATE = '#9fb2d0',
+  SAND = '#d9b48a', BROWN = '#8c6629', RED = '#d9624f', OUT = '#3a2a10';
+export const SIZE = {S: 120, M: 190, L: 280};
+
+// ---------- fonts ----------
+const FONTS: [string, string, string?, string?][] = [
+  ['YFCinzel', 'YF-Cinzel.ttf'], ['YFCinzelB', 'YF-CinzelB.ttf'], ['YFSpectralSB', 'YF-SpectralSB.ttf'],
+  ['SpectralFull', 'Spectral-SemiBold-full.ttf'], ['YFCormIt', 'YF-CormorantIt.ttf'], ['CormFull', 'CormorantGaramond-Italic.ttf', 'italic', '600'],
+  ['YFPlex', 'YF-Plex.ttf'], ['Amiri', 'Amiri-Bold.ttf'], ['AmiriQuran', 'AmiriQuran.ttf'], ['SchB', 'ScheherazadeNew-Bold.ttf'],
+];
+let fontsAsked = false;
+export const loadFonts = () => {
+  if (fontsAsked || typeof document === 'undefined') return; fontsAsked = true;
+  const h = delayRender('oneword fonts');
+  Promise.all(FONTS.map(([fam, file, style, weight]) => new FontFace(fam, `url(${staticFile('fonts/' + file)})`, {style: style ?? 'normal', weight: weight ?? 'normal'})
+    .load().then((ff) => (document as any).fonts.add(ff)))).then(() => continueRender(h)).catch((e) => {console.error(e); continueRender(h);});
+};
+export const F = {cinzel: 'YFCinzel', cinzelB: 'YFCinzelB', body: 'YFSpectralSB, SpectralFull', it: 'YFCormIt, CormFull', plex: 'YFPlex', ar: 'Amiri', quran: 'AmiriQuran', arw: 'SchB, Amiri'};
+
+// ---------- easing / timing ----------
+export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const outCubic = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+export const outQuint = (x: number) => 1 - Math.pow(1 - clamp(x), 5);
+export const inQuint = (x: number) => Math.pow(clamp(x), 5);
+export const inOut = (x: number) => {x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;};
+export const outExpo = (x: number) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x)));
+export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+export const k = (t: number, a: number, d: number, e: (x: number) => number = outCubic) => e((t - a) / d);
+export const win = (t: number, a: number, b: number, fi = 0.3, fo = 0.25) => (t < a || t > b ? 0 : clamp(Math.min(fi ? (t - a) / fi : 1, fo ? (b - t) / fo : 1)));
+/** spring pop 0→1 (slight overshoot), the one entrance for every object */
+export const pop = (t: number, t0: number) => t < t0 ? 0 : spring({frame: (t - t0) * FPS, fps: FPS, config: {damping: 13, stiffness: 150, mass: 0.9}});
+/** the one exit: 0→1 over 0.22 s */
+export const gone = (t: number, t1: number) => inQuint((t - t1 + 0.22) / 0.22);
+
+export type Word = [string, number, number];
+export type Line = {text: string; words: Word[]; start: number; end: number};
+export const useTL = (TL: any) => {
+  const LINES: Line[] = TL.lines; const ST = LINES.map((l) => l.start);
+  const norm = (s: string) => s.toLowerCase().replace(/[,.?'…“”:;!]/g, '');
+  const wt = (i: number, w: string) => {for (const [x, s] of LINES[i].words) if (norm(x).startsWith(w)) return s; throw new Error(`word ${w} not in line ${i}`);};
+  return {LINES, ST, wt, VEND: TL.voice_end as number, TOTAL: TL.total as number};
+};
+
+// =====================================================================================
+// QA registry
+// =====================================================================================
+type QBox = {id: string; group: string; zone: 'head' | 'stage' | 'card' | 'caption' | 'free'; x0: number; y0: number; x1: number; y1: number};
+const QA = {on: false, boxes: [] as QBox[], slotDx: 0, slotScale: 1, still: true};
+export const qaBegin = () => {QA.on = !!(getInputProps() as any).qa; QA.boxes = [];};
+/** register a box in slot-local coordinates (the slot strip converts it); skipped while a glide is moving */
+export const reg = (id: string, group: string, zone: QBox['zone'], x0: number, y0: number, x1: number, y1: number, o = 1) => {
+  if (!QA.on || o < 0.5) return;
+  QA.boxes.push({id, group, zone, x0: x0 + QA.slotDx, y0, x1: x1 + QA.slotDx, y1});
+};
+const ZONES: Record<string, [number, number]> = {head: [372, 702], stage: [690, 1268], card: [376, 800], caption: [1280, 1500], free: [372, 1268]};
+export const QAReport: React.FC<{t: number; skip?: boolean}> = ({t, skip}) => {
+  if (!QA.on || skip) return null;
+  const B = QA.boxes; const bad: string[] = [];
+  for (const b of B) {
+    const [z0, z1] = ZONES[b.zone];
+    if (b.y0 < z0 - 2 || b.y1 > z1 + 2) bad.push(`ZONE ${b.id} (${b.zone}) y ${Math.round(b.y0)}–${Math.round(b.y1)}`);
+    if (b.x0 < 28 || b.x1 > W - 28) bad.push(`EDGE ${b.id} x ${Math.round(b.x0)}–${Math.round(b.x1)}`);
+  }
+  for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+    const a = B[i], b = B[j]; if (a.group === b.group) continue;
+    const ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), oy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+    if (ox > 8 && oy > 8) bad.push(`OVERLAP ${a.id} × ${b.id}`);
+  }
+  if (bad.length) console.warn(`QA t=${t.toFixed(2)} ${bad.join(' | ')}`);
+  return <AbsoluteFill style={{pointerEvents: 'none'}}>{B.map((b, i) => <div key={i} style={{position: 'absolute', left: b.x0, top: b.y0, width: b.x1 - b.x0, height: b.y1 - b.y0,
+    outline: `2px dashed ${bad.some((s) => s.includes(b.id)) ? '#ff3b3b' : 'rgba(120,255,160,.5)'}`}} />)}</AbsoluteFill>;
+};
+
+// =====================================================================================
+// page: background, chrome, captions, end card
+// =====================================================================================
+export const Defs = () => (
+  <defs>
+    <radialGradient id="kHaloW"><stop offset="0" stopColor={GOLDL} stopOpacity={0.55} /><stop offset="0.35" stopColor={GOLDL} stopOpacity={0.16} /><stop offset="1" stopColor={GOLDL} stopOpacity={0} /></radialGradient>
+    <linearGradient id="kGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f8e4ad" /><stop offset="0.55" stopColor="#dcae57" /><stop offset="1" stopColor="#a87a2c" /></linearGradient>
+    <linearGradient id="kRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ec8a74" /><stop offset="1" stopColor="#b0442f" /></linearGradient>
+    <linearGradient id="kGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2a4170" /><stop offset="0.6" stopColor="#14223f" /><stop offset="1" stopColor="#0a1325" /></linearGradient>
+    <linearGradient id="kLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="1" stopColor="#f3d590" /></linearGradient>
+    <filter id="kGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
+  </defs>
+);
+export const Svg: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', ...style}}><Defs />{children}</svg>
+);
+export const goldText: React.CSSProperties = {background: 'linear-gradient(180deg,#f8e4ad 0%,#e3b862 48%,#b4832f 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'};
+
+export const Background: React.FC<{t: number; dim?: number}> = ({t, dim = 0}) => (
+  <AbsoluteFill style={{background: `linear-gradient(180deg, ${INK} 0%, ${NAVY} 46%, ${INK} 100%)`}}>
+    <div style={{position: 'absolute', left: -240, top: 420, width: 1560, height: 1100,
+      background: 'radial-gradient(closest-side, rgba(40,62,104,.55) 0%, rgba(40,62,104,0) 100%)', opacity: 1 - 0.5 * dim}} />
+    <div style={{position: 'absolute', left: -560, top: 1180, width: 2200, height: 1200,
+      background: 'radial-gradient(closest-side, rgba(222,166,82,.30) 0%, rgba(222,166,82,.10) 45%, rgba(222,166,82,0) 100%)', opacity: (1 - 0.75 * dim) * (0.9 + 0.1 * Math.sin(t * 0.6))}} />
+    <Svg><rect width={W} height={H} filter="url(#kGrain)" opacity={0.045} /></Svg>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 48%, rgba(7,12,23,0) 52%, rgba(4,7,14,.78) 100%)'}} />
+  </AbsoluteFill>
+);
+export const Chrome: React.FC<{n: number; t: number; vend: number; bar?: boolean}> = ({n, t, vend, bar = true}) => (
+  <AbsoluteFill>
+    <div style={{position: 'absolute', top: 236, width: W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24}}>
+      <div style={{width: 170, height: 1.5, background: `linear-gradient(90deg, ${GOLD}00, ${GOLD})`}} />
+      <div style={{fontFamily: F.cinzelB, fontSize: 32, letterSpacing: 11, color: GOLD}}>YASSER FARES</div>
+      <div style={{width: 170, height: 1.5, background: `linear-gradient(90deg, ${GOLD}, ${GOLD}00)`}} />
+    </div>
+    <div style={{position: 'absolute', top: 290, width: W, textAlign: 'center', fontFamily: F.cinzel, fontSize: 23, letterSpacing: 7, color: CREAM, opacity: 0.72}}>
+      ONE WORD &nbsp;·&nbsp; {String(n).padStart(2, '0')} &nbsp;·&nbsp; FROM THE MIRROR</div>
+    {bar && <div style={{position: 'absolute', top: 1512, left: 160, width: W - 320, height: 2, background: 'rgba(201,164,87,.18)', borderRadius: 2}}>
+      <div style={{width: `${clamp(t / vend) * 100}%`, height: 2, background: GOLDL, borderRadius: 2}} /></div>}
+  </AbsoluteFill>
+);
+
+const rowsOf = (ws: Word[], key: string): Word[][] => {
+  const L = (w: string) => (w === key ? 1.4 : 1) * w.length + 1; const tot = ws.reduce((s, w) => s + L(w[0]), 0);
+  if (tot <= 25) return [ws];
+  let best = 1, bd = 1e9, acc = 0;
+  for (let j = 1; j < ws.length; j++) {acc += L(ws[j - 1][0]); const d = Math.abs(acc - (tot - acc)); if (d < bd) {bd = d; best = j;}}
+  return [ws.slice(0, best), ws.slice(best)];
+};
+/** one spoken line at a time, words rise on their timestamp, one gold key word */
+export const Captions: React.FC<{t: number; LINES: Line[]; vend: number; keys: Record<number, string>; from?: number; to?: number}> = ({t, LINES, vend, keys, from = 1, to}) => {
+  const last = to ?? LINES.length - 1; const ST = LINES.map((l) => l.start);
+  return <>{LINES.map((ln, i) => {
+    if (i < from || i > last) return null;
+    const nxt = i + 1 < LINES.length ? ST[i + 1] - 0.1 : vend - 0.05;
+    const a = win(t, ST[i] - 0.12, nxt, 0.12, 0.16); if (a <= 0) return null;
+    reg(`cap${i}`, 'cap', 'caption', 70, 1292, W - 70, 1492, a);
+    return <div key={i} style={{position: 'absolute', top: 1290, left: 60, width: W - 120, height: 200, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: a}}>
+      {rowsOf(ln.words, keys[i]).map((r, ri) => <div key={ri} style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', columnGap: 15, height: 86}}>
+        {r.map(([w, s], j) => {const p = k(t, s - 0.08, 0.28); const key = w === keys[i];
+          return <span key={j} style={{fontFamily: key ? F.it : F.body, fontSize: key ? 88 : 62, lineHeight: '86px', fontStyle: key ? 'italic' : 'normal', fontWeight: key ? 600 : 400,
+            display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 16}px)`, ...(key ? {padding: '0.16em 0.22em 0.04em 0.08em', margin: '-0.16em -0.14em -0.04em -0.08em'} : {}),
+            ...(key ? goldText : {color: CREAM}), filter: 'drop-shadow(0 3px 6px rgba(0,0,0,.6))'}}>{w}</span>;})}
+      </div>)}
+    </div>;})}</>;
+};
+
+export const EndCard: React.FC<{t: number; vend: number; followAt: number; n: number}> = ({t, vend, followAt, n}) => {
+  const te = t - vend; if (te < -0.25) return null;
+  const a = clamp((te + 0.25) / 0.35), q = k(t, vend - 0.1, 0.8, outExpo), q2 = k(t, vend + 0.2, 0.7, outExpo), q3 = k(t, followAt - 0.1, 0.6, outExpo);
+  const rv = (p: number, top: number, child: React.ReactNode) => <div style={{position: 'absolute', left: 0, top, width: W, textAlign: 'center', overflow: 'hidden', paddingBottom: 10}}>
+    <div style={{transform: `translateY(${(1 - p) * 105}%)`, opacity: clamp(p * 1.6)}}>{child}</div></div>;
+  return (
+    <AbsoluteFill style={{opacity: a}}>
+      <Background t={t} />
+      <Chrome n={n} t={t} vend={vend} bar={false} />
+      <div style={{position: 'absolute', left: CX - 420, top: 340, width: 840, height: 840, borderRadius: '50%', opacity: q, background: 'radial-gradient(circle, rgba(241,208,138,.22) 0%, rgba(241,208,138,0) 62%)'}} />
+      <Img src={staticFile('img/the-mirror.jpg')} style={{position: 'absolute', height: 580, left: '50%', top: 380, borderRadius: 4,
+        transform: `translateX(-50%) translateY(${(1 - q) * 30}px)`, opacity: q, boxShadow: '0 30px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(241,208,138,.35)'}} />
+      {rv(q2, 1000, <div style={{fontFamily: F.cinzelB, fontSize: 50, letterSpacing: '0.08em', ...goldText}}>ONE QUR'ANIC WORD A DAY</div>)}
+      {rv(q3, 1084, <div style={{fontFamily: F.it, fontStyle: 'italic', fontWeight: 600, fontSize: 56, color: CREAM}}>Follow for tomorrow's.</div>)}
+      <div style={{position: 'absolute', top: 1200, width: W, textAlign: 'center', fontFamily: F.plex, fontSize: 36, letterSpacing: 1, color: CREAM, opacity: 0.8 * q2}}>yasserfares.com</div>
+    </AbsoluteFill>
+  );
+};
+
+// =====================================================================================
+// type: headlines, measured strike, stamp, tag
+// =====================================================================================
+/** a strike that sits on the exact box of its children (no rotation); fontSize sets the bar thickness */
+export const Struck: React.FC<{p: number; size: number; c?: string; children: React.ReactNode}> = ({p, size, c = RED, children}) => (
+  <span style={{position: 'relative', display: 'inline-block', fontSize: size, lineHeight: 1}}>{children}
+    {p > 0 && <span style={{position: 'absolute', left: '-0.06em', top: '50%', height: '0.1em', marginTop: '-0.07em', width: `calc(${clamp(p)} * (100% + 0.12em))`,
+      borderRadius: '0.05em', background: c, boxShadow: '0 3px 10px rgba(0,0,0,.45)'}} />}
+  </span>
+);
+/** per-letter masked rise; the trailing letter-space is cancelled so the box ends at the last glyph */
+const KType: React.FC<{text: string; t: number; tin: number; size: number; color: React.CSSProperties; ls?: number}> = ({text, t, tin, size, color, ls = 0.06}) => {
+  const chars = Array.from(text); const track = 1 - outQuint((t - tin) / 0.8); const L = ls + 0.08 * track;
+  return <span style={{display: 'inline-block', whiteSpace: 'pre', fontFamily: F.cinzelB, fontSize: size, lineHeight: 1.18, letterSpacing: `${L}em`, marginRight: `${-L}em`}}>
+    {chars.map((c, i) => {const pin = outQuint((t - tin - i * 0.022) / 0.5);
+      return <span key={i} style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', padding: '0.12em 0.2em 0.2em', margin: '-0.12em -0.2em -0.2em'}}>
+        <span style={{display: 'inline-block', transform: `translateY(${(1 - pin) * 130}%)`, opacity: clamp(pin * 1.4), ...color}}>{c === ' ' ? ' ' : c}</span></span>;})}
+  </span>;
+};
+export type HeadLine = {text: string; big?: boolean; c?: 'gold' | 'cream' | 'red' | 'slate'; strike?: number; italic?: boolean; at?: number};
+const COL = {gold: goldText, cream: {color: CREAM}, red: {color: RED}, slate: {color: SLATE}};
+const fitSize = (text: string, size: number, italic?: boolean) => {const w = text.length * size * (italic ? 0.42 : 0.8); return w > 960 ? size * 960 / w : size;};
+/** the headline block: 1–2 lines, enters at tin, lifts out fully by tout. Small line 60, big line 98 (auto-fit to 960 px). */
+export const Head: React.FC<{t: number; id: string; lines: HeadLine[]; tin: number; tout?: number; y?: number; zone?: 'head' | 'free'}> = ({t, id, lines, tin, tout = 1e9, y = 392, zone = 'head'}) => {
+  if (t < tin - 0.05 || t > tout + 0.02) return null;
+  const out = gone(t, tout); let yy = y;
+  const rows = lines.map((l, i) => {const size = fitSize(l.text, l.big ? 98 : 60, l.italic); const top = yy; yy += size * (l.italic ? 1.3 : 1.25); return {l, i, size, top, at: l.at ?? tin + 0.12 * i};});
+  reg(`head-${id}`, `head-${id}`, zone, 80, y - 6, W - 80, yy, 1 - out);
+  return <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - out, transform: `translateY(${-36 * out}px)`}}>
+    {rows.map(({l, i, size, top, at}) => t < at - 0.05 ? null : <div key={i} style={{position: 'absolute', left: 0, top, width: W, textAlign: 'center', filter: 'drop-shadow(0 6px 18px rgba(0,0,0,.55))'}}>
+      {l.italic
+        ? <span style={{fontFamily: F.it, fontStyle: 'italic', fontWeight: 600, fontSize: size, color: CREAM, opacity: outQuint((t - at) / 0.45), display: 'inline-block',
+            transform: `translateY(${(1 - outQuint((t - at) / 0.45)) * 18}px)`}}>{l.text}</span>
+        : <Struck p={l.strike !== undefined ? outQuint((t - l.strike) / 0.3) : 0} size={size}>
+            <KType text={l.text} t={t} tin={at} size={size} color={COL[l.c ?? (l.big ? 'gold' : 'cream')]} /></Struck>}
+    </div>)}
+  </div>;
+};
+/** a rubber stamp that thumps in (gold or red) */
+export const Stamp: React.FC<{x: number; y: number; t: number; t0: number; text: string; gold?: boolean; size?: number; rot?: number; o?: number}> = ({x, y, t, t0, text, gold, size = 64, rot = -7, o = 1}) => {
+  const p = pop(t, t0); if (p <= 0 || o <= 0) return null;
+  const w = text.length * size * 0.82 + 80, h = size * 1.6;
+  reg(`stamp-${text}`, `stamp-${text}`, 'stage', x - w / 2, y - h / 2, x + w / 2, y + h / 2, o);
+  return <div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(p * 3) * o,
+    transform: `rotate(${rot}deg) scale(${1.45 - 0.45 * Math.min(1.04, p)})`}}>
+    <div style={{padding: '8px 30px', border: `7px solid ${gold ? GOLDL : RED}`, borderRadius: 16, fontFamily: F.cinzelB, fontSize: size, letterSpacing: '0.08em',
+      color: RED, background: gold ? 'rgba(30,26,14,.75)' : 'rgba(40,14,14,.75)', boxShadow: '0 12px 30px rgba(0,0,0,.5)'}}><span style={gold ? {...goldText, padding: '0 0.1em'} : {}}>{text}</span></div>
+  </div>;
+};
+/** a small Cinzel label under an object */
+export const Tag: React.FC<{x: number; y: number; o: number; text: string; c?: string; size?: number; group?: string; zone?: 'stage' | 'free'}> = ({x, y, o, text, c = GOLDL, size = 30, group, zone = 'stage'}) => {
+  if (o <= 0) return null; const w = text.length * size * 0.95 + 20;
+  reg(`tag-${text}`, group ?? `tag-${text}`, zone, x - w / 2, y, x + w / 2, y + size * 1.3, o);
+  return <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, textAlign: 'center', fontFamily: F.cinzelB, fontSize: size, letterSpacing: '0.18em', color: c,
+    opacity: clamp(o), transform: `translateY(${(1 - clamp(o)) * 12}px)`, whiteSpace: 'nowrap'}}>{text}</div>;
+};
+/** the episode's Arabic word, large, with its glow */
+export const ArabicWord: React.FC<{word: string; y: number; size: number; o?: number; zoom?: number}> = ({word, y, size, o = 1, zoom = 0}) => {
+  if (o <= 0) return null;
+  reg('arabic', 'arabic', 'free', CX - size * 1.6, y + size * 0.15, CX + size * 1.6, y + size * 1.4, o);
+  return <div style={{opacity: o}}>
+    <div style={{position: 'absolute', left: CX - size * 1.6, top: y + size * 0.75 - size * 1.6, width: size * 3.2, height: size * 3.2, borderRadius: '50%',
+      background: 'radial-gradient(closest-side, rgba(241,208,138,.30), rgba(241,208,138,.08) 55%, rgba(241,208,138,0))'}} />
+    <div dir="rtl" lang="ar" style={{position: 'absolute', left: 0, top: y, width: W, height: size * 1.5, textAlign: 'center', fontFamily: F.arw, fontSize: size, lineHeight: `${size * 1.5}px`,
+      color: '#efc874', transform: `scale(${1 + 0.1 * zoom})`, transformOrigin: '50% 60%', textShadow: `0 10px 30px rgba(0,0,0,.55), 0 0 ${60 + 40 * zoom}px rgba(241,208,138,.4)`}}>{word}</div>
+  </div>;
+};
+
+// =====================================================================================
+// the slot strip: one transition grammar
+// =====================================================================================
+const SLOT_W = 1180;
+/** camera position along the strip (float slot index) and the dip while gliding */
+export const stripAt = (t: number, bounds: number[]) => {
+  let pos = 0, moving = false;
+  for (const b of bounds) {const p = inOut((t - (b - 0.34)) / 0.5); pos += p; if (p > 0.001 && p < 0.999) moving = true;}
+  const frac = pos - Math.floor(pos);
+  return {pos, moving, scale: 1 - 0.045 * Math.sin(Math.PI * frac)};
+};
+/** renders each slot that is in view; a slot is a full-width page (content between 380 and 1265) */
+export const Strip: React.FC<{t: number; bounds: number[]; slots: React.FC<{t: number}>[]}> = ({t, bounds, slots}) => {
+  const {pos, scale, moving} = stripAt(t, bounds);
+  return <AbsoluteFill style={{clipPath: 'inset(372px 0 640px 0)'}}>
+    {slots.map((S, i) => {
+      const d = i - pos; if (Math.abs(d) > (moving ? 1.02 : 0.5)) return null;   // at rest only the current page exists
+      QA.slotDx = 0; QA.still = !moving;
+      return <AbsoluteFill key={i} style={{transform: `translateX(${d * SLOT_W * scale}px) scale(${scale})`, transformOrigin: `${CX}px 960px`}}><S t={t} /></AbsoluteFill>;
+    })}
+  </AbsoluteFill>;
+};
+export const stripMoving = (t: number, bounds: number[]) => stripAt(t, bounds).moving;
+
+// =====================================================================================
+// templates
+// =====================================================================================
+/** a glass card (fixed look) */
+export const Card: React.FC<{x: number; y: number; w: number; h: number; o: number; lit?: number; dim?: number; children?: React.ReactNode}> = ({x, y, w, h, o, lit = 0, dim = 0, children}) => o <= 0 ? null : (
+  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, opacity: clamp(o * 2) * (1 - 0.45 * dim), transform: `scale(${Math.min(1.03, 0.85 + 0.15 * o) + 0.02 * lit})`, borderRadius: 28,
+    background: `linear-gradient(160deg, rgba(36,52,86,${0.55 + 0.2 * lit}), rgba(10,17,32,.78))`,
+    boxShadow: `inset 0 0 0 2px rgba(241,208,138,${0.25 + 0.55 * lit}), 0 24px 50px rgba(0,0,0,.45), 0 0 ${50 * lit}px rgba(241,208,138,${0.18 * lit})`}}>
+    {children}
+  </div>
+);
+export type CardSpec = {label: string; prop: (s: number, lit: number) => React.ReactNode; tin: number; lit?: [number, number]; mark?: 'check' | 'x' | 'ban'; markAt?: number; dimAfterMark?: boolean};
+/** two cards side by side (fixed geometry). Optional OR badge between them. */
+export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: number; y?: number; h?: number}> = ({t, a, b, or, y = 790, h = 440}) => {
+  const one = (c: CardSpec, x: number, id: string) => {
+    const p = pop(t, c.tin); if (p <= 0) return null;
+    const lit = c.lit ? win(t, c.lit[0], c.lit[1], 0.15, 0.25) : 0; const mk = c.markAt !== undefined ? outQuint((t - c.markAt) / 0.35) : 0;
+    reg(`card-${id}`, `card-${id}`, 'stage', x, y, x + 420, y + h, p);
+    return <React.Fragment key={id}>
+      <Card x={x} y={y} w={420} h={h} o={p} lit={lit} dim={c.dimAfterMark && c.mark !== 'check' ? mk : 0}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 420, height: h - 110, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{position: 'relative', width: 0, height: 0}}>{c.prop(SIZE.M, lit)}</div></div>
+        <div style={{position: 'absolute', top: h - 92, width: 420, textAlign: 'center', fontFamily: F.cinzelB, fontSize: c.label.length > 12 ? 30 : 36, letterSpacing: '0.08em', color: lit > 0.5 ? GOLDL : CREAM}}>{c.label}</div>
+      </Card>
+      {c.mark && <Mark kind={c.mark} x={x + 360} y={y + 60} size={c.mark === 'check' ? 72 : 80} p={mk} sw={12} />}
+      {c.mark && c.mark !== 'check' && mk > 0 && <Mark kind={c.mark} x={x + 210} y={y + (h - 110) / 2} size={SIZE.M * 1.05} p={mk} sw={14} />}
+    </React.Fragment>;
+  };
+  const orP = or !== undefined ? outQuint((t - or) / 0.3) : 0;
+  return <>
+    {one(a, 70, 'a')}{one(b, 590, 'b')}
+    {orP > 0 && <div style={{position: 'absolute', left: CX - 40, top: y + h / 2 - 40, width: 80, height: 80, borderRadius: '50%', opacity: orP, display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: NAVY, boxShadow: `inset 0 0 0 3px ${GOLD}`, fontFamily: F.cinzelB, fontSize: 30, color: GOLDL}}>OR</div>}
+  </>;
+};
+export type RowSpec = {ok: string; okProp: (s: number) => React.ReactNode; okAt: number; no: string; noProp: (s: number) => React.ReactNode; noAt: number};
+/** a ✓ | ✗ ladder: each row is a gold card (ticked when said) beside a red-crossed card (struck when said) */
+export const Ladder: React.FC<{t: number; rows: RowSpec[]; y0?: number}> = ({t, rows, y0 = 740}) => <>
+  {rows.map((r, j) => {
+    const y = y0 + j * 262; const pOk = pop(t, r.okAt - 0.3), okP = outQuint((t - r.okAt - 0.05) / 0.3), pNo = pop(t, r.noAt - 0.35), xP = outQuint((t - r.noAt - 0.02) / 0.3);
+    const cell = (x: number, p: number, lit: number, dim: number, prop: React.ReactNode, label: React.ReactNode, id: string) => {
+      if (p <= 0) return null; reg(`row${j}${id}`, `row${j}${id}`, 'stage', x, y, x + 440, y + 220, p);
+      return <Card x={x} y={y} w={440} h={220} o={p} lit={lit} dim={dim}>
+        <div style={{position: 'absolute', left: 92, top: 110, width: 0, height: 0}}>{prop}</div>
+        <div style={{position: 'absolute', left: 178, top: 0, height: 220, display: 'flex', alignItems: 'center', fontFamily: F.cinzelB, fontSize: 40, letterSpacing: '0.06em', color: lit > 0.5 ? GOLDL : CREAM}}>{label}</div>
+      </Card>;
+    };
+    return <React.Fragment key={j}>
+      {cell(60, pOk, okP, 0, r.okProp(SIZE.S), r.ok, 'ok')}
+      {pOk > 0 && <Mark kind="check" x={460} y={y + 44} size={60} p={okP} sw={11} />}
+      {cell(580, pNo, 0, xP, r.noProp(SIZE.S), <Struck p={xP} size={40}><span style={{letterSpacing: '0.06em', marginRight: '-0.06em'}}>{r.no}</span></Struck>, 'no')}
+      {pNo > 0 && <Mark kind="x" x={980} y={y + 44} size={56} p={xP} sw={11} />}
+    </React.Fragment>;
+  })}
+</>;
+/** the verse card (Qur'anic text from excerpts.json only) */
+export const VerseCard: React.FC<{t: number; t0: number; t1: number; refTxt: string; ar: string; en: string[]; hlT?: [number, number][]; fs?: number}> = ({t, t0, t1, refTxt, ar, en, hlT = [], fs = 50}) => {
+  const a = win(t, t0, t1, 0.15, 0.2); if (a <= 0) return null;
+  const s = k(t, t0, 0.45, outExpo); const words = ar.split(' ');
+  reg('verse', 'verse', 'card', 96, 384, 984, 384 + 300, a);
+  return <div style={{position: 'absolute', top: 384, left: 96, width: 888, opacity: a, transform: `translateY(${(1 - s) * 20}px)`,
+    background: 'linear-gradient(180deg,#f6eedc,#ece0c4)', borderRadius: 14, padding: '20px 34px 22px', textAlign: 'center',
+    boxShadow: `inset 0 0 0 1.5px ${GOLD}, inset 0 0 0 7px #f3e9d3, inset 0 0 0 8px ${GOLD}77, 0 26px 60px rgba(0,0,0,.55)`}}>
+    <div style={{fontFamily: F.cinzelB, fontSize: 22, letterSpacing: 6, color: BROWN}}>{refTxt}</div>
+    <div dir="rtl" lang="ar" style={{fontFamily: F.quran, fontSize: fs, lineHeight: `${fs * 1.9}px`, color: NAVY, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', columnGap: 14}}>
+      <span style={{color: BROWN}}>{'﴿'}</span>
+      {words.map((w, j) => {const p = k(t, t0 + 0.2 + 0.08 * j, 0.4);
+        if (w === '|') return <span key={j} style={{display: 'inline-block', opacity: p, color: BROWN, fontFamily: F.ar, fontSize: fs * 0.6}}>{'۝'}</span>;
+        const lit = hlT.some(([jj, tt]) => jj === j && t >= tt);
+        return <span key={j} style={{display: 'inline-block', opacity: p, color: lit ? '#a06a0c' : NAVY}}>{w}</span>;})}
+      <span style={{color: BROWN}}>{'﴾'}</span>
+    </div>
+    <div style={{fontFamily: F.it, fontSize: 34, lineHeight: 1.22, color: '#2c3550', marginTop: 10}}>{en.map((l, i) => <div key={i}>{l}</div>)}</div>
+  </div>;
+};
+/** a big centred title for "the hard part" */
+export const TitleCard: React.FC<{t: number; text: string; tin: number; tout: number}> = ({t, text, tin, tout}) =>
+  <Head t={t} id="title" lines={[{text, big: true}]} tin={tin} tout={tout} y={760} zone="free" />;
+
+// =====================================================================================
+// props: one drawing style (filled gold gradient, dark outline 4 px at M, highlight), centred on (x, y), size s ≈ height
+// =====================================================================================
+const P: React.FC<{x: number; y: number; s: number; o?: number; rot?: number; glow?: number; children: React.ReactNode; vb?: number}> = ({x, y, s, o = 1, rot = 0, glow = 0, children, vb = 200}) => o <= 0 ? null :
+  <svg width={s} height={s} viewBox={`${-vb / 2} ${-vb / 2} ${vb} ${vb}`} style={{position: 'absolute', left: x - s / 2, top: y - s / 2, overflow: 'visible', opacity: o, transform: rot ? `rotate(${rot}deg)` : undefined,
+    filter: glow > 0 ? `drop-shadow(0 0 ${16 * glow}px rgba(241,208,138,${0.7 * glow})) drop-shadow(0 10px 16px rgba(0,0,0,.45))` : 'drop-shadow(0 10px 16px rgba(0,0,0,.45))'}}><Defs />{children}</svg>;
+
+/** a person: a point of light (warm = gold, cool = slate) */
+export const Orb: React.FC<{x: number; y: number; r?: number; o?: number; warm?: boolean; id?: string}> = ({x, y, r = 22, o = 1, warm = true, id}) => {
+  if (o <= 0) return null; if (id) reg(id, id, 'stage', x - r * 1.6, y - r * 1.6, x + r * 1.6, y + r * 1.6, o);
+  return <>
+    <div style={{position: 'absolute', left: x - r * 6, top: y - r * 6, width: r * 12, height: r * 12, borderRadius: '50%', opacity: o,
+      background: `radial-gradient(closest-side, ${warm ? 'rgba(241,208,138,.45)' : 'rgba(159,178,208,.42)'}, rgba(241,208,138,0))`}} />
+    <div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', opacity: o,
+      background: warm ? 'radial-gradient(circle at 35% 35%, #fff, #f6e2b0 45%, #e0b562 100%)' : 'radial-gradient(circle at 35% 35%, #fff, #c9d6ea 50%, #8ea3c4 100%)',
+      boxShadow: warm ? '0 0 18px rgba(241,208,138,.8)' : '0 0 16px rgba(159,178,208,.7)'}} />
+  </>;
+};
+export const Heart: React.FC<{x: number; y: number; s: number; o?: number; glow?: number}> = ({x, y, s, o = 1, glow = 0.4}) => (
+  <P x={x} y={y} s={s} o={o} glow={glow}>
+    <path d="M 0 70 C -95 10 -98 -66 -46 -76 C -18 -81 -4 -62 0 -44 C 4 -62 18 -81 46 -76 C 98 -66 95 10 0 70 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M -52 -52 C -70 -38 -66 -16 -54 -2" stroke="#fff6dc" strokeWidth={9} fill="none" strokeLinecap="round" opacity={0.7} />
+  </P>
+);
+export const Bulb: React.FC<{x: number; y: number; s: number; lit?: number; o?: number}> = ({x, y, s, lit = 0, o = 1}) => (
+  <P x={x} y={y} s={s} o={o} glow={lit}>
+    {lit > 0 && [0, 1, 2, 3, 4].map((i) => {const a = (-150 + i * 30) * Math.PI / 180; return <line key={i} x1={Math.cos(a) * 72} y1={-22 + Math.sin(a) * 72} x2={Math.cos(a) * (72 + 20 * lit)} y2={-22 + Math.sin(a) * (72 + 20 * lit)}
+      stroke={GOLDL} strokeWidth={9} strokeLinecap="round" opacity={lit} />;})}
+    <path d="M -50 -22 C -50 -78 50 -78 50 -22 C 50 6 30 20 26 42 L -26 42 C -30 20 -50 6 -50 -22 Z" fill={lit > 0.5 ? 'url(#kLit)' : 'url(#kGlass)'} stroke={GOLDL} strokeWidth={7} strokeLinejoin="round" />
+    <path d="M -14 40 L -14 6 C -14 -10 14 -10 14 6 L 14 40" stroke={lit > 0.5 ? BROWN : GOLD} strokeWidth={5} fill="none" />
+    <rect x={-30} y={44} width={60} height={14} rx={5} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <rect x={-26} y={58} width={52} height={14} rx={5} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <path d="M -12 74 L 12 74 L 6 84 L -6 84 Z" fill={BROWN} />
+    <path d="M -30 -46 C -38 -34 -38 -22 -34 -12" stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.45} />
+  </P>
+);
+export const Padlock: React.FC<{x: number; y: number; s: number; o?: number; red?: boolean; rot?: number}> = ({x, y, s, o = 1, red = true, rot = 0}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot}>
+    <path d="M -38 -6 L -38 -40 C -38 -88 38 -88 38 -40 L 38 -6" stroke={red ? '#c9cdd6' : GOLDL} strokeWidth={16} fill="none" strokeLinecap="round" />
+    <rect x={-62} y={-12} width={124} height={98} rx={18} fill={red ? 'url(#kRed)' : 'url(#kGold)'} stroke={OUT} strokeWidth={5} />
+    <circle cx={0} cy={26} r={13} fill={OUT} /><rect x={-5} y={30} width={10} height={28} rx={4} fill={OUT} />
+    <path d="M -50 0 L 50 0" stroke="#fff" strokeWidth={5} opacity={0.25} />
+  </P>
+);
+export const Bubble: React.FC<{x: number; y: number; s: number; o?: number; glow?: number}> = ({x, y, s, o = 1, glow = 0.3}) => (
+  <P x={x} y={y} s={s} o={o} glow={glow}>
+    <path d="M -80 -56 Q -80 -76 -60 -76 L 60 -76 Q 80 -76 80 -56 L 80 22 Q 80 42 60 42 L -14 42 L -46 74 L -42 42 L -60 42 Q -80 42 -80 22 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    {[-36, 0, 36].map((cx) => <circle key={cx} cx={cx} cy={-16} r={11} fill={OUT} />)}
+    <path d="M -62 -58 L 20 -58" stroke="#fff6dc" strokeWidth={7} strokeLinecap="round" opacity={0.6} />
+  </P>
+);
+export const Lantern: React.FC<{x: number; y: number; s: number; o?: number; lit?: number}> = ({x, y, s, o = 1, lit = 1}) => (
+  <P x={x} y={y} s={s} o={o} glow={lit}>
+    <circle cx={0} cy={-6} r={86} fill="url(#kHaloW)" opacity={lit} />
+    <path d="M -14 -92 A 14 14 0 1 1 14 -92" stroke={GOLDL} strokeWidth={7} fill="none" />
+    <path d="M -34 -66 L 34 -66 L 24 -80 L -24 -80 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <path d="M -40 -64 L 40 -64 L 34 54 L -34 54 Z" fill={lit > 0.5 ? 'url(#kLit)' : 'url(#kGlass)'} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M 0 -64 L 0 54 M -38 -4 L 38 -4" stroke={GOLD} strokeWidth={6} />
+    <rect x={-46} y={54} width={92} height={22} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+  </P>
+);
+export const Magnifier: React.FC<{x: number; y: number; s: number; o?: number; rot?: number}> = ({x, y, s, o = 1, rot = 0}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot} glow={0.5}>
+    <rect x={30} y={30} width={26} height={74} rx={10} transform="rotate(-45 43 67)" fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <circle cx={-14} cy={-14} r={52} fill="rgba(241,208,138,.12)" stroke="url(#kGold)" strokeWidth={14} />
+    <circle cx={-14} cy={-14} r={52} fill="none" stroke={OUT} strokeWidth={2} />
+    <path d="M -46 -30 C -40 -46 -28 -54 -14 -56" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.6} />
+  </P>
+);
+/** a coiled rope (used as a small "force / control" sign) */
+export const Coil: React.FC<{x: number; y: number; s: number; o?: number}> = ({x, y, s, o = 1}) => (
+  <P x={x} y={y} s={s} o={o}>
+    {[0, 1, 2].map((i) => <ellipse key={i} cx={-8 + i * 8} cy={-6 + i * 6} rx={62 - i * 6} ry={40 - i * 4} fill="none" stroke={SAND} strokeWidth={13} />)}
+    {[0, 1, 2].map((i) => <ellipse key={`d${i}`} cx={-8 + i * 8} cy={-6 + i * 6} rx={62 - i * 6} ry={40 - i * 4} fill="none" stroke={BROWN} strokeWidth={13} strokeDasharray="5 9" opacity={0.6} />)}
+    <path d="M 50 20 C 70 40 76 64 60 84" stroke={SAND} strokeWidth={13} fill="none" strokeLinecap="round" />
+  </P>
+);
+/** viewfinder corners (for "a single moment" framing) */
+export const Viewfinder: React.FC<{x: number; y: number; s: number; o?: number; c?: string}> = ({x, y, s, o = 1, c = CREAM}) => {
+  if (o <= 0) return null; const h = s / 2, L = s * 0.22;
+  return <Svg style={{opacity: o}}>{[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy], i) =>
+    <path key={i} d={`M ${x + sx * h} ${y + sy * (h - L)} L ${x + sx * h} ${y + sy * h} L ${x + sx * (h - L)} ${y + sy * h}`} stroke={c} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
+  </Svg>;
+};
+/** a solid arrow on a quadratic curve, drawn on with p (filled head) */
+export const Arrow: React.FC<{x0: number; y0: number; cx: number; cy: number; x1: number; y1: number; p: number; c?: string; w?: number}> = ({x0, y0, cx, cy, x1, y1, p, c = GOLDL, w = 12}) => {
+  if (p <= 0) return null;
+  const q = (u: number) => [(1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1];
+  const u = clamp(p), pts: string[] = [];
+  for (let i = 0; i <= 40; i++) {const [x, y] = q((u * i) / 40); pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);}
+  const [ex, ey] = q(u), [bx, by] = q(Math.max(0, u - 0.02)); const an = Math.atan2(ey - by, ex - bx); const hl = w * 3.2, hw = w * 2.2;
+  const tip = [ex + Math.cos(an) * hl * 0.55, ey + Math.sin(an) * hl * 0.55];
+  const l = [ex - Math.cos(an) * hl * 0.45 + Math.cos(an + Math.PI / 2) * hw, ey - Math.sin(an) * hl * 0.45 + Math.sin(an + Math.PI / 2) * hw];
+  const r = [ex - Math.cos(an) * hl * 0.45 - Math.cos(an + Math.PI / 2) * hw, ey - Math.sin(an) * hl * 0.45 - Math.sin(an + Math.PI / 2) * hw];
+  return <Svg style={{filter: 'drop-shadow(0 0 10px rgba(241,208,138,.4))'}}>
+    <polyline points={pts.join(' ')} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+    <path d={`M ${tip[0]} ${tip[1]} L ${l[0]} ${l[1]} L ${r[0]} ${r[1]} Z`} fill={c} stroke={c} strokeWidth={3} strokeLinejoin="round" opacity={clamp(u * 4)} />
+  </Svg>;
+};
+/** the signpost: a gold post with one arm (label on the arm); rot = arm angle. Drawn in its own small SVG (a full-frame SVG
+ *  with a filter inside a scaled card dropped frames in Chrome on 1 Dec 2026). */
+export const Signpost: React.FC<{x: number; y: number; s?: number; p?: number; o?: number; label?: string; rot?: number; glow?: number; id?: string}> =
+  ({x, y, s = 1, p = 1, o = 1, label = 'TRUTH', rot = -10, glow = 0, id}) => {
+  if (p <= 0.001 || o <= 0) return null;
+  const sc = s * Math.min(1.05, p); const VX = -90, VY = -470, VW = 400, VH = 490;
+  if (id) reg(id, id, 'stage', x - 60 * s, y - 360 * s, x + 270 * s, y + 12 * s, o);
+  return <svg width={VW * sc} height={VH * sc} viewBox={`${VX} ${VY} ${VW} ${VH}`} style={{position: 'absolute', left: x + VX * sc, top: y + VY * sc, overflow: 'visible',
+    opacity: o * clamp(p * 2), filter: glow > 0 ? `drop-shadow(0 0 ${22 * glow}px rgba(241,208,138,${0.7 * glow}))` : 'drop-shadow(0 14px 22px rgba(0,0,0,.5))'}}>
+    <Defs />
+    <ellipse cx={0} cy={4} rx={70} ry={12} fill="rgba(0,0,0,.35)" />
+    <path d="M -46 6 C -40 -14 40 -14 46 6 Z" fill="#3a3324" stroke={GOLD} strokeWidth={3} />
+    <rect x={-11} y={-330} width={22} height={334} rx={5} fill="url(#kGold)" stroke={OUT} strokeWidth={3} />
+    <circle cx={0} cy={-336} r={13} fill="url(#kGold)" stroke={OUT} strokeWidth={3} />
+    <g transform={`translate(0 -270) rotate(${rot})`}>
+      <path d="M 4 -42 H 210 L 262 0 L 210 42 H 4 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M 16 -30 H 204 L 244 0 L 204 30 H 16 Z" fill="none" stroke="#fff3cf" strokeWidth={2} opacity={0.6} />
+      <circle cx={22} cy={0} r={5} fill={OUT} />
+      <text x={124} y={12} textAnchor="middle" style={{fontFamily: F.cinzelB, fontSize: label.length > 6 ? 30 : 34, letterSpacing: '0.08em', fill: INK}}>{label}</text>
+    </g>
+  </svg>;
+};
+/** a rope thrown from the left edge with its loop around a target (control) */
+export const Rope: React.FC<{x1: number; y1: number; p: number; t: number; red?: number; o?: number; fall?: number; snap?: number}> = ({x1, y1, p, t, red = 0, o = 1, fall = 0, snap = 0}) => {
+  if (p <= 0 || o <= 0) return null;
+  const sw = Math.sin(t * 5.2) * 9 * (1 - red);
+  const d = `M -40 1240 C 180 1300 300 ${y1 - 220} ${x1 - 150} ${y1 - 30 + sw} S ${x1 - 76} ${y1 - 4 + sw * 0.5} ${x1 - 58} ${y1}`;
+  const loop = `M ${x1 - 58} ${y1} A 58 46 0 1 1 ${x1 - 57.9} ${y1 + 1}`;
+  const c = red > 0.5 ? RED : SAND; const pr = clamp(p * 1.25), pl = clamp((p - 0.7) / 0.3);
+  return <Svg style={{opacity: o, transform: `translateY(${fall * 240}px) rotate(${fall * 7}deg)`, transformOrigin: `${x1}px ${y1}px`, filter: 'drop-shadow(0 8px 14px rgba(0,0,0,.5))'}}>
+    <g style={{clipPath: snap > 0 ? `inset(0 ${snap * 60}% 0 0)` : undefined}}>
+      <path d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pr} stroke={c} strokeWidth={14} fill="none" strokeLinecap="round" />
+      <path d={d} pathLength={1} strokeDasharray="0.012 0.018" stroke={red > 0.5 ? '#7a2a22' : BROWN} strokeWidth={14} fill="none" opacity={pr >= 1 ? 0.7 : 0} />
+    </g>
+    {pl > 0 && <g transform={`rotate(${sw * 0.6} ${x1} ${y1})`} opacity={1 - snap}>
+      <path d={loop} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pl} stroke={c} strokeWidth={13} fill="none" strokeLinecap="round" />
+    </g>}
+  </Svg>;
+};
+
+// ---------- the valley road to the lamp of TRUTH (for "journey" scenes) ----------
+export const RC = (u: number) => {const y = 1250 - 520 * Math.pow(u, 0.82), x = 540 + 190 * Math.sin(u * 7.2 + 0.4) * (1 - u) ** 1.1, w = 46 * (1 - u) ** 1.6 + 3; return [x, y, w];};
+const ROADPOLY = (() => {const L: string[] = [], R: string[] = [];
+  for (let i = 0; i <= 80; i++) {const u = i / 80, [x, y, w] = RC(u), [x2, y2] = RC(Math.min(1, u + 0.01)), dx = x2 - x, dy = y2 - y, n = Math.hypot(dx, dy) || 1;
+    L.push(`${(x - (dy / n) * w).toFixed(1)},${(y + (dx / n) * w).toFixed(1)}`); R.push(`${(x + (dy / n) * w).toFixed(1)},${(y - (dx / n) * w).toFixed(1)}`);}
+  return 'M' + L.join(' L') + ' L' + R.reverse().join(' L') + ' Z';})();
+const CENTRE = 'M' + new Array(81).fill(0).map((_, i) => {const [x, y] = RC(i / 80); return `${x.toFixed(1)},${y.toFixed(1)}`;}).join(' L');
+export const LAMPU = [0.1, 0.22, 0.34, 0.46, 0.58, 0.69, 0.79, 0.88];
+const hill = (y0: number, amp: number, f: number, ph: number) => {let d = `M -60 1300 L -60 ${y0}`; for (let x = -60; x <= 1140; x += 20) d += ` L ${x} ${(y0 - amp * Math.sin(x * f + ph) - amp * 0.4 * Math.sin(x * f * 2.7 + ph * 2)).toFixed(1)}`; return d + ' L 1140 1300 Z';};
+export const VMASK = 'linear-gradient(180deg, rgba(0,0,0,0) 640px, #000 800px, #000 1160px, rgba(0,0,0,0) 1265px)';
+export const Valley: React.FC<{lit?: number; road?: number; lamps?: (i: number) => number; truth?: number}> = ({lit = 1, road = 1, lamps = () => 0, truth = 1}) => {
+  const [tx, ty] = RC(1);
+  return <Svg>
+    <rect x={-60} y={560} width={1200} height={260} fill="#14223f" opacity={0.3 * lit} />
+    {new Array(34).fill(0).map((_, j) => <circle key={j} cx={(j * 263) % 1080} cy={600 + ((j * 97) % 150)} r={j % 5 ? 1.4 : 2.2} fill={CREAM} opacity={(0.25 + 0.35 * ((j * 13) % 7) / 7) * lit} />)}
+    <circle cx={tx} cy={ty - 18} r={150} fill="url(#kHaloW)" opacity={truth} />
+    <path d={hill(760, 24, 0.006, 1.2)} fill="#1f2f52" stroke="rgba(201,164,87,.28)" strokeWidth={2} opacity={lit} />
+    <path d={hill(850, 30, 0.0045, 3.0)} fill="#182643" stroke="rgba(201,164,87,.22)" strokeWidth={2} opacity={lit} />
+    <path d={hill(960, 36, 0.0038, 0.4)} fill="#121e37" stroke="rgba(201,164,87,.18)" strokeWidth={2} opacity={lit} />
+    <path d={ROADPOLY} fill="#2b3a5e" opacity={0.9 * road} />
+    <path d={ROADPOLY} fill={SAND} opacity={0.12 * road} />
+    <path d={CENTRE} stroke={GOLDL} strokeWidth={2} fill="none" strokeDasharray="10 14" opacity={0.55 * road} />
+    {LAMPU.map((u, i) => {const [x, y, w] = RC(u); const side = i % 2 ? 1 : -1; const s = 1.2 * (1 - u) ** 1.2 + 0.25; const lx = x + side * (w + 14 * (1 - u) + 4); const on = lamps(i);
+      return <g key={i} opacity={road}>
+        <line x1={lx} y1={y} x2={lx} y2={y - 24 * s} stroke={SLATE} strokeWidth={2.2 * s} opacity={0.6} />
+        <circle cx={lx} cy={y - 24 * s} r={(6 * s + 2) * 5} fill="url(#kHaloW)" opacity={on} />
+        <circle cx={lx} cy={y - 24 * s} r={6 * s + 2} fill={on > 0.5 ? '#fff6dc' : '#55607a'} />
+      </g>;})}
+    <g opacity={truth}>
+      <line x1={tx} y1={ty} x2={tx} y2={ty - 30} stroke={GOLD} strokeWidth={4} />
+      <rect x={tx - 16} y={ty - 66} width={32} height={38} rx={6} fill="#fff6dc" stroke={GOLD} strokeWidth={4} />
+      <path d={`M ${tx - 20} ${ty - 66} L ${tx} ${ty - 82} L ${tx + 20} ${ty - 66} Z`} fill="url(#kGold)" />
+    </g>
+  </Svg>;
+};

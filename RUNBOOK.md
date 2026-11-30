@@ -45,7 +45,28 @@ The scores feed a rewrite loop; they are not just a report.
 It trims long inter-line gaps (with 6 ms fades), writes voice_raw.wav and timeline.json (lines → words, start, end; voice_end; total).
 Copy timeline.json to `remotion/src/episodes/timeline_epNN.json`.
 
-## 5. Animation — pictures that EXPLAIN (Ahmed, 22 Nov). Reference: remotion/src/episodes/Ep04_Balagh.tsx
+## 5. Animation — pictures that EXPLAIN (Ahmed, 22 Nov), built ONLY on the One Word kit (Ahmed, 1 Dec 2026)
+**Style lock (1 Dec 2026).** Ahmed: Track B and The List looked clean and smooth; Track A looked "broken, overlapped elements,
+crossing not aligned over the element, made by an amateur". Cause: every Track A episode was an ~800-line one-off file with
+hand-placed pixels, thin stock icons mixed with custom drawings and a dozen fade timings. From ep13 v2 every Track A episode is
+built on `remotion/src/oneword/kit.tsx` (navy and gold kept, Ahmed's choice) and copies `remotion/src/oneword/Ep13_Mudhakkir.tsx`.
+Do not restyle per episode; add new props to the kit in the same style. What the kit fixes by construction:
+- One transition grammar: the content area is a strip of pages (`Strip`, `bounds` = the line starts where the idea changes);
+  moving on = the page glides sideways (0.5 s). No fade-out/fade-in of scenes in place, so no double exposure. Inside a page,
+  beats change in place: `Head` swaps (old lifts out before the new types in), `Struck`, ticks, `pop` entrances.
+- Measured strikes: `Head` lines take `strike: <time>`; `Struck` wraps the exact text box (trailing letter-spacing cancelled,
+  no rotation). Never draw a strike by hand with a guessed width.
+- Fixed templates with fixed geometry: `Head` (headline zone 392–700, auto-fit), `ArabicWord`, `VerseCard` (Qur'an from
+  excerpts.json only), `TwoCards` (✓/✗/ban marks at fixed corners, OR badge), `Ladder` (✓ | ✗ rows), `TitleCard`, `Stamp`, `Tag`,
+  `Captions`, `EndCard`, `Valley` (road to the lamp), `Viewfinder`.
+- One drawing style: props are filled gold-gradient objects with a dark outline and a highlight (`Signpost`, `Lantern`, `Bulb`,
+  `Heart`, `Padlock`, `Bubble`, `Magnifier`, `Coil`, `Rope`, `Orb`, `Arrow`), sizes from `SIZE` (S/M/L). No Tabler line icons in Track A.
+  Draw new props in their own small SVG (a full-frame SVG with a filter inside a scaled card dropped frames on 1 Dec).
+- QA gate before the full render: `cd remotion && COMP=epNN node qa_oneword.mjs 5` must print `QA PASSED` (every template
+  registers its box; it fails on overlaps between groups, headline/stage/caption zone breaches and anything within 28 px of the
+  edges). Then stills, the full render and `tools/review_sheets.py` as §6/6a; check the frames of every card prop for drop-outs.
+The older per-episode files (`remotion/src/episodes/Ep04…Ep12`) are history; do not copy them.
+Earlier reference (still valid for the *thinking*): remotion/src/episodes/Ep04_Balagh.tsx
 Abstract decoration (rings, stars, dots of light with no meaning) is rejected. Every line gets a picture that makes its point.
 ### 5a. Storyboard first (written into the episode file's header comment, automatically, no approval step)
 For EVERY narration line write: line → picture → what the picture says. Then run the checks:
@@ -63,8 +84,8 @@ For EVERY narration line write: line → picture → what the picture says. Then
 - Pictograms: `remotion/src/lib/icons.tsx` → `<Icon name x y size p sw c rot />` draws any of 87 line icons (Tabler, MIT) with p 0→1;
   `<Mark kind="check|x|ban">`, `<StrikeIn p>` for crossing out text. To add icons: take more from @tabler/icons (npm pack) into lib/tabler.json.
   Custom drawings (mirror, lantern, road…) are welcome when an icon would be too generic.
-- Copy Ep04_Balagh.tsx, keep everything above the storyboard comment (palette, fonts, easing, Reveal, Background, Chrome, Card,
-  Caption) and the end card/assembly; rewrite KEY, the scenes and SCN. Change the series number in Chrome.
+- Copy remotion/src/oneword/Ep13_Mudhakkir.tsx: rewrite the storyboard header, KEYS, BOUNDS and the slot components; set N.
+  Import everything from ./kit. (Pre-kit instruction, retired 1 Dec 2026: "Copy Ep04_Balagh.tsx …".)
 - Style: navy ground with dawn glow; gold/cream line art (5–7 px), muted red (#d9624f) only for ✗/strike/ban; Cinzel caps labels,
   Cormorant italic for meanings; masked reveals; no heavy blur.
 - Zones: chrome 230–330 · top word/card/labels 372–700 · graphic 700–1260 · captions 1290–1490 · bar 1512. Lists may use 400–1250

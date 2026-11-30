@@ -10,7 +10,7 @@ import {Ep09, TOTAL as T09} from './episodes/Ep09_Qist';
 import {Ep10, TOTAL as T10} from './episodes/Ep10_Salih';
 import {Ep11, TOTAL as T11} from './episodes/Ep11_Fasad';
 import {Ep12, TOTAL as T12} from './episodes/Ep12_Islah';
-import {Ep13, TOTAL as T13} from './episodes/Ep13_Mudhakkir';
+import {Ep13, TOTAL as T13} from './oneword/Ep13_Mudhakkir';
 import {Web01R, TOTAL_R} from './episodes/Webinar01_Reel';
 import {Web01R1, TOTAL_R as TOTAL_R1} from './episodes/Webinar01_Story_R1';
 import {Web01R2, TOTAL_R as TOTAL_R2} from './episodes/Webinar01_Story_R2';

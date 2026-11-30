@@ -624,8 +624,8 @@
     "short_cut": "2026-12-01T21:30:00+08:00"
    },
    "files": [
-    "2026-12-01_the-mirror_one-word-13-mudhakkir_9x16_v1.mp4 / _v1_cover.jpg",
-    "2026-12-01_the-mirror_one-word-13-mudhakkir_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame: LOST?)"
+    "2026-12-01_the-mirror_one-word-13-mudhakkir_9x16_v2.mp4 / _v2_cover.jpg (posted; v1 replaced before publishing)",
+    "2026-12-01_the-mirror_one-word-13-mudhakkir_short_9x16_v2.mp4 / _short_9x16_v2_cover.jpg"
    ],
    "short_cut": "0.00–3.35 s (hook: CONTROL struck, ✗ on the rope) + 28.30–39.35 s (someone distant from faith may be quietly searching; someone we call lost may, in the sight of God, be moving towards truth) + end card (video 50.98–54.99 s, audio 50.80–54.81 s so the follow line starts clean); no verse",
    "short_ig": "not posted: RUNBOOK (27 Nov) Instagram Trial Reels need 1,000+ followers and learnings rule 2 keeps IG at one Track A reel a day",
@@ -633,7 +633,8 @@
    "check": "whisper-ar hears مذكر (no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -14.1 / -1.1); music -240 dB in the verse window 6.09–14.34 s; parakeet transcribes every line (two lines confirmed on isolated slices). Review round 1 (render 1): ONLY REMIND over CONTROL double exposure, two signposts overlapping at 6.3 s, falling padlocks crossing the captions, 8 s of a near-static viewfinder (now the camera finds the light in a dim valley, pushes in, then pulls back), MOVING TOWARDS TRUTH over CONTROL at 39.5 s, near-empty frames at 42.1 s and 46.3–48 s, small italics; fixed and re-rendered. All frames 0–160 checked for the Arabic word (a render-1 frame dropped it).",
    "music": "hijaz-v1",
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
-   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)"
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "v2 on the One Word kit (remotion/src/oneword/kit.tsx, 1 Dec 2026, Ahmed: Track A looked broken next to B and The List); same voice, timeline and mix; QA gate passed"
   }
  ]
 }
