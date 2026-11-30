@@ -587,6 +587,53 @@
     "2026-11-30_my-prayer_phrase-05-maliki-yawm-al-din_9x16_v1_cover.jpg"
    ],
    "version": "v1 (kit v2; new kit props Sack, House, MineTag, Key, Crown)"
+  },
+  {
+   "track": "A",
+   "n": 13,
+   "word": "مُذَكِّر",
+   "slug": "mudhakkir",
+   "date": "2026-12-01",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.2 p.16 (Our Duty Is to Convey, Not to Judge: 88:21–22; a reminder points towards the truth but does not force, speaks to mind and heart but takes control of neither; Every Person Has a Journey We Cannot See: someone distant from faith may be quietly searching, someone we consider lost may in the sight of God be moving towards truth) + Ch.1 p.13 (explain not control, invite not force; the judgement of hearts belongs to the One who created them)",
+   "verses": [
+    "88:21",
+    "88:22"
+   ],
+   "duration_s": 55.0,
+   "short_cut_s": 18.4,
+   "hook": "Control their faith? Not your job. You only remind.",
+   "hook_onscreen": "CONTROL / THEIR FAITH? + مُذَكِّر + rope at THEM → CONTROL struck → ONLY REMIND + signpost",
+   "hook_type": "real-life question",
+   "hook_score": 100.0,
+   "hook_score_start": 48.6,
+   "test": "first-3-seconds format held (ep13; the ep08–11 test is judged at the first audit from 1 Dec 11:00 UTC, and the queued hook-wording test starts only after that verdict): hook spoken from 0.03 s, Arabic word on frame 1, the rope already flying at THEM on frame 1, no branding animation before the hook; hook wording is a real-life question per the task brief",
+   "end_question": "Which do you try to reach first: the mind, or the heart? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b0e0137ab70c7638bbbb010",
+    "episode_tt_yt": "6b0e01459e4ae676acf86bda",
+    "short_tt_yt": "6b0e015ee07df8f8895a0af6"
+   },
+   "dm_automation_ids": [
+    "6b0e015319d0e0882e19407c",
+    "6b0e0154d63f0f3ff7e1da48"
+   ],
+   "dm_target": "Is it our duty to make others believe? (The Mirror Ch.2, published 28 Nov; same section as the episode)",
+   "scheduled_for": {
+    "episode": "2026-12-01T19:00:00+08:00",
+    "short_cut": "2026-12-01T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-01_the-mirror_one-word-13-mudhakkir_9x16_v1.mp4 / _v1_cover.jpg",
+    "2026-12-01_the-mirror_one-word-13-mudhakkir_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame: LOST?)"
+   ],
+   "short_cut": "0.00–3.35 s (hook: CONTROL struck, ✗ on the rope) + 28.30–39.35 s (someone distant from faith may be quietly searching; someone we call lost may, in the sight of God, be moving towards truth) + end card (video 50.98–54.99 s, audio 50.80–54.81 s so the follow line starts clean); no verse",
+   "short_ig": "not posted: RUNBOOK (27 Nov) Instagram Trial Reels need 1,000+ followers and learnings rule 2 keeps IG at one Track A reel a day",
+   "short_tiktok_timing": "kept at 21:30: learnings rule 3 watch item (near-zero TikTok batch on one of the two same-day posts) did not repeat on 30 Nov (ep12 main 346, ep12s 187 TikTok views)",
+   "check": "whisper-ar hears مذكر (no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -14.1 / -1.1); music -240 dB in the verse window 6.09–14.34 s; parakeet transcribes every line (two lines confirmed on isolated slices). Review round 1 (render 1): ONLY REMIND over CONTROL double exposure, two signposts overlapping at 6.3 s, falling padlocks crossing the captions, 8 s of a near-static viewfinder (now the camera finds the light in a dim valley, pushes in, then pulls back), MOVING TOWARDS TRUTH over CONTROL at 39.5 s, near-empty frames at 42.1 s and 46.3–48 s, small italics; fixed and re-rendered. All frames 0–160 checked for the Arabic word (a render-1 frame dropped it).",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)"
   }
  ]
 }

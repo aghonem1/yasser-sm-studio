@@ -23,7 +23,7 @@ Never invent a hadith, a scholarly position or a reference. Anything not in the 
 | 13 | صَالِح | صاد لام حاء | Ch.6 p.53–55 | 2:277, 2:220 | "Hours of prayer, and still not righteous? Ask your neighbour." (hook 27.6→80.0; aired as 10, 2:277 only) | done |
 | 14 | فَسَاد | فاء سين دال | Ch.6 p.59–60 | 2:11–12 | "Sure you're only doing good? The Qur'an warns: maybe not." (hook 48.6→100; aired as 11, + p.54–55) | done |
 | 15 | إِصْلَاح | صاد لام حاء | Ch.6 p.56 | 11:88 | "Who should you fix first? Not them. You." (hook 37.8→100; aired as 12) | done |
-| 16 | مُذَكِّر | ذال كاف راء | Ch.2 p.16 | 88:21–22 | "You are only a reminder." | todo |
+| 16 | مُذَكِّر | ذال كاف راء | Ch.2 p.16 | 88:21–22 | "Control their faith? Not your job. You only remind." (hook 48.6→100; aired as 13, + p.13) | done |
 | 17 | أُسْوَة | همزة سين واو | Ch.7 p.63–72 | 33:21 | "A city that didn't need sameness." | todo |
 | 18 | شُكْر | شين كاف راء | Ch.1 p.10 | 14:7, 76:3 | "The opposite of kufr isn't faith." | todo |
 | 19 | تُزَكُّوا | زاي كاف واو | Ch.5 p.47 | 53:32 | "Don't call yourself pure." | todo |

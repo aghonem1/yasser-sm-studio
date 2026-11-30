@@ -3,41 +3,41 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep12 islah (the last two lines are the follow line, spoken over the end card)
-    ('Who should you fix first?', 0, 4),
-    ('Not them. You.', 5, 7),
-    ('One word: iṣlāḥ.', 8, 10),
-    ('Reform: restoring something to a sound condition.', 11, 17),
-    ('No one can repair the whole world.', 18, 24),
-    ('But everyone can begin within reach:', 25, 30),
-    ('the self, the family,', 31, 34),
-    ('the workplace, and the words we share online.', 35, 42),
-    ("The Qur'an records the words of the Prophet Shu‘ayb:", 43, 51),
-    ('“I desire only to bring reform', 52, 57),
-    ('as far as I am able.”', 58, 63),
-    ('As far as I am able.', 64, 69),
-    ('Responsibility, and mercy.', 70, 72),
-    ("You're not asked to carry what's beyond you.", 73, 80),
-    ("Here's the hard part.", 81, 84),
-    ('Reform begins within.', 85, 87),
-    ("If you haven't disciplined your anger,", 88, 93),
-    ('you may spread anger in the name of religious passion.', 94, 103),
-    ('It can begin with an apology.', 104, 109),
-    ('Returning a right.', 110, 112),
-    ('A word that ends an argument.', 113, 118),
-    ('Not sharing the post that spreads anger.', 119, 125),
-    ('Who should you fix first?', 126, 130),
-    ('The first mirror we must clean is the self.', 131, 139),
-    ('Which is harder for you:', 140, 144),
-    ('an apology, or not sharing?', 145, 149),
-    ('Tell me below.', 150, 152),
-    ("One Qur'anic word a day.", 153, 157),
-    ("Follow for tomorrow's.", 158, 160),
+LINES = [   # ep13 mudhakkir (the last two lines are the follow line, spoken over the end card)
+    ('Control their faith?', 0, 2),
+    ('Not your job.', 3, 5),
+    ('You only remind.', 6, 8),
+    ('One word: mudhakkir.', 9, 11),
+    ('One who reminds.', 12, 14),
+    ("The Qur'an tells the Prophet:", 15, 19),
+    ('“So remind them;', 20, 22),
+    ('you are only one who reminds.', 23, 28),
+    ('You are not appointed to control them.”', 29, 35),
+    ('A reminder points towards the truth,', 36, 41),
+    ('but does not force anyone towards it.', 42, 48),
+    ('He speaks to the mind and the heart,', 49, 56),
+    ('but does not take control of either.', 57, 63),
+    ('Explain, not control.', 64, 66),
+    ('Invite, not force.', 67, 69),
+    ("Here's the hard part.", 70, 73),
+    ('Someone who seems distant from faith today', 74, 80),
+    ('may be quietly searching for it.', 81, 86),
+    ('Someone we call lost', 87, 90),
+    ('may, in the sight of God,', 91, 96),
+    ('be moving towards truth.', 97, 100),
+    ('So, control their faith? No.', 101, 105),
+    ('Remind, and leave the heart', 106, 110),
+    ('to the One who created it.', 111, 116),
+    ('Which do you try to reach first:', 117, 123),
+    ('the mind, or the heart?', 124, 128),
+    ('Tell me below.', 129, 131),
+    ("One Qur'anic word a day.", 132, 136),
+    ("Follow for tomorrow's.", 137, 139),
 ]
-VOICE_END_LINE = 27   # ep12: the end card starts with the follow line
+VOICE_END_LINE = 27   # ep13: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {0: 0.42, 1: 0.45, 2: 0.4, 3: 0.32, 4: 0.3, 7: 0.4, 10: 0.5, 11: 0.4, 12: 0.32, 13: 0.45, 14: 0.45, 15: 0.42, 17: 0.5, 21: 0.45, 22: 0.38, 23: 0.45, 25: 0.4, 26: 0.4}
+MAXG, KEEP_LONG = 0.3, {0: 0.35, 1: 0.3, 2: 0.4, 3: 0.3, 4: 0.4, 5: 0.3, 7: 0.45, 8: 0.45, 10: 0.4, 12: 0.4, 14: 0.5, 15: 0.45, 17: 0.4, 20: 0.5, 21: 0.4, 23: 0.45, 25: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8
