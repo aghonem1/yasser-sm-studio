@@ -1,0 +1,50 @@
+{
+ "handle": "@yasserfares_",
+ "url": "yasserfares.com/books/my-prayer/",
+ "series": "Reflections · My Prayer",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Facing Qiblah, but not your heart?",
+   "promise": "What the qiblah teaches the heart, from My Prayer.",
+   "swipe": false
+  },
+  {
+   "type": "text",
+   "head": "Life needs an orientation",
+   "body": "The qiblah teaches the heart something about life itself: that life cannot be sound without orientation."
+  },
+  {
+   "type": "text",
+   "head": "One direction, one Lord",
+   "body": "Separated by distance, language and culture, Muslims' faces meet in one direction, as their hearts are meant to meet in the worship of one Lord."
+  },
+  {
+   "type": "quote",
+   "quote": "A person with no inward qiblah may move quickly and still come no nearer to the true destination.",
+   "source": "My Prayer, Chapter Four"
+  },
+  {
+   "type": "text",
+   "head": "Which way is the heart pointed?",
+   "body": "Turning towards the qiblah is also a question about which way the heart is pointed, however busy the rest of us may be."
+  },
+  {
+   "type": "recap",
+   "head": "What the qiblah teaches",
+   "items": [
+    "Life needs an orientation.",
+    "Our faces meet in one direction.",
+    "Allah is not confined to it.",
+    "Moving fast is not coming nearer.",
+    "Ask which way your heart faces."
+   ]
+  },
+  {
+   "type": "cta",
+   "head": "Read more in My Prayer",
+   "ask": "Send this to someone whose days never stop moving.",
+   "url_line": "YASSERFARES.COM · MY PRAYER"
+  }
+ ]
+}
