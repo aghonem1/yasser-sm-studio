@@ -1,0 +1,19 @@
+Track B · 06 · إِيَّاكَ نَعۡبُدُ — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 1 Dec 2026 SGT)
+Source: My Prayer, Ch.5 "Al-Fatihah - The Conversation That Maps the Way through Life" → "You alone we worship", printed p.36
+("Here the surah turns from speaking about Allah to speaking to Him. ... you address Him directly: You alone we worship. The order of the
+words gives exclusivity: worship belongs to You alone. Worship is not confined to movements inside a mosque. Truthfulness at work is
+worship. Justice when angry is worship. Kindness to parents is worship. Mercy within the family is worship. Refusing what is unlawful when
+you could take it is worship. In every rak'ah you are saying: My Lord, I want my life to bear witness that I am Your servant. The verse
+does not say "I worship" but "we worship". ... the road to Allah does not erase your bond with people or your responsibility towards them.")
+Verse: 1:5 words 0–1 via quran/verse.py (both sources agree). Voice spelling = verse.py text with U+06E1→U+0652 (mechanical, no typing).
+Backlog working hook "'You alone.' Then who else have you been working for?" not used: the section does not say the viewer works for anyone else.
+Verse windows (no music): the hook's phrase, line 3 (the verse), line 12 (the verse). music.wav −240 dB in all three.
+Hooks: round 1 best 80.0, round 2 80.0, round 3 84.2 (chosen; faithful to "Worship is not confined to movements inside a mosque. Truthfulness at work is worship.").
+ASR (ar): whisper-turbo hears "إياك نابد / إيا كنابود" (drops the ʿayn). A single-phrase re-take (language ar, speed 0.85) transcribed the
+same way ("إياك نابت"), so it is the recogniser, not the voice; the one generation was kept (take.wav not used).
+ASR (en) on final mix: every line (line 9 "we, not I" confirmed on the isolated window). Mix −14.0 LUFS, true peak −1.0 dBFS. Duration 54.3 s.
+DM reflection: for-whom-am-i-standing (same book; it uses "You alone we worship" to bring the heart back; no reflection on this verse yet).
+Zernio: IG+FB 6b0e64da1f6806ab921bc6b0 (trackb-b06), TikTok+YouTube 6b0e64ed78095a3e154579db (trackb-b06-tt-yt), both 1 Dec 23:15 SGT.
+Comment-to-DM: IG 6b0e64fb26d0342b8b26f9d7, FB 6b0e64fc2ae677a2080edfd3.
+
+[curious] إِيَّاكَ نَعْبُدُ isn't only the mosque. Your truth at work is worship too. [thoughtful] Here the surah turns: now you speak to Him. The word order means: You alone. [sincere] إِيَّاكَ نَعْبُدُ. [thoughtful] Worship isn't only movements in a mosque. [warm] Truth at work is worship. Justice when you're angry is worship. Kindness to parents. Mercy in the family. Refusing the unlawful you could take. [thoughtful] And it says we, not I. The road to Allah keeps your bond with people. [warm] Next prayer, mean it: my life bears witness I am Your servant. [sincere] إِيَّاكَ نَعْبُدُ. In the mosque, and outside it. [curious] Where is it hardest: at work, when angry, or with family? One word below. One phrase from your prayer, every day. Follow for the next one.

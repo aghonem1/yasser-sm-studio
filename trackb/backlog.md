@@ -12,7 +12,7 @@ Hooks below are working ideas: write 5, score with tools/ig/hookscore.py, keep t
 | B03 | Al-hamdu lillahi Rabb al-'alamin | verse.py 1:2 | Ch.5 "All praise belongs to Allah, Lord of all worlds" p.35 | 1:2 | "Alhamdulillah isn't only 'thank you.' You didn't make yourself, Allah did." (52.2→93.8) | done (28 Nov) |
 | B04 | Al-Rahman al-Rahim | verse.py 1:3 | Ch.5 "The Entirely Merciful, the Especially Merciful" p.35 | 1:3 | "Ar-Rahman ar-Rahim isn't only a feeling. It brings you back after a mistake." (61.2→88.0; "Why twice?" dropped: the section does not answer it) | done (29 Nov) |
 | B05 | Maliki yawm al-din | verse.py 1:4 | Ch.5 "Master of the Day of Judgement" p.36 | 1:4 | "Maliki yawm al-din: not only a warning. Your lost right isn't lost." (77.8→85.6; "Why that order?" dropped: the section does not explain the order) | done (30 Nov) |
-| B06 | Iyyaka na'budu | verse.py 1:5 | Ch.5 "You alone we worship" p.36 | 1:5 | "'You alone.' Then who else have you been working for?" | todo |
+| B06 | Iyyaka na'budu | verse.py 1:5 | Ch.5 "You alone we worship" p.36 | 1:5 | "'You alone.' Then who else have you been working for?" | done (1 Dec; hook used: "Iyyaka na'budu isn't only the mosque. Your truth at work is worship too." 80.0→84.2) |
 | B07 | wa iyyaka nasta'in | verse.py 1:5 | Ch.5 "And You alone we ask for help" p.37 | 1:5 | "You say 'help me' in every rak'ah. Do you mean it?" | todo |
 | B08 | Ihdina al-sirat al-mustaqim | verse.py 1:6 | Ch.5 "Guide us to the straight path" p.37 | 1:6 | "Already Muslim, and still asking for guidance. Why?" | todo |
 | B09 | Sirat alladhina an'amta 'alayhim | verse.py 1:7 | Ch.5 "The path of those You have blessed" p.38 | 1:7 | "You don't ask for a path. You ask for people." | todo |

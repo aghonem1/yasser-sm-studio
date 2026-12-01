@@ -635,6 +635,40 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "v2 on the One Word kit (remotion/src/oneword/kit.tsx, 1 Dec 2026, Ahmed: Track A looked broken next to B and The List); same voice, timeline and mix; QA gate passed"
+  },
+  {
+   "track": "B",
+   "id": "b06",
+   "n": 6,
+   "word": "إِيَّاكَ نَعۡبُدُ",
+   "slug": "iyyaka-nabudu",
+   "date": "2026-12-01",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.5 'Al-Fatihah - The Conversation That Maps the Way through Life' → 'You alone we worship', p.36",
+   "verses": [
+    "1:5"
+   ],
+   "duration_s": 54.3,
+   "hook": "Iyyaka na'budu isn't only the mosque. Your truth at work is worship too.",
+   "hook_type": "correction aimed at you",
+   "hook_score": 84.2,
+   "hook_score_start": 80.0,
+   "test": "Track B: music v2 (beat-free ambient bed), fifth episode (verdict due at the audit from 2 Dec 15:15 UTC); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Where is it hardest: at work, when angry, or with family? One word below.",
+   "zernio_post_id": "6b0e64da1f6806ab921bc6b0",
+   "zernio_post_id_tt_yt": "6b0e64ed78095a3e154579db",
+   "dm_automation_ids": [
+    "6b0e64fb26d0342b8b26f9d7",
+    "6b0e64fc2ae677a2080edfd3"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/for-whom-am-i-standing/",
+   "scheduled_for": "2026-12-01T23:15+08:00",
+   "files": [
+    "2026-12-01_my-prayer_phrase-06-iyyaka-nabudu_9x16_v1.mp4",
+    "2026-12-01_my-prayer_phrase-06-iyyaka-nabudu_9x16_v1_cover.jpg"
+   ],
+   "version": "v1 (kit v2; new kit props Mosque, Desk)"
   }
  ]
 }

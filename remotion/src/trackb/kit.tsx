@@ -685,3 +685,35 @@ export const Crown: React.FC<{x: number; y: number; s?: number; o?: number; rot?
     {[-90, 0, 90].map((cx, i) => <circle key={i} cx={cx} cy={i === 1 ? -116 : -96} r={10} fill={C.acc} stroke={C.ink} strokeWidth={4} />)}
   </g>
 );
+
+
+// =====================================================================================
+// B06 props (1 Dec 2026): flat, inked, simple. (x = centre of the bottom edge, on the ground line)
+// =====================================================================================
+// a small mosque: white hall, teal dome with a crescent finial, arched door, minaret on the right; glow 0→1 lights it
+export const Mosque: React.FC<{x: number; s?: number; o?: number; glow?: number; ink?: string}> = ({x, s = 1, o = 1, glow = 0, ink = C.ink}) => o <= 0.001 ? null : (
+  <g transform={`translate(${x} ${GROUND}) scale(${s})`} opacity={o}>
+    {glow > 0 && <circle cy={-250} r={360} fill={C.sun} opacity={0.42 * glow} />}
+    <rect x={172} y={-520} width={44} height={520} fill={C.white} stroke={ink} strokeWidth={7} />
+    <rect x={160} y={-420} width={68} height={18} rx={4} fill="#e6a93b" stroke={ink} strokeWidth={5} />
+    <path d="M168 -520 L194 -590 L220 -520 Z" fill={C.teal} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M-112 -228 C -112 -318, -44 -368, 0 -384 C 44 -368, 112 -318, 112 -228 Z" fill={C.teal} stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+    <line x1={0} y1={-384} x2={0} y2={-418} stroke={ink} strokeWidth={6} strokeLinecap="round" />
+    <path d="M-12 -440 A 16 16 0 1 0 10 -414 A 12 12 0 1 1 -12 -440 Z" fill="#e6a93b" stroke={ink} strokeWidth={3} />
+    <rect x={-150} y={-232} width={300} height={232} fill={C.white} stroke={ink} strokeWidth={7} />
+    <path d="M-40 0 L-40 -96 Q -40 -138 0 -146 Q 40 -138 40 -96 L40 0 Z" fill="#e6a93b" stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+    {[-100, 100].map((wx) => <path key={wx} d={`M${wx - 20} -110 L${wx - 20} -160 Q ${wx - 20} -184 ${wx} -188 Q ${wx + 20} -184 ${wx + 20} -160 L${wx + 20} -110 Z`} fill={glow > 0.3 ? '#ffe3a8' : C.teal} stroke={ink} strokeWidth={5} strokeLinejoin="round" />)}
+  </g>
+);
+// a desk with a laptop (work)
+export const Desk: React.FC<{x: number; s?: number; o?: number; ink?: string}> = ({x, s = 1, o = 1, ink = C.ink}) => o <= 0.001 ? null : (
+  <g transform={`translate(${x} ${GROUND}) scale(${s})`} opacity={o}>
+    <rect x={-120} y={-150} width={14} height={150} fill="#8a6a4a" stroke={ink} strokeWidth={5} />
+    <rect x={106} y={-150} width={14} height={150} fill="#8a6a4a" stroke={ink} strokeWidth={5} />
+    <rect x={-140} y={-164} width={280} height={20} rx={4} fill="#b9773f" stroke={ink} strokeWidth={6} />
+    <path d="M-70 -164 L-58 -258 L58 -258 L70 -164 Z" fill={ink} />
+    <path d="M-52 -172 L-44 -246 L44 -246 L52 -172 Z" fill={C.tealL} />
+    <rect x={-84} y={-172} width={168} height={10} rx={3} fill={ink} />
+    <path d="M80 -164 L80 -186 L128 -186 L128 -164" fill={C.white} stroke={ink} strokeWidth={4} />
+  </g>
+);

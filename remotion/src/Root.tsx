@@ -28,6 +28,7 @@ import {B02, TOTAL as TB02} from './trackb/B02_Bismillah';
 import {B03, TOTAL as TB03} from './trackb/B03_Alhamdulillah';
 import {B04, TOTAL as TB04} from './trackb/B04_RahmanRahim';
 import {B05, TOTAL as TB05} from './trackb/B05_MalikiYawmAlDin';
+import {B06, TOTAL as TB06} from './trackb/B06_IyyakaNabudu';
 // Track B episodes: import {BNN, TOTAL as TBNN} from './trackb/BNN_<slug>';
 // Register each new episode here: import {EpNN, TOTAL as TNN} from './episodes/EpNN_<slug>';
 export const Root: React.FC = () => (<>
@@ -53,6 +54,7 @@ export const Root: React.FC = () => (<>
   <Composition id="b03" component={B03} durationInFrames={Math.round(TB03 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="b04" component={B04} durationInFrames={Math.round(TB04 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="b05" component={B05} durationInFrames={Math.round(TB05 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b06" component={B06} durationInFrames={Math.round(TB06 * FPS)} fps={FPS} width={1080} height={1920} />
   {/* webinar teaser: full 16:9 explainer and the 9:16 short cut */}
   <Composition id="web01" component={Web01} durationInFrames={Math.round(TOTAL_FULL * FPS)} fps={FPS} width={1920} height={1080} />
   <Composition id="web01s" component={Web01S} durationInFrames={Math.round(TOTAL_SHORT * FPS)} fps={FPS} width={1080} height={1920} />
