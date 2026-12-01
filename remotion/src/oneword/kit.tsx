@@ -102,6 +102,9 @@ export const Defs = () => (
     <linearGradient id="kRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ec8a74" /><stop offset="1" stopColor="#b0442f" /></linearGradient>
     <linearGradient id="kGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2a4170" /><stop offset="0.6" stopColor="#14223f" /><stop offset="1" stopColor="#0a1325" /></linearGradient>
     <linearGradient id="kLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="1" stopColor="#f3d590" /></linearGradient>
+    <linearGradient id="kSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dbe4f2" /><stop offset="0.55" stopColor="#a9bad6" /><stop offset="1" stopColor="#71849f" /></linearGradient>
+    <linearGradient id="kSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f2d9b6" /><stop offset="0.55" stopColor="#d9b48a" /><stop offset="1" stopColor="#a9805a" /></linearGradient>
+    <linearGradient id="kWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c99a55" /><stop offset="1" stopColor="#7d5524" /></linearGradient>
     <filter id="kGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
   </defs>
 );
@@ -523,3 +526,103 @@ export const Valley: React.FC<{lit?: number; road?: number; lamps?: (i: number) 
     </g>
   </Svg>;
 };
+
+
+// =====================================================================================
+// props added for ep14 (uswah, 2 Dec 2026), same style: filled gradient, dark outline, highlight
+// =====================================================================================
+/** a house; roof = gable | flat | vault, tone = gold | slate | sand (different communities without any religious symbol) */
+export const House: React.FC<{x: number; y: number; s: number; o?: number; roof?: 'gable' | 'flat' | 'vault'; tone?: 'gold' | 'slate' | 'sand'; lit?: number; glow?: number}> =
+  ({x, y, s, o = 1, roof = 'gable', tone = 'gold', lit = 0, glow = 0}) => {
+  const fill = tone === 'gold' ? 'url(#kGold)' : tone === 'slate' ? 'url(#kSlate)' : 'url(#kSand)';
+  const win = lit > 0.5 ? 'url(#kLit)' : 'url(#kGlass)';
+  return <P x={x} y={y} s={s} o={o} glow={glow}>
+    {roof === 'gable' && <path d="M -84 -14 L 0 -92 L 84 -14 Z" fill={fill} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />}
+    {roof === 'flat' && <path d="M -76 -14 L -76 -46 L -50 -46 L -50 -34 L -22 -34 L -22 -46 L 22 -46 L 22 -34 L 50 -34 L 50 -46 L 76 -46 L 76 -14 Z" fill={fill} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />}
+    {roof === 'vault' && <path d="M -78 -14 C -78 -96 78 -96 78 -14 Z" fill={fill} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />}
+    <rect x={-68} y={-16} width={136} height={100} rx={4} fill={fill} stroke={OUT} strokeWidth={5} />
+    <rect x={-16} y={30} width={32} height={54} rx={14} fill={OUT} />
+    <rect x={-54} y={4} width={28} height={28} rx={4} fill={win} stroke={OUT} strokeWidth={4} />
+    <rect x={26} y={4} width={28} height={28} rx={4} fill={win} stroke={OUT} strokeWidth={4} />
+    {lit > 0 && <circle cx={0} cy={30} r={70} fill="url(#kHaloW)" opacity={0.5 * lit} />}
+    <path d="M -58 -8 L 20 -8" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.35} />
+  </P>;
+};
+/** a brick wall that builds up row by row with p (centre x, base y), width w, height h */
+export const Wall: React.FC<{x: number; base: number; w?: number; h?: number; p: number; o?: number; fall?: number}> = ({x, base, w = 96, h = 280, p, o = 1, fall = 0}) => {
+  if (p <= 0 || o <= 0) return null; const R = 8, rh = h / R, bw = w / 2;
+  const rows = []; for (let r = 0; r < R; r++) {const q = clamp(p * R - r); if (q <= 0) break;
+    const off = r % 2 ? bw / 2 : 0;
+    for (let c = -1; c < 3; c++) {const x0 = -w / 2 + c * bw + off, x1 = x0 + bw, a = Math.max(x0, -w / 2), b = Math.min(x1, w / 2); if (b - a < 4) continue;
+      const dx = fall * (c - 0.5) * 60 * (1 + r * 0.3), dy = fall * (R - r) * 30;
+      rows.push(<rect key={`${r}-${c}`} x={a + 1.5} y={-(r + 1) * rh + rh * (1 - q) * 0.6} width={b - a - 3} height={rh - 3} rx={3} fill="url(#kSand)" stroke={OUT} strokeWidth={3}
+        opacity={q} transform={`translate(${dx} ${dy}) rotate(${fall * (c % 2 ? 20 : -15)} ${a} ${-(r + 0.5) * rh})`} />);}}
+  return <svg width={w + 400} height={h + 400} viewBox={`${-w / 2 - 200} ${-h - 200} ${w + 400} ${h + 400}`} style={{position: 'absolute', left: x - w / 2 - 200, top: base - h - 200, overflow: 'visible', opacity: o * (1 - fall),
+    filter: 'drop-shadow(0 10px 16px rgba(0,0,0,.5))'}}><Defs />{rows}</svg>;
+};
+/** the covenant: a parchment that unrolls sideways from its centre (p), with a short label */
+export const Scroll: React.FC<{x: number; y: number; w: number; p: number; o?: number; label?: string; glow?: number}> = ({x, y, w, p, o = 1, label = 'COVENANT', glow = 0}) => {
+  if (p <= 0 || o <= 0) return null; const ww = Math.max(40, w * outCubic(p)), h = 96;
+  return <div style={{position: 'absolute', left: x - ww / 2 - 30, top: y - h / 2 - 10, width: ww + 60, height: h + 20, opacity: o,
+    filter: `drop-shadow(0 12px 18px rgba(0,0,0,.5))${glow > 0 ? ` drop-shadow(0 0 ${20 * glow}px rgba(241,208,138,${0.6 * glow}))` : ''}`}}>
+    <div style={{position: 'absolute', left: 30, top: 14, width: ww, height: h - 8, background: 'linear-gradient(180deg,#f6eedc,#e6d6b2)', boxShadow: `inset 0 0 0 3px ${GOLD}`}}>
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', fontFamily: F.cinzelB, fontSize: 40, letterSpacing: '0.16em', color: BROWN,
+        opacity: clamp((p - 0.5) * 3), whiteSpace: 'nowrap'}}>{label}</div></div>
+    {[0, ww + 30].map((lx, i) => <div key={i} style={{position: 'absolute', left: lx, top: 0, width: 30, height: h + 20, borderRadius: 14,
+      background: 'linear-gradient(90deg,#a87a2c,#f8e4ad 45%,#c99a45)', boxShadow: `inset 0 0 0 3px ${OUT}`}} />)}
+  </div>;
+};
+/** a wooden hull with a gold rail (houses sit on its deck at y - 30*s/100); crack 0→1 draws a red crack */
+export const Ship: React.FC<{x: number; y: number; w: number; o?: number; crack?: number; rot?: number}> = ({x, y, w, o = 1, crack = 0, rot = 0}) => {
+  if (o <= 0) return null; const s = w / 400;
+  return <svg width={w} height={140 * s} viewBox="-200 -20 400 140" style={{position: 'absolute', left: x - w / 2, top: y - 20 * s, overflow: 'visible', opacity: o,
+    transform: `rotate(${rot}deg)`, transformOrigin: `${w / 2}px ${20 * s}px`, filter: 'drop-shadow(0 12px 18px rgba(0,0,0,.5))'}}>
+    <Defs />
+    <path d="M -196 0 L 196 0 L 160 92 C 60 104 -60 104 -160 92 Z" fill="url(#kWood)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    {[30, 58].map((yy) => <path key={yy} d={`M ${-186 + yy * 0.35} ${yy} L ${186 - yy * 0.35} ${yy}`} stroke={OUT} strokeWidth={3} opacity={0.6} />)}
+    <rect x={-200} y={-14} width={400} height={16} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <path d="M -180 -6 L 120 -6" stroke="#fff6dc" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+    {crack > 0 && <path d="M 30 4 L 18 26 L 38 44 L 22 64 L 34 86" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp(crack)} stroke={RED} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+  </svg>;
+};
+/** water from level y down past the stage, gently moving */
+export const Water: React.FC<{y: number; t: number; o?: number}> = ({y, t, o = 1}) => {
+  if (o <= 0) return null;
+  const wave = (yy: number, a: number, f: number, ph: number) => {let d = `M -40 ${yy}`; for (let xx = -40; xx <= 1120; xx += 20) d += ` L ${xx} ${(yy + a * Math.sin(xx * f + ph)).toFixed(1)}`; return d;};
+  const M = 'linear-gradient(180deg, #000 1120px, rgba(0,0,0,0) 1262px)';
+  return <Svg style={{opacity: o, WebkitMaskImage: M, maskImage: M}}>
+    <path d={wave(y, 8, 0.018, t * 2.2) + ' L 1120 1400 L -40 1400 Z'} fill="rgba(34,58,104,.88)" />
+    <path d={wave(y, 8, 0.018, t * 2.2)} stroke={GOLDL} strokeWidth={4} fill="none" opacity={0.75} />
+    <path d={wave(y + 34, 6, 0.022, t * 1.7 + 1)} stroke={SLATE} strokeWidth={3} fill="none" opacity={0.45} />
+    <path d={wave(y + 70, 5, 0.026, t * 1.3 + 2)} stroke={SLATE} strokeWidth={3} fill="none" opacity={0.3} />
+  </Svg>;
+};
+/** one footprint (gold), pointing up when rot = 0 */
+export const Foot: React.FC<{x: number; y: number; s: number; o?: number; rot?: number; left?: boolean}> = ({x, y, s, o = 1, rot = 0, left}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot} glow={0.3}>
+    <g transform={left ? 'scale(-1 1)' : undefined}>
+      <path d="M -6 -40 C 26 -42 34 -8 26 22 C 20 48 16 70 -4 72 C -24 74 -28 50 -26 26 C -24 0 -34 -38 -6 -40 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
+      {[[-20, -66, 11], [-2, -72, 9], [14, -68, 8], [27, -58, 7], [35, -45, 6]].map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />)}
+    </g>
+  </P>
+);
+export const Shield: React.FC<{x: number; y: number; s: number; o?: number; glow?: number}> = ({x, y, s, o = 1, glow = 0.5}) => (
+  <P x={x} y={y} s={s} o={o} glow={glow}>
+    <path d="M 0 -90 L 72 -62 L 66 8 C 58 54 24 80 0 92 C -24 80 -58 54 -66 8 L -72 -62 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M 0 -70 L 52 -50 L 48 6 C 42 40 18 60 0 70 C -18 60 -42 40 -48 6 L -52 -50 Z" fill="none" stroke="#fff3cf" strokeWidth={3} opacity={0.6} />
+    <path d="M -28 2 L -6 26 L 32 -22" stroke={OUT} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M -50 -52 L -10 -66" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.45} />
+  </P>
+);
+/** an arched bridge; p draws it out from both banks */
+export const Bridge: React.FC<{x: number; y: number; s: number; o?: number; p?: number; glow?: number}> = ({x, y, s, o = 1, p = 1, glow = 0.3}) => (
+  <P x={x} y={y} s={s} o={o * clamp(p * 3)} glow={glow}>
+    <g transform={`scale(${Math.max(0.01, outCubic(p))} 1)`}>
+      <path d="M -96 -4 L 96 -4 L 96 44 L 76 44 C 60 0 -60 0 -76 44 L -96 44 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+      <rect x={-100} y={-22} width={200} height={14} rx={5} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+      {[-72, -36, 0, 36, 72].map((px) => <rect key={px} x={px - 5} y={-48} width={10} height={28} rx={3} fill="url(#kGold)" stroke={OUT} strokeWidth={3} />)}
+      <rect x={-100} y={-54} width={200} height={10} rx={4} fill="url(#kGold)" stroke={OUT} strokeWidth={3} />
+      <path d="M -86 6 L 60 6" stroke="#fff6dc" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+    </g>
+  </P>
+);

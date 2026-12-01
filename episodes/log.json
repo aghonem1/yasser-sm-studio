@@ -669,6 +669,53 @@
     "2026-12-01_my-prayer_phrase-06-iyyaka-nabudu_9x16_v1_cover.jpg"
    ],
    "version": "v1 (kit v2; new kit props Mosque, Desk)"
+  },
+  {
+   "track": "A",
+   "n": 14,
+   "word": "أُسْوَة",
+   "slug": "uswah",
+   "date": "2026-12-02",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.7 p.63–72 (In the Messenger of God You Have an Excellent Example: 33:21; called not only to admire but to follow; A City of Different Communities: Muslims, Jewish tribes, people of the old pagan beliefs, built not on fear but on a covenant, each community kept its faith, partners in one city; From the Tribe to the Homeland: the city like a ship, the water would not ask about their religions; From the Charter to Our Lives: we follow him when we protect the rights of a neighbour who follows another faith, we may be different but we are not enemies; walls or bridges)",
+   "verses": [
+    "33:21"
+   ],
+   "duration_s": 60.1,
+   "short_cut_s": 20.6,
+   "hook": "Must your neighbour share your faith first? Not in the Prophet's Medina.",
+   "hook_onscreen": "SHARE YOUR FAITH / FIRST? + أُسْوَة + a wall rising between YOU and NEIGHBOUR → FIRST? struck, ✗ on the wall, it falls → NOT IN / MEDINA",
+   "hook_type": "real-life question",
+   "hook_score": 83.0,
+   "hook_score_start": 44.4,
+   "test": "first-3-seconds format held (ep14; the ep08–11 verdict was due at the first audit from 1 Dec 11:00 UTC and no audit has been committed yet, so the queued hook-wording test has not started): hook spoken from 0.03 s, Arabic word on frame 1, the wall already rising between YOU and NEIGHBOUR on frame 1, no branding animation before the hook; hook wording is a real-life question per the task brief",
+   "end_question": "The differences around you: walls, or bridges? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b0f534f4c8d87b5cb64c0f2",
+    "episode_tt_yt": "6b0f5363a41d2c19f211065b",
+    "short_tt_yt": "6b0f537cfbd675756e0f18e7"
+   },
+   "dm_automation_ids": [
+    "6b0f53725218e52353c40072",
+    "6b0f53728de6d8ea5d0a8bda"
+   ],
+   "dm_target": "All reflections (https://yasserfares.com/reflections/): no published reflection covers The Mirror Ch.7 / Medina yet; the three Mirror reflections are on kufr and judging hearts (Ch.1–2)",
+   "scheduled_for": {
+    "episode": "2026-12-02T19:00:00+08:00",
+    "short_cut": "2026-12-02T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-02_the-mirror_one-word-14-uswah_9x16_v1.mp4 / _cover.jpg (frame at 1.5 s: hook, Arabic word, wall between YOU and NEIGHBOUR)",
+    "2026-12-02_the-mirror_one-word-14-uswah_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 29.4 s: THE CITY WAS LIKE A SHIP)"
+   ],
+   "short_cut": "0.00–4.00 s (hook: FIRST? struck, the wall falls, NOT IN MEDINA) + 21.62–33.72 s (built on a covenant; each community kept its faith; partners in one city; the city was like a ship; the water would not ask anyone's religion) + end card 55.62–60.12 s; no verse; 40 ms audio fades at the cuts",
+   "short_ig": "not posted: RUNBOOK (27 Nov) Instagram Trial Reels need 1,000+ followers and learnings rule 2 keeps IG at one Track A reel a day",
+   "short_tiktok_timing": "kept at 21:30 (learnings rule 3 watch item; no audit since 30 Nov has moved it)",
+   "check": "parakeet hears 'Uswa' (whisper-ar 'أو سواء', not clearly wrong; no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -14.0 / -1.9); music -240 dB in the verse window 6.60–12.53 s; parakeet transcribes every line of the mix and of the short. QA gate (qa_oneword.mjs 5) PASSED. Review round 1 (render 1): 0.3 s headline gap before NOT IN MEDINA (h1 now types on 'Prophet's'), water body ended in a hard edge over the captions zone (now masked), ship tags wrapped to two lines and the strike sat between them (nowrap, spread), follow scene lasted ~0.5 s (slot boundary moved to 'protect' so the footprints walk during 'We follow him'); fixed, QA re-passed and re-rendered.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props House, Wall, Scroll, Ship, Water, Foot, Shield, Bridge (same filled-gradient style)"
   }
  ]
 }

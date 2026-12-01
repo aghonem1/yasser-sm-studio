@@ -3,41 +3,43 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep13 mudhakkir (the last two lines are the follow line, spoken over the end card)
-    ('Control their faith?', 0, 2),
-    ('Not your job.', 3, 5),
-    ('You only remind.', 6, 8),
-    ('One word: mudhakkir.', 9, 11),
-    ('One who reminds.', 12, 14),
-    ("The Qur'an tells the Prophet:", 15, 19),
-    ('“So remind them;', 20, 22),
-    ('you are only one who reminds.', 23, 28),
-    ('You are not appointed to control them.”', 29, 35),
-    ('A reminder points towards the truth,', 36, 41),
-    ('but does not force anyone towards it.', 42, 48),
-    ('He speaks to the mind and the heart,', 49, 56),
-    ('but does not take control of either.', 57, 63),
-    ('Explain, not control.', 64, 66),
-    ('Invite, not force.', 67, 69),
-    ("Here's the hard part.", 70, 73),
-    ('Someone who seems distant from faith today', 74, 80),
-    ('may be quietly searching for it.', 81, 86),
-    ('Someone we call lost', 87, 90),
-    ('may, in the sight of God,', 91, 96),
-    ('be moving towards truth.', 97, 100),
-    ('So, control their faith? No.', 101, 105),
-    ('Remind, and leave the heart', 106, 110),
-    ('to the One who created it.', 111, 116),
-    ('Which do you try to reach first:', 117, 123),
-    ('the mind, or the heart?', 124, 128),
-    ('Tell me below.', 129, 131),
-    ("One Qur'anic word a day.", 132, 136),
-    ("Follow for tomorrow's.", 137, 139),
+LINES = [   # ep14 uswah (the last two lines are the follow line, spoken over the end card)
+    ('Must your neighbour share your faith first?', 0, 6),
+    ("Not in the Prophet's Medina.", 7, 11),
+    ('One word: uswah.', 12, 14),
+    ('An example.', 15, 16),
+    ("The Qur'an says:", 17, 19),
+    ('“In the Messenger of God', 20, 24),
+    ('you certainly have an excellent example.”', 25, 30),
+    ('Medina held Muslims,', 31, 33),
+    ('Jewish tribes,', 34, 35),
+    ('and people of the old pagan beliefs.', 36, 42),
+    ('The Prophet, peace be upon him,', 43, 48),
+    ('did not build it on fear.', 49, 54),
+    ('He built it on a covenant.', 55, 60),
+    ('Each community kept its faith.', 61, 65),
+    ('All became partners in one city.', 66, 71),
+    ('The city was like a ship.', 72, 77),
+    ('If it were damaged,', 78, 81),
+    ("the water would not ask anyone's religion.", 82, 88),
+    ("Here's the hard part.", 89, 92),
+    ('We are called not only to admire this example,', 93, 101),
+    ('but to follow it.', 102, 105),
+    ('We follow him when we protect', 106, 111),
+    ('the rights of a neighbour of another faith.', 112, 119),
+    ('So, must they share your faith first? No.', 120, 127),
+    ('We may be different,', 128, 131),
+    ('but we are not enemies.', 132, 136),
+    ('The differences around you:', 137, 140),
+    ('walls, or bridges?', 141, 143),
+    ('Tell me below.', 144, 146),
+    ("One Qur'anic word a day.", 147, 151),
+    ("Follow for tomorrow's.", 152, 154),
 ]
-VOICE_END_LINE = 27   # ep13: the end card starts with the follow line
+VOICE_END_LINE = 29   # ep14: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {0: 0.35, 1: 0.3, 2: 0.4, 3: 0.3, 4: 0.4, 5: 0.3, 7: 0.45, 8: 0.45, 10: 0.4, 12: 0.4, 14: 0.5, 15: 0.45, 17: 0.4, 20: 0.5, 21: 0.4, 23: 0.45, 25: 0.4}
+MAXG, KEEP_LONG = 0.3, {0: 0.35, 1: 0.4, 3: 0.4, 4: 0.3, 6: 0.45, 9: 0.35, 11: 0.3, 12: 0.35, 14: 0.45, 17: 0.45, 18: 0.45, 20: 0.3, 22: 0.4, 25: 0.45, 27: 0.3, 28: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8

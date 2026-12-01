@@ -1,0 +1,17 @@
+One Word · 14 · أُسْوَة (uswah) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 2 Dec 2026 SGT)
+Sources: The Mirror Ch.7 "In the Messenger of God You Have an Excellent Example" p.63–72: 33:21 in the book's English ("In the Messenger
+of God you certainly have an excellent example", the short form the book gives at p.73); "This is the excellent example we are called not
+only to admire, but to follow" (p.64); "A City of Different Communities" (p.64: Muslim Emigrants and Helpers, several Jewish tribes, people
+who followed the traditional pagan beliefs of Arabia; "He did not build the new society upon fear. He built it upon a covenant"; p.4/p.72
+"Each community retained its faith, while all became partners"; "responsible partners in one city"); "From the Tribe to the Homeland"
+(p.66–67: "The city was like a ship ... If the ship were damaged, the water would not ask about their religions before reaching them");
+"From the Charter to Our Lives" (p.70: "We follow him when we protect the rights of a neighbour who follows another faith"; "We may be
+different, but we are not enemies"); "Let His Example Live Through Us" (p.70–71: "What do you do with the differences among the people
+around you? Do you turn them into walls or bridges?").
+Verse window (no music): lines 4–6 ("The Qur'an says:" + 33:21).
+End question from choices the book itself names (walls / bridges).
+ASR: parakeet hears "Uswa" on the Arabic word (whisper-ar splits it as "أو سواء"; not clearly wrong, no re-take). Parakeet transcribes every
+line of the source and of the mix (the "Tribes. Tribes" in the full-file pass is a 15-s chunk-boundary artefact; the isolated 13–17 s
+slice reads "Medina held Muslims, Jewish tribes, and people of the old").
+
+[curious] Must your neighbour share your faith first? Not in the Prophet's Medina. One word: أُسْوَة. An example. [thoughtful] The Qur'an says: "In the Messenger of God you certainly have an excellent example." Medina held Muslims, Jewish tribes, and people of the old pagan beliefs. The Prophet, peace be upon him, did not build it on fear. He built it on a covenant. Each community kept its faith. All became partners in one city. [serious] The city was like a ship. If it were damaged, the water would not ask anyone's religion. [lowering their voice] Here's the hard part. We are called not only to admire this example, but to follow it. We follow him when we protect the rights of a neighbour of another faith. [warm] So, must they share your faith first? No. We may be different, but we are not enemies. The differences around you: walls, or bridges? Tell me below. One Qur'anic word a day. Follow for tomorrow's.
