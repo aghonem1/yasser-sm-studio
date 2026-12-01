@@ -67,7 +67,11 @@ Keep reading
 
 ## More reflections
 
-Hold Firmly · 29 Nov 2026 ·
+My Prayer · 1 Dec 2026 ·
+### What does facing the qiblah teach the heart?
+
+The fourth chapter of My Prayer begins with the direction the body faces, and asks about the direction the heart faces.
+Read the reflection · Hold Firmly · 29 Nov 2026 ·
 ### What name did Allah choose for us?
 
 Hold Firmly begins its first chapter with the name Allah gave this Ummah, before any name we gave ourselves.
@@ -75,10 +79,6 @@ Read the reflection · The Mirror · 28 Nov 2026 ·
 ### Is it our duty to make others believe?
 
 The Mirror turns from what we cannot see in another person to what we have actually been asked to do.
-Read the reflection · My Prayer · 27 Nov 2026 ·
-### How can wudu prepare the heart for prayer?
-
-The third chapter of My Prayer follows the water from limb to limb and asks what each one has been doing.
 Read the reflection ·
 
 Watch and follow

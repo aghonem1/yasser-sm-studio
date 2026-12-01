@@ -65,7 +65,11 @@ Keep reading
 
 ## More reflections
 
-The Evil I · 30 Nov 2026 ·
+My Prayer · 1 Dec 2026 ·
+### What does facing the qiblah teach the heart?
+
+The fourth chapter of My Prayer begins with the direction the body faces, and asks about the direction the heart faces.
+Read the reflection · The Evil I · 30 Nov 2026 ·
 ### Where does repentance begin?
 
 The close of The Evil I’s second chapter sets Adam’s slip beside Satan’s and finds the difference in where each one looked.
@@ -73,10 +77,6 @@ Read the reflection · Hold Firmly · 29 Nov 2026 ·
 ### What name did Allah choose for us?
 
 Hold Firmly begins its first chapter with the name Allah gave this Ummah, before any name we gave ourselves.
-Read the reflection · My Prayer · 27 Nov 2026 ·
-### How can wudu prepare the heart for prayer?
-
-The third chapter of My Prayer follows the water from limb to limb and asks what each one has been doing.
 Read the reflection ·
 
 Watch and follow
