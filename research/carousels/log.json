@@ -162,5 +162,29 @@
   "source": "mirror",
   "reflection_published": "2026-12-01",
   "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. First reading-pace slideshow (7 slides, 44.1 s, -13.9 LUFS, no Qur'an slide so no music gaps). Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB/YT. Direct curl PUT uploads (all 200)."
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "can-faith-be-forced",
+  "book": "The Mirror",
+  "slides": 10,
+  "reel_slides": 7,
+  "reel_duration_s": 42.9,
+  "cover_hook": "Sharing your faith? Never force it.",
+  "hook_score_before": 44.4,
+  "hook_score_after": 81.4,
+  "zernio_post_ids": {
+   "carousel": "6b0f8177c616db5ac105958b",
+   "slideshow_reel": "6b0f818d520c0a623bde1be5",
+   "slideshow_youtube": "6b0f818e5f2014c8d3336cae"
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-02T12:30:00+08:00",
+   "slideshow_reel": "2026-12-02T16:30:00+08:00",
+   "slideshow_youtube": "2026-12-02T16:30:00+08:00"
+  },
+  "source": "mirror",
+  "reflection_published": "2026-12-02",
+  "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:19 SGT. Reading-pace slideshow 7 slides, 42.9 s, -14.0 LUFS, music zeroed under the 2:256 quote slide (3/7, -91 dB). Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB/YT. Direct curl PUT uploads (all 200). Last day of the slideshow test's default window."
  }
 ]

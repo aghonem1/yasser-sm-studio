@@ -1,0 +1,50 @@
+{
+ "handle": "@yasserfares_",
+ "url": "yasserfares.com/books/the-mirror/",
+ "series": "Reflections · The Mirror",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Sharing your faith? Never force it.",
+   "promise": "Why faith can't be forced, from The Mirror.",
+   "swipe": false
+  },
+  {
+   "type": "text",
+   "head": "Pressure can't create belief",
+   "body": "Pressure can make a person say certain words or carry out an outward act. It cannot create genuine belief."
+  },
+  {
+   "type": "quote",
+   "quote": "There is no compulsion in religion. The right way has become clear from the wrong.",
+   "source": "Surah al-Baqarah, 2:256"
+  },
+  {
+   "type": "text",
+   "head": "The tongue, not the heart",
+   "body": "Someone who speaks out of fear may have a tongue that has submitted, while the heart has not necessarily believed at all."
+  },
+  {
+   "type": "text",
+   "head": "Our task: clear and beautiful",
+   "body": "Present the truth as clearly and as beautifully as we can, and never impose it in its harshest form. That takes more care than force."
+  },
+  {
+   "type": "recap",
+   "head": "Faith can't be forced",
+   "items": [
+    "Pressure gets words, not belief.",
+    "Fear moves only the tongue.",
+    "Truth, wisdom and reflection open hearts.",
+    "Faith rests on willing acceptance.",
+    "Present it clearly and beautifully."
+   ]
+  },
+  {
+   "type": "cta",
+   "head": "Read more in The Mirror",
+   "ask": "Send this to someone who shares their faith with others.",
+   "url_line": "YASSERFARES.COM · THE MIRROR"
+  }
+ ]
+}
