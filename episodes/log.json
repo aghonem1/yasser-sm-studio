@@ -716,6 +716,40 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props House, Wall, Scroll, Ship, Water, Foot, Shield, Bridge (same filled-gradient style)"
+  },
+  {
+   "track": "B",
+   "id": "b07",
+   "n": 7,
+   "word": "وَإِيَّاكَ نَسۡتَعِينُ",
+   "slug": "wa-iyyaka-nastain",
+   "date": "2026-12-02",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.5 'Al-Fatihah - The Conversation That Maps the Way through Life' → 'And You alone we ask for help', p.37",
+   "verses": [
+    "1:5"
+   ],
+   "duration_s": 54.3,
+   "hook": "Wa iyyaka nasta'in: not \"do it for me.\" You work, and still need Him.",
+   "hook_type": "correction aimed at you",
+   "hook_score": 82.3,
+   "hook_score_start": 72.1,
+   "test": "Track B: music v2 (beat-free ambient bed), sixth episode (music verdict due at the audit from 2 Dec 15:15 UTC; hook-wording test starts after it); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which creeps in: pride, or giving up? One word below.",
+   "zernio_post_id": "6b0fb4b7368a7055ddec5c00",
+   "zernio_post_id_tt_yt": "6b0fb4cbfbd4fa4ead5bed9f",
+   "dm_automation_ids": [
+    "6b0fb4deef7db64bb3994704",
+    "6b0fb4deb44863d2e4205da2"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/for-whom-am-i-standing/",
+   "scheduled_for": "2026-12-02T23:15+08:00",
+   "files": [
+    "2026-12-02_my-prayer_phrase-07-wa-iyyaka-nastain_9x16_v1.mp4",
+    "2026-12-02_my-prayer_phrase-07-wa-iyyaka-nastain_9x16_v1_cover.jpg"
+   ],
+   "version": "v1 (kit v2; new kit props Shovel, Bulb, Hill/hillAt)"
   }
  ]
 }

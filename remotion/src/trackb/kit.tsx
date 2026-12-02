@@ -717,3 +717,37 @@ export const Desk: React.FC<{x: number; s?: number; o?: number; ink?: string}> =
     <path d="M80 -164 L80 -186 L128 -186 L128 -164" fill={C.white} stroke={ink} strokeWidth={4} />
   </g>
 );
+
+
+// =====================================================================================
+// B07 props (2 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a shovel; (x, y) = where the hand grips the top of the handle; rot 0 = handle hanging straight down
+export const Shovel: React.FC<{x: number; y: number; s?: number; rot?: number; o?: number; ink?: string}> = ({x, y, s = 1, rot = 0, o = 1, ink = C.ink}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-16} y={-18} width={32} height={14} rx={6} fill={ink} />
+    <rect x={-6} y={-8} width={12} height={196} rx={5} fill="#8a6a4a" stroke={ink} strokeWidth={4} />
+    <path d="M-30 186 L30 186 L28 236 Q 0 262 -28 236 Z" fill="#9aa3ad" stroke={ink} strokeWidth={5} strokeLinejoin="round" />
+  </g>
+);
+// a light bulb (an idea, the mind); (x, y) = centre of the glass
+export const Bulb: React.FC<{x: number; y: number; s?: number; o?: number; glow?: number}> = ({x, y, s = 1, o = 1, glow = 0}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {glow > 0 && <circle r={90} fill={C.sun} opacity={0.5 * glow} />}
+    <path d="M0 -46 C 30 -46, 46 -24, 46 -2 C 46 18, 30 28, 24 42 L -24 42 C -30 28, -46 18, -46 -2 C -46 -24, -30 -46, 0 -46 Z" fill="#ffe3a8" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M-12 30 L-8 6 L0 16 L8 6 L12 30" stroke={C.acc} strokeWidth={5} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+    <rect x={-22} y={42} width={44} height={22} rx={5} fill="#9aa3ad" stroke={C.ink} strokeWidth={5} />
+  </g>
+);
+// a hill on the road (world space): hillY(x) is the ground height on it
+export const hillAt = (cx: number, half: number, h: number) => (x: number) => Math.abs(x - cx) >= half ? GROUND : GROUND - h * Math.pow(Math.cos((Math.PI * (x - cx)) / (2 * half)), 2);
+export const Hill: React.FC<{cx: number; half: number; h: number; m: {ground: string; ground2: string; ink: string}}> = ({cx, half, h, m}) => {
+  const y = hillAt(cx, half, h); const pts: string[] = [];
+  for (let x = cx - half; x <= cx + half; x += 20) pts.push(`${x},${y(x).toFixed(1)}`);
+  return (
+    <g>
+      <path d={`M${cx - half} ${GROUND} L${pts.join(' L')} L${cx + half} ${GROUND} Z`} fill={m.ground2} />
+      <path d={`M${pts.join(' L')}`} fill="none" stroke={m.ink} strokeOpacity={0.3} strokeWidth={3} />
+    </g>
+  );
+};

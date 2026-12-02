@@ -1,0 +1,22 @@
+Track B · 07 · وَإِيَّاكَ نَسۡتَعِينُ — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 2 Dec 2026 SGT)
+Source: My Prayer, Ch.5 "Al-Fatihah - The Conversation That Maps the Way through Life" → "And You alone we ask for help", printed p.37
+("After the covenant comes the request for help, because you cannot fulfil the covenant through your own strength alone. You are commanded
+to work and take the means, yet intellect, ability, opportunity and outcome remain gifts from Allah. Seeking help protects the heart from two
+diseases: pride that imagines itself independent, and helplessness that calls the abandonment of effort "trust". The heart says: I will work,
+my Lord, with what You have given me, but I know I cannot complete the road without Your help - movement in the limbs, need in the heart.")
+Verse: 1:5 words 2–3 via quran/verse.py (both sources agree), saved as excerpts.json key "1:5b" so B06's "1:5" (words 0–1) is unchanged.
+Voice spelling = verse.py text with U+06E1→U+0652 (mechanical, no typing).
+Backlog working hook "You say 'help me' in every rak'ah. Do you mean it?" scored 28.2 (no payload, weak opener); not used.
+Hooks: round 1 best 72.1, round 2 82.3 (chosen), round 3 best 82.3 (gain < 3, stopped). Faithful to "helplessness that calls the abandonment
+of effort 'trust'" and "movement in the limbs, need in the heart".
+Verse windows (no music): the hook's phrase, line 3 (the verse), line 14 (the verse). music.wav −240 dB in all three.
+ASR (ar, whisper-turbo) on src.wav: "وإياك نستعين" at all three places, no re-take. On the final mix the callback reads "وإياك نستعيم" (SFX bed; clean source is right).
+ASR (en, parakeet) on final mix: every English line; line 8 heard "His health" on the mix, "His help guards your heart from two diseases." on the clean voice.
+Mix −14.0 LUFS, true peak −1.0 dBFS. Duration 54.3 s (126 spoken words; above the 50 s script target, inside the 40–65 s comment-rule range).
+DM reflection: for-whom-am-i-standing (same book; it quotes "You alone we worship, and You alone we ask for help").
+Zernio: IG+FB 6b0fb4b7368a7055ddec5c00 (trackb-b07), TikTok+YouTube 6b0fb4cbfbd4fa4ead5bed9f (trackb-b07-tt-yt), both 2 Dec 23:15 SGT.
+Comment-to-DM: IG 6b0fb4deef7db64bb3994704, FB 6b0fb4deb44863d2e4205da2.
+Captions: humanize → detect PASS (ig 78.7, fb 79.2, tt 81.0, yt 80.7; first comment 62.0 REVIEW, one short question) → caption.py: PASS except the
+runbook-required items (IG two asks READ + link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] وَإِيَّاكَ نَسْتَعِينُ: not "do it for me." You work, and still need Him. [thoughtful] First, you promise to worship Him alone. Then you ask His help: your strength alone can't keep it. [sincere] وَإِيَّاكَ نَسْتَعِينُ. [thoughtful] You're told to work and take the means. But your mind, your ability, your chance, the result: all gifts from Allah. [serious] His help guards your heart from two diseases. Pride that thinks it stands alone. And giving up, calling it "trust." [warm] Next prayer, let your heart say: I'll work with what You gave me, but I can't finish without Your help. [sincere] وَإِيَّاكَ نَسْتَعِينُ. Movement in the limbs, need in the heart. [curious] Which creeps in: pride, or giving up? One word below. One phrase from your prayer, every day. Follow for the next one.
