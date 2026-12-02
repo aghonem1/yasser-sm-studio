@@ -3,43 +3,39 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep14 uswah (the last two lines are the follow line, spoken over the end card)
-    ('Must your neighbour share your faith first?', 0, 6),
-    ("Not in the Prophet's Medina.", 7, 11),
-    ('One word: uswah.', 12, 14),
-    ('An example.', 15, 16),
-    ("The Qur'an says:", 17, 19),
-    ('“In the Messenger of God', 20, 24),
-    ('you certainly have an excellent example.”', 25, 30),
-    ('Medina held Muslims,', 31, 33),
-    ('Jewish tribes,', 34, 35),
-    ('and people of the old pagan beliefs.', 36, 42),
-    ('The Prophet, peace be upon him,', 43, 48),
-    ('did not build it on fear.', 49, 54),
-    ('He built it on a covenant.', 55, 60),
-    ('Each community kept its faith.', 61, 65),
-    ('All became partners in one city.', 66, 71),
-    ('The city was like a ship.', 72, 77),
-    ('If it were damaged,', 78, 81),
-    ("the water would not ask anyone's religion.", 82, 88),
-    ("Here's the hard part.", 89, 92),
-    ('We are called not only to admire this example,', 93, 101),
-    ('but to follow it.', 102, 105),
-    ('We follow him when we protect', 106, 111),
-    ('the rights of a neighbour of another faith.', 112, 119),
-    ('So, must they share your faith first? No.', 120, 127),
-    ('We may be different,', 128, 131),
-    ('but we are not enemies.', 132, 136),
-    ('The differences around you:', 137, 140),
-    ('walls, or bridges?', 141, 143),
-    ('Tell me below.', 144, 146),
-    ("One Qur'anic word a day.", 147, 151),
-    ("Follow for tomorrow's.", 152, 154),
+LINES = [   # ep15 shukr (the last two lines are the follow line, spoken over the end card)
+    ('A blessing you never thanked for?', 0, 5),
+    ("The Qur'an's word for it: covered.", 6, 11),
+    ('One word: shukr.', 12, 14),
+    ('Gratitude.', 15, 15),
+    ("Its opposite in the Qur'an is kufr.", 16, 22),
+    ('Its root means covering', 23, 26),
+    ('something that is already there.', 27, 31),
+    ('In Arabic, a farmer could be called kāfir:', 32, 39),
+    ('he covers the seed with soil.', 40, 45),
+    ("The Qur'an says:", 46, 48),
+    ('“If you are grateful, I will surely give you more;', 49, 58),
+    ('but if you are ungrateful, My punishment is severe.”', 59, 67),
+    ('Gratitude means recognising a blessing,', 68, 72),
+    ('acknowledging it,', 73, 74),
+    ('and responding to it properly.', 75, 79),
+    ('Kufr, here, means covering that blessing,', 80, 85),
+    ('and behaving as though it had never been given.', 86, 94),
+    ("Here's the hard part.", 95, 98),
+    ("You don't have to deny a blessing to cover it.", 99, 108),
+    ('Leaving it unacknowledged covers it too.', 109, 114),
+    ('So, that blessing you never thanked for?', 115, 121),
+    ("Don't leave it covered.", 122, 125),
+    ('Which is hardest for you:', 126, 130),
+    ('recognising, acknowledging, or responding?', 131, 134),
+    ('Tell me below.', 135, 137),
+    ("One Qur'anic word a day.", 138, 142),
+    ("Follow for tomorrow's.", 143, 145),
 ]
-VOICE_END_LINE = 29   # ep14: the end card starts with the follow line
+VOICE_END_LINE = 25   # ep15: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {0: 0.35, 1: 0.4, 3: 0.4, 4: 0.3, 6: 0.45, 9: 0.35, 11: 0.3, 12: 0.35, 14: 0.45, 17: 0.45, 18: 0.45, 20: 0.3, 22: 0.4, 25: 0.45, 27: 0.3, 28: 0.4}
+MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.35, 4: 0.3, 8: 0.4, 9: 0.35, 11: 0.45, 14: 0.35, 16: 0.45, 17: 0.45, 19: 0.4, 21: 0.4, 23: 0.35, 24: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8

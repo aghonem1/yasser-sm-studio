@@ -1,0 +1,13 @@
+One Word · 15 · شُكْر (shukr) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 3 Dec 2026 SGT)
+Sources: The Mirror Ch.1 "The Original Meaning of Kufr" p.7–8 (root k-f-r: covering, concealing or hiding something already
+present; a farmer could be called a kāfir because he places a seed in the earth and covers it with soil) and "Kufr and Gratitude"
+p.10–11 (the Qur'an places kufr opposite shukr; 14:7 in the book's English; gratitude means recognising a blessing, acknowledging
+it and responding to it properly; kufr in this context means covering or denying that blessing and behaving as though it had
+never been given; one central idea: something known or given is covered, denied or left unacknowledged).
+Verse window (no music): lines 9–11 ("The Qur'an says:" + 14:7), 17.34–26.34 s.
+End question from choices the episode names (recognising / acknowledging / responding).
+ASR: whisper-ar hears شكر, كفر, كافر on the three Arabic words (no re-take); parakeet transcribes every line of the source and the
+mix ("recognition. Recognizing" and "question. word" in the full-file pass are 15-s chunk-boundary artefacts; isolated slices read
+"Gratitude means recognizing a blessing." and "one Quranic word a day. Follow for tomorrow's.").
+
+[curious] A blessing you never thanked for? The Qur'an's word for it: covered. One word: شُكْر. Gratitude. Its opposite in the Qur'an is كُفْر. Its root means covering something that is already there. In Arabic, a farmer could be called كَافِر: he covers the seed with soil. [thoughtful] The Qur'an says: "If you are grateful, I will surely give you more; but if you are ungrateful, My punishment is severe." Gratitude means recognising a blessing, acknowledging it, and responding to it properly. Kufr, here, means covering that blessing, and behaving as though it had never been given. [lowering their voice] Here's the hard part. You don't have to deny a blessing to cover it. Leaving it unacknowledged covers it too. [warm] So, that blessing you never thanked for? Don't leave it covered. Which is hardest for you: recognising, acknowledging, or responding? Tell me below. One Qur'anic word a day. Follow for tomorrow's.

@@ -105,6 +105,8 @@ export const Defs = () => (
     <linearGradient id="kSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dbe4f2" /><stop offset="0.55" stopColor="#a9bad6" /><stop offset="1" stopColor="#71849f" /></linearGradient>
     <linearGradient id="kSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f2d9b6" /><stop offset="0.55" stopColor="#d9b48a" /><stop offset="1" stopColor="#a9805a" /></linearGradient>
     <linearGradient id="kWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c99a55" /><stop offset="1" stopColor="#7d5524" /></linearGradient>
+    <linearGradient id="kCloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a5878" /><stop offset="0.6" stopColor="#2a3550" /><stop offset="1" stopColor="#161e33" /></linearGradient>
+    <linearGradient id="kSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9a6c3a" /><stop offset="1" stopColor="#4a3018" /></linearGradient>
     <filter id="kGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
   </defs>
 );
@@ -626,3 +628,42 @@ export const Bridge: React.FC<{x: number; y: number; s: number; o?: number; p?: 
     </g>
   </P>
 );
+
+// =====================================================================================
+// props added for ep15 (shukr, 3 Dec 2026), same style
+// =====================================================================================
+/** a gift (a blessing). cover 0→1 drops a dark cloth over it from above, inside the same drawing, so the cloth always sits on
+ *  the gift; lit adds the glow and short rays. */
+export const Gift: React.FC<{x: number; y: number; s: number; o?: number; cover?: number; lit?: number; rot?: number}> = ({x, y, s, o = 1, cover = 0, lit = 0, rot = 0}) => {
+  const c = clamp(cover), dy = -(1 - outCubic(c)) * 170, co = clamp(c * 8);
+  return <P x={x} y={y} s={s} o={o} rot={rot} glow={0.15 + 0.6 * lit * (1 - c)}>
+    {lit > 0 && <circle cx={0} cy={10} r={96} fill="url(#kHaloW)" opacity={lit * (1 - c)} />}
+    {lit > 0 && c < 0.9 && [0, 1, 2, 3, 4].map((i) => {const a = (-160 + i * 35) * Math.PI / 180; return <line key={i} x1={Math.cos(a) * 92} y1={-10 + Math.sin(a) * 92}
+      x2={Math.cos(a) * (92 + 20 * lit)} y2={-10 + Math.sin(a) * (92 + 20 * lit)} stroke={GOLDL} strokeWidth={8} strokeLinecap="round" opacity={lit * (1 - c)} />;})}
+    <rect x={-66} y={-18} width={132} height={98} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
+    <rect x={-76} y={-44} width={152} height={30} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
+    <rect x={-12} y={-44} width={24} height={124} fill="url(#kRed)" stroke={OUT} strokeWidth={4} />
+    <path d="M 0 -44 C -18 -82 -62 -78 -46 -56 C -38 -46 -16 -46 0 -44 Z" fill="url(#kRed)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M 0 -44 C 18 -82 62 -78 46 -56 C 38 -46 16 -46 0 -44 Z" fill="url(#kRed)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -58 -6 L 30 -6" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.4} />
+    {c > 0 && <g transform={`translate(0 ${dy})`} opacity={co}>
+      <path d="M -92 88 C -94 30 -92 -10 -84 -34 C -74 -66 -50 -84 -24 -90 C -10 -104 10 -104 24 -90 C 50 -84 74 -66 84 -34 C 92 -10 94 30 92 88
+        C 70 80 54 96 30 88 C 10 82 -8 98 -30 88 C -54 80 -70 96 -92 88 Z" fill="url(#kCloth)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -50 -40 C -58 0 -60 40 -56 80 M -12 -60 C -16 0 -18 40 -14 86 M 34 -50 C 40 0 44 40 42 82" stroke="#0a1120" strokeWidth={4} fill="none" opacity={0.6} />
+      <path d="M -72 -36 C -60 -62 -42 -76 -24 -82" stroke="#8b9bbb" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.5} />
+    </g>}
+  </P>;
+};
+/** soil in cross-section with a furrow; a seed hangs above and drops in (drop 0→1); soil closes over it (cover 0→1) */
+export const Soil: React.FC<{x: number; y: number; s: number; o?: number; drop?: number; cover?: number; seed?: number}> = ({x, y, s, o = 1, drop = 0, cover = 0, seed = 1}) => {
+  const sy = lerp(-92, 34, outCubic(clamp(drop)) ** 1.6), cv = outCubic(clamp(cover));
+  return <P x={x} y={y} s={s} o={o}>
+    <path d="M -100 20 L -26 20 C -18 20 -16 52 0 52 C 16 52 18 20 26 20 L 100 20 L 100 96 L -100 96 Z" fill="url(#kSoil)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    {[[-70, 50], [-48, 74], [52, 46], [74, 72], [-10, 84], [30, 78]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={4} fill={OUT} opacity={0.5} />)}
+    <path d="M -96 26 L -34 26" stroke="#e8c48a" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+    {seed > 0 && <g opacity={seed}><ellipse cx={0} cy={sy} rx={15} ry={21} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+      <path d={`M -3 ${sy - 9} L -3 ${sy + 6}`} stroke="#fff6dc" strokeWidth={3} opacity={0.6} /></g>}
+    {cv > 0 && <path d="M -34 20 C -22 14 -12 4 0 4 C 12 4 22 14 34 20 L 26 20 C 18 20 16 52 0 52 C -16 52 -18 20 -26 20 Z" transform={`translate(0 ${-34 * (1 - cv)})`}
+      opacity={clamp(cv * 2.5)} fill="url(#kSoil)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />}
+  </P>;
+};

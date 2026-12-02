@@ -750,6 +750,53 @@
     "2026-12-02_my-prayer_phrase-07-wa-iyyaka-nastain_9x16_v1_cover.jpg"
    ],
    "version": "v1 (kit v2; new kit props Shovel, Bulb, Hill/hillAt)"
+  },
+  {
+   "track": "A",
+   "n": 15,
+   "word": "شُكْر",
+   "slug": "shukr",
+   "date": "2026-12-03",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.1 p.7–8 (The Original Meaning of Kufr: the root k-f-r = covering, concealing or hiding something already present; a farmer could be called a kāfir because he places a seed in the earth and covers it with soil) + p.10–11 (Kufr and Gratitude: the Qur'an places kufr opposite shukr, 14:7; gratitude means recognising a blessing, acknowledging it and responding to it properly; kufr in this context = covering or denying that blessing and behaving as though it had never been given; one central idea: something known or given is covered, denied or left unacknowledged)",
+   "verses": [
+    "14:7"
+   ],
+   "duration_s": 59.5,
+   "short_cut_s": 18.1,
+   "hook": "A blessing you never thanked for? The Qur'an's word for it: covered.",
+   "hook_onscreen": "A BLESSING / NEVER THANKED? + شُكْر + a glowing gift with a dark cloth already dropping over it → the cloth lands, THE QUR'AN'S WORD / COVERED",
+   "hook_type": "real-life question",
+   "hook_score": 83.0,
+   "hook_score_start": 30.0,
+   "test": "first-3-seconds format held (ep15; the ep08–11 verdict was due at the first audit from 1 Dec 11:00 UTC and no audit has been committed since 30 Nov, so the queued hook-wording test has not started): hook spoken from 0.03 s, Arabic word on frame 1, the cloth already dropping over the gift on frame 1, no branding animation before the hook; hook wording is a real-life question per the task brief",
+   "end_question": "Which is hardest for you: recognising, acknowledging, or responding? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b10a7a0b091909004c56be4",
+    "episode_tt_yt": "6b10a7aeccc17cf1c1a160aa",
+    "short_tt_yt": "6b10a7c6e233032c62a78b1d"
+   },
+   "dm_automation_ids": [
+    "6b10a7ba5c48be3fa91f7543",
+    "6b10a7bbc6136e4d019c371c"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/what-does-kufr-really-mean/ (The Mirror Ch.1: the root k-f-r, covering what is already there, the farmer and the seed)",
+   "scheduled_for": {
+    "episode": "2026-12-03T19:00:00+08:00",
+    "short_cut": "2026-12-03T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-03_the-mirror_one-word-15-shukr_9x16_v1.mp4 / _cover.jpg (frame at 1.0 s: hook, Arabic word, the cloth dropping over the gift)",
+    "2026-12-03_the-mirror_one-word-15-shukr_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 13.85 s: DON'T LEAVE IT COVERED struck, the gift uncovered and glowing)"
+   ],
+   "short_cut": "0.00–4.20 s (hook: the cloth lands, COVERED) + 39.70–49.62 s (you don't have to deny it: the denial bubble banned, the cloth falls anyway; unacknowledged covers it too; callback: the cloth lifts) + end card 54.95–58.90 s; no verse; 40 ms audio fades at the cuts",
+   "short_ig": "not posted: RUNBOOK (27 Nov) Instagram Trial Reels need 1,000+ followers and learnings rule 2 keeps IG at one Track A reel a day",
+   "short_tiktok_timing": "kept at 21:30 (learnings rule 3 watch item; no audit since 30 Nov has moved it)",
+   "check": "whisper-ar hears شكر / كفر / كافر (no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -13.7 / -1.5); music -240 dB in the verse window 17.34–26.34 s; parakeet transcribes every line of the mix and of the short. QA gate (qa_oneword.mjs 5) PASSED (first run flagged the hanging seed above the stage zone; soil lowered). Review round 1: semi-transparent cloth on frame 1 (cloth now opaque), rays on the UNGRATEFUL gift before it is named (removed), seed too small (enlarged), callback's uncovered gift on screen only ~0.3 s (lift starts on 'leave', ask page glides 0.35 s later), farmer page static ~3 s (seed now appears on 'farmer', KAFIR types on 'kāfir'); re-rendered. Frame scan found 6 isolated garbled frames from the renderer (10.3, 10.8, 11.6, 12.9, 15.3, 28.1 s); each re-rendered alone and spliced back losslessly by frame index; rescan clean. Mix: the page whoosh and cloth sound under 'Kufr, here' moved/lowered.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props Gift (with its own cloth cover), Soil (furrow, seed, closing soil)"
   }
  ]
 }
