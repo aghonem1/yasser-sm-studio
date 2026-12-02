@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-The Evil I · 30 Nov 2026 ·
+The Mirror · 2 Dec 2026 ·
+### Can faith be forced?
+
+The Mirror explains why the duty to convey stops at the door of another person’s heart.
+Read the reflection · The Evil I · 30 Nov 2026 ·
 ### Where does repentance begin?
 
 The close of The Evil I’s second chapter sets Adam’s slip beside Satan’s and finds the difference in where each one looked.
@@ -71,10 +75,6 @@ Read the reflection · Hold Firmly · 29 Nov 2026 ·
 ### What name did Allah choose for us?
 
 Hold Firmly begins its first chapter with the name Allah gave this Ummah, before any name we gave ourselves.
-Read the reflection · The Mirror · 28 Nov 2026 ·
-### Is it our duty to make others believe?
-
-The Mirror turns from what we cannot see in another person to what we have actually been asked to do.
 Read the reflection ·
 
 Watch and follow
