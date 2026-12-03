@@ -67,7 +67,11 @@ Keep reading
 
 ## More reflections
 
-The Mirror · 2 Dec 2026 ·
+Hold Firmly · 3 Dec 2026 ·
+### What are Muslims united upon?
+
+Hold Firmly’s second chapter separates the foundations Allah united us upon from the branches over which scholars differ.
+Read the reflection · The Mirror · 2 Dec 2026 ·
 ### Can faith be forced?
 
 The Mirror explains why the duty to convey stops at the door of another person’s heart.
@@ -75,10 +79,6 @@ Read the reflection · My Prayer · 1 Dec 2026 ·
 ### What does facing the qiblah teach the heart?
 
 The fourth chapter of My Prayer begins with the direction the body faces, and asks about the direction the heart faces.
-Read the reflection · The Evil I · 30 Nov 2026 ·
-### Where does repentance begin?
-
-The close of The Evil I’s second chapter sets Adam’s slip beside Satan’s and finds the difference in where each one looked.
 Read the reflection ·
 
 Watch and follow

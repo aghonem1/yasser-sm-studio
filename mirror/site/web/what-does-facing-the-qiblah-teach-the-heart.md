@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-The Mirror · 2 Dec 2026 ·
+Hold Firmly · 3 Dec 2026 ·
+### What are Muslims united upon?
+
+Hold Firmly’s second chapter separates the foundations Allah united us upon from the branches over which scholars differ.
+Read the reflection · The Mirror · 2 Dec 2026 ·
 ### Can faith be forced?
 
 The Mirror explains why the duty to convey stops at the door of another person’s heart.
@@ -71,10 +75,6 @@ Read the reflection · The Evil I · 30 Nov 2026 ·
 ### Where does repentance begin?
 
 The close of The Evil I’s second chapter sets Adam’s slip beside Satan’s and finds the difference in where each one looked.
-Read the reflection · Hold Firmly · 29 Nov 2026 ·
-### What name did Allah choose for us?
-
-Hold Firmly begins its first chapter with the name Allah gave this Ummah, before any name we gave ourselves.
 Read the reflection ·
 
 Watch and follow
