@@ -1,0 +1,31 @@
+Track B · 08 · ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation + one single-word re-take, 3 Dec 2026 SGT)
+Source: My Prayer, Ch.5 "Al-Fatihah - The Conversation That Maps the Way through Life" → "Guide us to the straight path", printed p.37
+("After praise, covenant and dependence comes the greatest request: guidance. You do not first ask for wealth or health, important as they are;
+you ask for the road by which every blessing can be used well and every trial can be faced rightly. Guidance is not information received once
+and then finished. You need to see the road, be enabled to choose it, remain firm upon it, and see more clearly as you walk. This is why the
+believer asks for guidance in every rak'ah: a new situation may be confusing, the heart may weaken, and knowing the truth does not always
+guarantee the courage to follow it. The straight path is not a solution to one problem. It is a road that gives direction to worship, character,
+money, relationships and decisions until life as a whole turns towards the pleasure of Allah. A person may move quickly, yet much movement is
+useless if the direction is wrong.")
+Verse: 1:6 words 0–2 via quran/verse.py (both sources agree), saved as excerpts.json key "1:6".
+Voice spelling = verse.py text with U+0671→U+0627, U+06E1→U+0652 and fatha+U+0670→fatha+alif (mechanical, no typing): اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ.
+  The generation read the first word as "ahdina" at both places (whisper-ar: أهدنا; parakeet: "Ah dina"; LPC F1 ~600–850 Hz at the onset = open /a/).
+  RUNBOOK §3 re-take: the single word إِهْدِنَا. (language ar, speed 0.85; hamza + kasra written only to force the ibtida' vowel, voice input only;
+  every word on screen comes from verse.py). Onset F1 ~400 Hz, F2 ~2000 Hz = /i/. Spliced at both places (5.57–6.125 s and 40.75–41.345 s of the raw
+  take, up to the ṣ of ٱلصِّرَٰطَ, found by spectral centroid), level-matched, 8 ms fades; words.json/spoken.json times shifted. src_orig.wav = the raw take.
+  After the splice whisper-ar hears اهدنا السراط المستقيم / إهدنا السراط المستقيم (السراط is whisper's spelling; parakeet "sirat al-mustakeem").
+Backlog working hook "Already Muslim, and still asking for guidance. Why?" became round 2's winner in a sharper form.
+Hooks: round 1 best 76.4, round 2 93.8 (chosen: "Already Muslim? You still ask for guidance in every rak'ah. Here's why."), round 3 best 93.8 (gain < 3, stopped).
+  Hook type: real-life question (the first Track B hook that is not the "X isn't only Y" correction). Faithful to "This is why the believer asks for
+  guidance in every rak'ah".
+Verse windows (no music): line 1 (the verse) and line 13 (the verse). music.wav −240 dB in both; SFX in them whooshes only.
+ASR (en, parakeet) on the final mix: every line (a chunk-overlap repeat in line 10 on the full-file pass; the line alone transcribes cleanly).
+Mix −14.0 LUFS, true peak −1.0 dBFS. Duration 56.2 s (127 spoken words; inside the 40–65 s comment-rule range).
+DM reflection: what-does-facing-the-qiblah-teach-the-heart (same book; "life cannot be sound without orientation", the direction the heart faces).
+Zernio: IG+FB 6b1107a68cdaeb5174692f5f (trackb-b08), TikTok+YouTube 6b1107bc89990171df48c828 (trackb-b08-tt-yt), both 3 Dec 23:15 SGT.
+Comment-to-DM: IG 6b1107c8a2812198c65dd7ad, FB 6b1107c8a2812198c65dd7ae.
+Captions: humanize → detect (round 1 REVIEW 66–70, burstiness; rewritten with varied sentence length) → PASS ig 82.6, fb 80.7, tt 85.7, yt 83.0;
+first comment 62.0 REVIEW (one short question, as B07) → caption.py: PASS except the runbook-required items (IG two asks READ + link in bio;
+FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] Already Muslim? You still ask for guidance in every رَكْعَة. Here's why. [sincere] اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ. [thoughtful] Guidance isn't given once. You need to see the road, choose it, stay on it. [serious] A new situation can confuse you. Your heart can weaken. And knowing the truth doesn't always mean following it. [thoughtful] You don't ask for wealth or health first. You ask for the road. This road isn't for one problem. It directs your worship, character, money, relationships, decisions. Moving fast is useless in the wrong direction. [warm] Next prayer, ask like someone who needs today's road. [sincere] اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ. Guide us. Again, today. [curious] Which is harder for you: seeing the road, or staying on it? One word below. One phrase from your prayer, every day. Follow for the next one.

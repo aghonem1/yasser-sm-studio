@@ -797,6 +797,41 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props Gift (with its own cloth cover), Soil (furrow, seed, closing soil)"
+  },
+  {
+   "track": "B",
+   "id": "b08",
+   "n": 8,
+   "word": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+   "slug": "ihdina-al-sirat-al-mustaqim",
+   "date": "2026-12-03",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.5 'Al-Fatihah - The Conversation That Maps the Way through Life' → 'Guide us to the straight path', p.37",
+   "verses": [
+    "1:6"
+   ],
+   "duration_s": 56.2,
+   "hook": "Already Muslim? You still ask for guidance in every rak'ah. Here's why.",
+   "hook_type": "real-life question",
+   "hook_score": 93.8,
+   "hook_score_start": 76.4,
+   "test": "Track B: music v2 (beat-free ambient bed), seventh episode (no audit committed since 30 Nov, so the music verdict and the queued hook-wording test have not formally started); first B hook that is a real-life question instead of the 'X isn't only Y' correction; end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which is harder for you: seeing the road, or staying on it? One word below.",
+   "zernio_post_id": "6b1107a68cdaeb5174692f5f",
+   "zernio_post_id_tt_yt": "6b1107bc89990171df48c828",
+   "dm_automation_ids": [
+    "6b1107c8a2812198c65dd7ad",
+    "6b1107c8a2812198c65dd7ae"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/what-does-facing-the-qiblah-teach-the-heart/",
+   "scheduled_for": "2026-12-03T23:15+08:00",
+   "files": [
+    "2026-12-03_my-prayer_phrase-08-ihdina-al-sirat-al-mustaqim_9x16_v1.mp4",
+    "2026-12-03_my-prayer_phrase-08-ihdina-al-sirat-al-mustaqim_9x16_v1_cover.jpg"
+   ],
+   "check": "ihdina read as 'ahdina' in the generation: single-word re-take (إِهْدِنَا.) spliced at both places; whisper-ar then hears اهدنا. Mix -14.0 LUFS, TP -1.0 dB; music -240 dB in both verse windows; parakeet transcribes every line of the mix.",
+   "version": "v1 (kit v2; new kit props Signpost, RoadGlow, LampPost)"
   }
  ]
 }

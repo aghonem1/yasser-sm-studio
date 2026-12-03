@@ -751,3 +751,48 @@ export const Hill: React.FC<{cx: number; half: number; h: number; m: {ground: st
     </g>
   );
 };
+
+
+// =====================================================================================
+// B08 props (3 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a signpost on the road; (x) = foot of the post on the ground line. The right arm is the straight way (glow 0→1);
+// spin turns both arms (confusion), other arms point off at crooked angles.
+export const Signpost: React.FC<{x: number; y?: number; s?: number; o?: number; p?: number; glow?: number; spin?: number; ink?: string}> = ({x, y = GROUND, s = 1, o = 1, p = 1, glow = 0, spin = 0, ink = C.ink}) => {
+  if (o <= 0.001 || p <= 0) return null;
+  const arm = (yy: number, ang: number, w: number, fill: string, g: number, key: number) => (
+    <g key={key} transform={`translate(0 ${yy}) rotate(${ang})`}>
+      {g > 0 && <ellipse cx={w * 0.55} cy={0} rx={w * 0.9} ry={70} fill={C.sun} opacity={0.5 * g} />}
+      <path d={`M-14 -26 L${w - 30} -26 L${w} 0 L${w - 30} 26 L-14 26 Z`} fill={fill} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * outBack(clamp(p))})`} opacity={o}>
+      <rect x={-9} y={-330} width={18} height={330} rx={5} fill="#8a6a4a" stroke={ink} strokeWidth={5} />
+      {arm(-290, -8 + spin * 400, 150, C.white, 0, 0)}
+      {arm(-215, 180 + 12 + spin * -310, 130, C.white, 0, 1)}
+      {arm(-140, spin * 250, 170, glow > 0 ? lerpColor(C.white, '#f6c983', glow) : C.white, glow, 2)}
+      <circle cy={-336} r={11} fill={C.acc} stroke={ink} strokeWidth={4} />
+    </g>
+  );
+};
+// the straight road as a glowing strip along the ground, drawn from x0 to x1 (p 0→1); world space
+export const RoadGlow: React.FC<{x0: number; x1: number; p: number; o?: number; y?: number}> = ({x0, x1, p, o = 1, y = GROUND}) => {
+  if (p <= 0 || o <= 0.001) return null; const xe = mix(x0, x1, clamp(p));
+  return (
+    <g opacity={o}>
+      <rect x={x0} y={y - 40} width={xe - x0} height={80} fill={C.sun} opacity={0.35} />
+      <rect x={x0} y={y - 9} width={xe - x0} height={18} rx={9} fill="#f6c983" stroke={C.ink} strokeWidth={4} />
+      <circle cx={xe} cy={y} r={26} fill="#fff4dc" opacity={p < 1 ? 0.9 : 0} />
+    </g>
+  );
+};
+// a lamp post on the road (x = foot of the post); lit 0→1
+export const LampPost: React.FC<{x: number; lit: number; t: number; o?: number; s?: number; ink?: string}> = ({x, lit, t, o = 1, s = 1, ink = C.ink}) => o <= 0.001 ? null : (
+  <g transform={`translate(${x} ${GROUND}) scale(${s})`} opacity={o}>
+    {lit > 0 && <><defs><radialGradient id="tblamp"><stop offset="0" stopColor={C.sun} stopOpacity={0.75} /><stop offset="1" stopColor={C.sun} stopOpacity={0} /></radialGradient></defs>
+      <circle cx={0} cy={-340} r={240} fill="url(#tblamp)" opacity={lit} /></>}
+    <rect x={-6} y={-300} width={12} height={300} fill={ink} opacity={0.85} />
+    <Lantern x={0} y={-300} s={1.05} t={t} glow={lit} o={0.55 + 0.45 * lit} />
+  </g>
+);
