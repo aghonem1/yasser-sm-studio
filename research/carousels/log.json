@@ -186,5 +186,29 @@
   "source": "mirror",
   "reflection_published": "2026-12-02",
   "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:19 SGT. Reading-pace slideshow 7 slides, 42.9 s, -14.0 LUFS, music zeroed under the 2:256 quote slide (3/7, -91 dB). Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB/YT. Direct curl PUT uploads (all 200). Last day of the slideshow test's default window."
+ },
+ {
+  "date": "2026-12-03",
+  "slug": "what-are-muslims-united-upon",
+  "book": "Hold Firmly",
+  "slides": 10,
+  "reel_slides": null,
+  "reel_duration_s": null,
+  "cover_hook": "Your differences shouldn't break Muslim unity",
+  "hook_score_before": 55.8,
+  "hook_score_after": 77.8,
+  "zernio_post_ids": {
+   "carousel": "6b10d26ae099e2c271b0207b",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-03T12:30:00+08:00",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "source": "mirror",
+  "reflection_published": "2026-12-03",
+  "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB. Direct curl PUT uploads (all 200). No slideshow reel: the test's default window ended 2 Dec and research/learnings.md has not extended it."
  }
 ]
