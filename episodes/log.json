@@ -832,6 +832,52 @@
    ],
    "check": "ihdina read as 'ahdina' in the generation: single-word re-take (إِهْدِنَا.) spliced at both places; whisper-ar then hears اهدنا. Mix -14.0 LUFS, TP -1.0 dB; music -240 dB in both verse windows; parakeet transcribes every line of the mix.",
    "version": "v1 (kit v2; new kit props Signpost, RoadGlow, LampPost)"
+  },
+  {
+   "track": "A",
+   "n": 16,
+   "word": "تُزَكُّوا",
+   "slug": "tuzakku",
+   "date": "2026-12-04",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.5 p.47 (Religious Commitment Is Not Extremism: religious commitment and extremism must never be treated as the same thing; the sincere believer is concerned with correcting himself, the extremist is occupied with searching other people's hearts; the believer fears committing injustice, the extremist fears appearing too tolerant; the believer becomes humbler as his knowledge grows, the extremist uses his limited knowledge as a platform from which to judge the world; 53:32 'Do not declare yourselves pure. He knows best who is truly mindful of Him.'; one sign of genuine faith is that a person does not claim complete purity for himself or use religion to place himself above others)",
+   "verses": [
+    "53:32"
+   ],
+   "duration_s": 56.9,
+   "short_cut_s": 19.1,
+   "hook": "Don't declare yourself pure. Only God knows.",
+   "hook_onscreen": "DON'T DECLARE / YOURSELF PURE + تُزَكُّوا + a gold heart; the PURE stamp thumps onto it at 0.2 s, red ban ring on 'pure' → ONLY GOD / KNOWS as the stamp lifts off",
+   "hook_type": "viewer-directed command",
+   "hook_score": 100.0,
+   "hook_score_start": 49.8,
+   "test": "Track A hook wording = viewer-directed command (ep16–19, first of four; learnings 3 Dec experiment log): 'Don't declare yourself pure. Only God knows.' (7 spoken words, wording from the book); first-3-seconds format unchanged (hook from 0.03 s, Arabic word on frame 1, stamp motion from 0.2 s, no branding first). Control = ep12–15 (real-life questions)",
+   "end_question": "Be honest: whose heart do you search more, yours or theirs? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b11f738816a8c9655cc68ba",
+    "episode_tt_yt": "6b11f74db99b103715b6a06d",
+    "short_tt_yt": "6b11f758816a8c9655cc694c"
+   },
+   "dm_automation_ids": [
+    "6b11f742cd09b5692dffc4dd",
+    "6b11f7424b400e78bab1cb52"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/can-we-judge-another-persons-heart/ (The Mirror Ch.2: we cannot see another person's heart; read via the studio's site mirror, the yasserfares-site repo was not reachable from this run)",
+   "scheduled_for": {
+    "episode": "2026-12-04T19:00:00+08:00",
+    "short_cut": "2026-12-04T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-04_the-mirror_one-word-16-tuzakku_9x16_v1.mp4 / _cover.jpg (frame at 0.9 s: hook, Arabic word, the PURE stamp on the heart)",
+    "2026-12-04_the-mirror_one-word-16-tuzakku_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 9.16 s: DON'T PLACE YOURSELF / ABOVE OTHERS, the PURE plinth with the ban ring)"
+   ],
+   "short_cut": "0.00–2.76 s (hook: stamp, ban, ONLY GOD KNOWS) + 35.40–47.60 s (the hard part; one sign of genuine faith: the PURE plinth raises one person above the others, banned and lowered; callback: don't declare yourself pure, the stamp lifts off, the mirror: correct yourself, He knows best) + end card 52.75–56.92 s; no verse; 40 ms audio fades at the cuts",
+   "short_ig": "not posted: Instagram Trial Reels need 1,000+ followers (RUNBOOK 27 Nov) and learnings 3 Dec keeps IG at one Track A reel a day",
+   "check": "whisper-ar hears تزاكو / توزاكو (no re-take). Mix -14.1 LUFS, true peak -1.0 dB (short -14.3 / -1.0); music -240 dB in the verse window 5.94–12.73 s; parakeet transcribes every line of the mix and of the short. QA gate (qa_oneword.mjs 5) PASSED on every build. Stills round 1: the 'commitment is not extremism' line had an empty stage for 2.7 s (now its own page: COMMITMENT | EXTREMISM cards with a ≠ badge). Review round 1 (5 fps sheets): the 'above others' scene sat low with an empty upper stage (people, plinth and ban ring enlarged and raised); re-rendered. Frame scan found 4 isolated garbled renderer frames (2.70, 4.53, 5.03, 30.13 s); each re-rendered alone and spliced back by frame index in the same pixel format (an ffmpeg overlay attempt changed their brightness and was dropped); rescan clean on both videos.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props Mirror, Scale, Books, Gavel, Plinth"
   }
  ]
 }

@@ -26,7 +26,7 @@ Never invent a hadith, a scholarly position or a reference. Anything not in the 
 | 16 | مُذَكِّر | ذال كاف راء | Ch.2 p.16 | 88:21–22 | "Control their faith? Not your job. You only remind." (hook 48.6→100; aired as 13, + p.13) | done |
 | 17 | أُسْوَة | همزة سين واو | Ch.7 p.63–72 | 33:21 | "Must your neighbour share your faith first? Not in the Prophet's Medina." (hook 44.4→83.0; aired as 14) | done |
 | 18 | شُكْر | شين كاف راء | Ch.1 p.10 | 14:7, 76:3 | "A blessing you never thanked for? The Qur'an's word for it: covered." (hook 30.0→83.0; aired as 15, 14:7 only, + p.7–8) | done |
-| 19 | تُزَكُّوا | زاي كاف واو | Ch.5 p.47 | 53:32 | "Don't call yourself pure." | todo |
+| 19 | تُزَكُّوا | زاي كاف واو | Ch.5 p.47 | 53:32 | "Don't declare yourself pure. Only God knows." (hook 49.8→100; aired as 16) | done |
 | 20 | شَنَآن | شين نون همزة | Ch.2 p.19; Ch.5 p.46 (When Emotion Becomes a Door to Manipulation) | 5:8 | "Angry at them? Still be fair." | todo |
 | 21 | جَٰدِلْهُم | جيم دال لام | Ch.2 p.21–22; Ch.4 p.36–37 | 16:125 | "Won the argument, lost the person?" | todo |
 | 22 | تَنْهَىٰ | نون هاء ياء | Ch.6 p.57–58 (A Righteous Person Makes Others Feel Safe) | 29:45 | "Does your prayer follow you home?" | todo |

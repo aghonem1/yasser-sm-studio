@@ -1,0 +1,14 @@
+One Word · 16 · تُزَكُّوا (tuzakkū) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 4 Dec 2026 SGT)
+Sources: The Mirror Ch.5 "Religious Commitment Is Not Extremism" p.47 (religious commitment and extremism must never be treated
+as the same thing; the sincere believer is concerned with correcting himself, the extremist is occupied with searching other
+people's hearts; the believer fears committing injustice, the extremist fears appearing too tolerant; the believer becomes
+humbler as his knowledge grows, the extremist uses his limited knowledge as a platform from which to judge the world; 53:32 in
+the book's English; one sign of genuine faith is that a person does not claim complete purity for himself or use religion to
+place himself above others).
+Verse window (no music): lines 4–7 ("The Qur'an says:" + 53:32), 5.94–12.73 s.
+End question from choices the episode names (your own heart / other people's hearts).
+ASR: whisper-ar hears تزاكو / توزاكو on the Arabic word (consonants t-z-k and the final long ū present; no re-take); parakeet
+transcribes every line of the mix ("extreme" and "hungry. Humbler" in the full-file pass are 15-s chunk-boundary artefacts;
+isolated slices read "Religious commitment is not extremism." and "The believer becomes humbler as his knowledge grows.").
+
+[serious] Don't declare yourself pure. Only God knows. One word: تُزَكُّوا. Declare pure. [thoughtful] The Qur'an says: "Do not declare yourselves pure. He knows best who is truly mindful of Him." Religious commitment is not extremism. The sincere believer is concerned with correcting himself. The extremist is occupied with searching other people's hearts. The believer fears committing injustice. The extremist fears appearing too tolerant. The believer becomes humbler as his knowledge grows. The extremist uses his limited knowledge to judge the world. [lowering their voice] Here's the hard part. One sign of genuine faith: you don't use religion to place yourself above others. [warm] So, don't declare yourself pure. Correct yourself. He knows best. Be honest: whose heart do you search more, yours or theirs? Tell me below. One Qur'anic word a day. Follow for tomorrow's.

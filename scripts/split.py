@@ -3,39 +3,42 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep15 shukr (the last two lines are the follow line, spoken over the end card)
-    ('A blessing you never thanked for?', 0, 5),
-    ("The Qur'an's word for it: covered.", 6, 11),
-    ('One word: shukr.', 12, 14),
-    ('Gratitude.', 15, 15),
-    ("Its opposite in the Qur'an is kufr.", 16, 22),
-    ('Its root means covering', 23, 26),
-    ('something that is already there.', 27, 31),
-    ('In Arabic, a farmer could be called kāfir:', 32, 39),
-    ('he covers the seed with soil.', 40, 45),
-    ("The Qur'an says:", 46, 48),
-    ('“If you are grateful, I will surely give you more;', 49, 58),
-    ('but if you are ungrateful, My punishment is severe.”', 59, 67),
-    ('Gratitude means recognising a blessing,', 68, 72),
-    ('acknowledging it,', 73, 74),
-    ('and responding to it properly.', 75, 79),
-    ('Kufr, here, means covering that blessing,', 80, 85),
-    ('and behaving as though it had never been given.', 86, 94),
-    ("Here's the hard part.", 95, 98),
-    ("You don't have to deny a blessing to cover it.", 99, 108),
-    ('Leaving it unacknowledged covers it too.', 109, 114),
-    ('So, that blessing you never thanked for?', 115, 121),
-    ("Don't leave it covered.", 122, 125),
-    ('Which is hardest for you:', 126, 130),
-    ('recognising, acknowledging, or responding?', 131, 134),
-    ('Tell me below.', 135, 137),
-    ("One Qur'anic word a day.", 138, 142),
-    ("Follow for tomorrow's.", 143, 145),
+LINES = [   # ep16 tuzakku (the last two lines are the follow line, spoken over the end card)
+    ("Don't declare yourself pure.", 0, 3),
+    ('Only God knows.', 4, 6),
+    ('One word: tuzakkū.', 7, 9),
+    ('Declare pure.', 10, 11),
+    ("The Qur'an says:", 12, 14),
+    ('“Do not declare yourselves pure.', 15, 19),
+    ('He knows best', 20, 22),
+    ('who is truly mindful of Him.”', 23, 28),
+    ('Religious commitment is not extremism.', 29, 33),
+    ('The sincere believer', 34, 36),
+    ('is concerned with correcting himself.', 37, 41),
+    ('The extremist is occupied', 42, 45),
+    ("with searching other people's hearts.", 46, 50),
+    ('The believer fears committing injustice.', 51, 55),
+    ('The extremist fears appearing too tolerant.', 56, 61),
+    ('The believer becomes humbler', 62, 65),
+    ('as his knowledge grows.', 66, 69),
+    ('The extremist uses his limited knowledge', 70, 75),
+    ('to judge the world.', 76, 79),
+    ("Here's the hard part.", 80, 83),
+    ('One sign of genuine faith:', 84, 88),
+    ("you don't use religion", 89, 92),
+    ('to place yourself above others.', 93, 97),
+    ("So, don't declare yourself pure.", 98, 102),
+    ('Correct yourself. He knows best.', 103, 107),
+    ('Be honest: whose heart do you search more,', 108, 115),
+    ('yours or theirs?', 116, 118),
+    ('Tell me below.', 119, 121),
+    ("One Qur'anic word a day.", 122, 126),
+    ("Follow for tomorrow's.", 127, 129),
 ]
-VOICE_END_LINE = 25   # ep15: the end card starts with the follow line
+VOICE_END_LINE = 28   # ep16: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.35, 4: 0.3, 8: 0.4, 9: 0.35, 11: 0.45, 14: 0.35, 16: 0.45, 17: 0.45, 19: 0.4, 21: 0.4, 23: 0.35, 24: 0.4}
+MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.4, 4: 0.4, 7: 0.4, 8: 0.4, 10: 0.4, 12: 0.35, 14: 0.35, 16: 0.35, 18: 0.4, 19: 0.4, 22: 0.45, 23: 0.35, 24: 0.4, 26: 0.35, 27: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8

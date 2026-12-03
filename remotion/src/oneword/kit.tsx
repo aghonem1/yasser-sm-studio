@@ -667,3 +667,66 @@ export const Soil: React.FC<{x: number; y: number; s: number; o?: number; drop?:
       opacity={clamp(cv * 2.5)} fill="url(#kSoil)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />}
   </P>;
 };
+
+// =====================================================================================
+// props added for ep16 (tuzakku, 4 Dec 2026), same style
+// =====================================================================================
+/** a hand mirror (look at yourself); lit brightens the glass */
+export const Mirror: React.FC<{x: number; y: number; s: number; o?: number; lit?: number; rot?: number}> = ({x, y, s, o = 1, lit = 0, rot = 0}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot} glow={0.2 + 0.5 * lit}>
+    <rect x={-13} y={46} width={26} height={52} rx={10} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <ellipse cx={0} cy={-18} rx={64} ry={76} fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
+    <ellipse cx={0} cy={-18} rx={49} ry={61} fill={lit > 0.5 ? 'url(#kLit)' : 'url(#kGlass)'} stroke={OUT} strokeWidth={3} />
+    <path d="M -30 -50 C -38 -34 -40 -16 -36 2" stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.55} />
+    <path d="M -18 -62 L -6 -70" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.45} />
+  </P>
+);
+/** a balance scale (justice); tilt in degrees tips the beam, the pans hang straight */
+export const Scale: React.FC<{x: number; y: number; s: number; o?: number; tilt?: number}> = ({x, y, s, o = 1, tilt = 0}) => {
+  const a = tilt * Math.PI / 180, ends = [-1, 1].map((d) => [d * 78 * Math.cos(a), -66 + d * 78 * Math.sin(a)]);
+  return <P x={x} y={y} s={s} o={o} glow={0.25}>
+    <path d="M -54 92 L 54 92 L 38 74 L -38 74 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <rect x={-7} y={-74} width={14} height={152} rx={5} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <circle cx={0} cy={-80} r={11} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <g transform={`rotate(${tilt} 0 -66)`}><rect x={-86} y={-72} width={172} height={12} rx={5} fill="url(#kGold)" stroke={OUT} strokeWidth={4} /></g>
+    {ends.map(([ex, ey], i) => <g key={i}>
+      <path d={`M ${ex} ${ey} L ${ex - 30} ${ey + 62} M ${ex} ${ey} L ${ex + 30} ${ey + 62}`} stroke={GOLDL} strokeWidth={3} />
+      <path d={`M ${ex - 40} ${ey + 60} L ${ex + 40} ${ey + 60} C ${ex + 30} ${ey + 86} ${ex - 30} ${ey + 86} ${ex - 40} ${ey + 60} Z`} fill="url(#kGold)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    </g>)}
+  </P>;
+};
+/** a stack of books that grows one book at a time with n (0..3, fractional pops the next book in) */
+export const Books: React.FC<{x: number; y: number; s: number; o?: number; n?: number}> = ({x, y, s, o = 1, n = 3}) => {
+  const B = [{w: 150, c: 'url(#kGold)'}, {w: 132, c: 'url(#kSand)'}, {w: 142, c: 'url(#kSlate)'}];
+  return <P x={x} y={y} s={s} o={o} glow={0.2}>
+    {B.map((b, i) => {const q = clamp(n - i); if (q <= 0) return null; const yy = 60 - i * 40 - (1 - outCubic(q)) * 40, dx = (i % 2 ? 8 : -6);
+      return <g key={i} opacity={clamp(q * 2)}>
+        <rect x={-b.w / 2 + dx} y={yy - 34} width={b.w} height={34} rx={5} fill={b.c} stroke={OUT} strokeWidth={4} />
+        <rect x={-b.w / 2 + dx + 8} y={yy - 26} width={10} height={18} rx={2} fill={OUT} opacity={0.5} />
+        <path d={`M ${-b.w / 2 + dx + 26} ${yy - 24} L ${b.w / 2 + dx - 14} ${yy - 24}`} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.35} />
+      </g>;})}
+  </P>;
+};
+/** a judge's gavel over its block; strike 0→1 swings it down */
+export const Gavel: React.FC<{x: number; y: number; s: number; o?: number; strike?: number}> = ({x, y, s, o = 1, strike = 0}) => {
+  const r = -38 + 30 * Math.sin(Math.PI * clamp(strike));
+  return <P x={x} y={y} s={s} o={o} glow={0.15}>
+    <rect x={-64} y={62} width={128} height={26} rx={8} fill="url(#kWood)" stroke={OUT} strokeWidth={4} />
+    <g transform={`rotate(${r} 40 40)`}>
+      <rect x={-70} y={-8} width={118} height={16} rx={6} fill="url(#kWood)" stroke={OUT} strokeWidth={4} />
+      <rect x={-104} y={-38} width={44} height={76} rx={10} fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
+      <rect x={-110} y={-30} width={56} height={12} rx={4} fill="url(#kGold)" stroke={OUT} strokeWidth={3} />
+      <rect x={-110} y={18} width={56} height={12} rx={4} fill="url(#kGold)" stroke={OUT} strokeWidth={3} />
+      <path d="M -94 -12 L -94 12" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.45} />
+    </g>
+  </P>;
+};
+/** a plinth that rises from the ground line (p) with a label on its face; centre x, ground y, width w, full height h */
+export const Plinth: React.FC<{x: number; y: number; w: number; h: number; p: number; o?: number; label?: string}> = ({x, y, w, h, p, o = 1, label}) => {
+  if (p <= 0 || o <= 0) return null; const hh = h * outCubic(clamp(p));
+  return <div style={{position: 'absolute', left: x - w / 2, top: y - hh, width: w, height: hh, opacity: o, borderRadius: '8px 8px 2px 2px',
+    background: 'linear-gradient(180deg,#f8e4ad,#dcae57 55%,#a87a2c)', boxShadow: `inset 0 0 0 4px ${OUT}, 0 14px 24px rgba(0,0,0,.5)`,
+    display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'}}>
+    {label && <span style={{fontFamily: F.cinzelB, fontSize: 34, letterSpacing: '0.14em', marginRight: '-0.14em', color: OUT, opacity: clamp((p - 0.6) * 3)}}>{label}</span>}
+  </div>;
+};
