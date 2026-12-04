@@ -249,3 +249,6 @@ aired One Word 02/03, which cannot be changed now). verse.py's EXCERPT output an
 standard marks (U+08F0, U+08F2, U+08F1) through `quran/display.py`, which also checks every word against source A (KFGQPC
 Hafs). Any Qur'anic Arabic shown on screen or sent in a DM goes through `display_text(text, "S:V")`; zoom into a still of
 every Qur'anic line before rendering.
+Tatweel (5 Dec 2026, ep17): verse.py drops U+0640 for the two-source comparison; in words like شَنَـَٔانُ (5:8) the hamza sits on a tatweel
+and without it Amiri Quran seats the hamza on the alif. display.py now keeps source A's tatweel where source A has one (same letters
+and marks); re-save a verse with verse.py to get it.

@@ -27,11 +27,16 @@ Never invent a hadith, a scholarly position or a reference. Anything not in the 
 | 17 | أُسْوَة | همزة سين واو | Ch.7 p.63–72 | 33:21 | "Must your neighbour share your faith first? Not in the Prophet's Medina." (hook 44.4→83.0; aired as 14) | done |
 | 18 | شُكْر | شين كاف راء | Ch.1 p.10 | 14:7, 76:3 | "A blessing you never thanked for? The Qur'an's word for it: covered." (hook 30.0→83.0; aired as 15, 14:7 only, + p.7–8) | done |
 | 19 | تُزَكُّوا | زاي كاف واو | Ch.5 p.47 | 53:32 | "Don't declare yourself pure. Only God knows." (hook 49.8→100; aired as 16) | done |
-| 20 | شَنَآن | شين نون همزة | Ch.2 p.19; Ch.5 p.46 (When Emotion Becomes a Door to Manipulation) | 5:8 | "Angry at them? Still be fair." | todo |
+| 20 | شَنَآن | شين نون همزة | Ch.2 p.19; Ch.5 p.46 (When Emotion Becomes a Door to Manipulation) | 5:8 | "Don't let hatred make you unjust. Ever." (hook 59.6→81.4; aired as 17, + Ch.2 p.20 garment/scale) | done |
 | 21 | جَٰدِلْهُم | جيم دال لام | Ch.2 p.21–22; Ch.4 p.36–37 | 16:125 | "Won the argument, lost the person?" | todo |
 | 22 | تَنْهَىٰ | نون هاء ياء | Ch.6 p.57–58 (A Righteous Person Makes Others Feel Safe) | 29:45 | "Does your prayer follow you home?" | todo |
 | 23 | أَجْر | همزة جيم راء | Ch.4 p.38 (Kindness Is Never Lost) | 9:120 | "Kind, and never thanked?" | todo |
 | 24 | يَحْكُمُ | حاء كاف ميم | Ch.2 p.20–21 (Final Judgement Requires Complete Knowledge) | 22:69 | "Who settles your religious arguments?" | todo |
+| 25 | دِين | دال ياء نون | Ch.3 p.27–28 (Difference Is Not Hostility) | 109:6 | "They differ from you. Not enemies." | todo |
+| 26 | جَزَاء | جيم زاي همزة | Ch.3 p.27 (People Are Known Through Their Conduct) | 55:60 | "A neighbour was kind. Repay it." | todo |
+| 27 | الخَيْر | خاء ياء راء | Ch.6 p.58–59 (Goodness Knows No Religious Boundary) | 22:77 | "Help first. Don't ask their religion." | todo |
+| 28 | رَسُول | راء سين لام | Ch.1 p.9–10 (The Difference Between Ignorance and Rejection) | 17:15 | "Never heard it clearly? Don't judge." | todo |
+| 29 | العَدْل | عين دال لام | Ch.4 p.35–36 (Beyond Fairness) | 16:90 | "Fair isn't enough. Add kindness." | todo |
 
 Hadith-based ideas (only with the book's exact wording and source line, Arabic from the book page image, and Yasser's check):
 - "His character was the Qur'an" — Sahih Muslim (book p.76)

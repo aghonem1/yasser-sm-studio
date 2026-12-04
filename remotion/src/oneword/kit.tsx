@@ -730,3 +730,32 @@ export const Plinth: React.FC<{x: number; y: number; w: number; h: number; p: nu
     {label && <span style={{fontFamily: F.cinzelB, fontSize: 34, letterSpacing: '0.14em', marginRight: '-0.14em', color: OUT, opacity: clamp((p - 0.6) * 3)}}>{label}</span>}
   </div>;
 };
+
+// =====================================================================================
+// props added for ep17 (shana'an, 5 Dec 2026), same style
+// =====================================================================================
+/** a weight with a ring handle and a word on its face (red = a feeling that tips the scale); bottom of the body at y + 0.35*s */
+export const Weight: React.FC<{x: number; y: number; s: number; o?: number; label?: string; red?: boolean; rot?: number}> = ({x, y, s, o = 1, label = 'HATRED', red = true, rot = 0}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot}>
+    <circle cx={0} cy={-60} r={24} fill="none" stroke={red ? '#7a2a22' : OUT} strokeWidth={17} />
+    <circle cx={0} cy={-60} r={24} fill="none" stroke={red ? 'url(#kRed)' : 'url(#kGold)'} strokeWidth={11} />
+    <path d="M -60 -40 L 60 -40 L 84 70 L -84 70 Z" fill={red ? 'url(#kRed)' : 'url(#kGold)'} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M -52 -30 L 40 -30" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.35} />
+    <text x={0} y={30} textAnchor="middle" style={{fontFamily: F.cinzelB, fontSize: label.length > 6 ? 26 : 32, letterSpacing: '0.06em', fill: red ? '#fff1e6' : INK}}>{label}</text>
+  </P>
+);
+/** a robe on a hanger, with a small scale stitched on its chest (justice worn as a garment); off 0→1 lifts the robe away */
+export const Garment: React.FC<{x: number; y: number; s: number; o?: number; off?: number; lit?: number}> = ({x, y, s, o = 1, off = 0, lit = 0}) => {
+  const f = clamp(off), dy = -150 * outCubic(f), ro = 1 - clamp(f * 1.6);
+  return <P x={x} y={y} s={s} o={o} glow={0.2 + 0.5 * lit * ro}>
+    <path d="M 0 -78 C 0 -96 20 -98 20 -84" stroke={GOLDL} strokeWidth={6} fill="none" strokeLinecap="round" />
+    {ro > 0 && <g transform={`translate(0 ${dy})`} opacity={ro}>
+      <path d="M -40 -62 C -20 -50 20 -50 40 -62 L 86 -40 L 96 24 L 70 30 L 66 -2 L 64 92 L -64 92 L -66 -2 L -70 30 L -96 24 L -86 -40 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -40 -62 L 0 -10 L 40 -62" stroke={OUT} strokeWidth={4} fill="none" strokeLinejoin="round" />
+      <path d="M 0 -10 L 0 92" stroke={OUT} strokeWidth={3} opacity={0.6} />
+      <g transform="translate(-34 28)" stroke={OUT} strokeWidth={3} fill="none"><path d="M 0 -16 L 0 14 M -14 -12 L 14 -12 M -14 -12 L -20 2 L -8 2 Z M 14 -12 L 8 2 L 20 2 Z" /></g>
+      <path d="M -78 -30 L -60 -44" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.45} />
+    </g>}
+    <path d="M -74 -48 L 0 -78 L 74 -48 Z" fill="none" stroke={GOLDL} strokeWidth={7} strokeLinejoin="round" />
+  </P>;
+};

@@ -943,6 +943,52 @@
    ],
    "check": "Whisper-ar hears سراط الذين أنعمت عليهم in both readings (no re-take). Mix -14.0 LUFS, TP -1.4 dB; music -240 dB in both verse windows; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; new kit props Footprints, Compass, Plaque)"
+  },
+  {
+   "track": "A",
+   "n": 17,
+   "word": "شَنَآن",
+   "slug": "shanaan",
+   "date": "2026-12-05",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.2 p.19–20 (We Judge Conduct, Not Hidden Beliefs: 5:8 'Do not let your hatred of a people lead you away from justice. Be just; that is nearer to God-consciousness.'; justice is not a garment worn among friends and removed in front of opponents, it is a balanced scale that remains true whether the person before it is loved or disliked) + Ch.5 p.46 (When Emotion Becomes a Door to Manipulation: extremism sometimes begins with an honourable emotion, sorrow for people who suffer, anger at injustice; these emotions can be exploited, grief turned into hatred, anger at one injustice into permission for another; not everyone who appeals to your emotions is guiding you towards good; Islam does not allow even justified anger to break the scale of justice)",
+   "verses": [
+    "5:8"
+   ],
+   "duration_s": 63.3,
+   "short_cut_s": 24.2,
+   "hook": "Don't let hatred make you unjust. Ever.",
+   "hook_onscreen": "DON'T LET HATRED / MAKE YOU UNJUST + شَنَآن + a gold scale; the red HATRED weight lands on the left pan and tips it by 0.5 s; red ban ring on 'unjust', thumps on 'Ever.'",
+   "hook_type": "viewer-directed command",
+   "hook_score": 81.4,
+   "hook_score_start": 59.6,
+   "test": "Track A hook wording = viewer-directed command (ep16–19, second of four; learnings 3 Dec experiment log): 'Don't let hatred make you unjust. Ever.' (7 spoken words, wording from 5:8 and p.46); first-3-seconds format unchanged (hook from 0.03 s, Arabic word on frame 1, weight drop from 0.12 s, no branding first). Control = ep12–15 (real-life questions)",
+   "end_question": "Be honest: who is harder to be fair to, someone you love, or someone you dislike? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b134881927f0addb838c6db",
+    "episode_tt_yt": "6b134899f47422eaa0bec3db",
+    "short_tt_yt": "6b1348a552c32e82ba866059"
+   },
+   "dm_automation_ids": [
+    "6b13488d6b6eda03222c3384",
+    "6b13488e9dfb819987b3f755"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/can-we-judge-another-persons-heart/ (The Mirror Ch.2, the chapter p.19–20 sits in; no published reflection covers 5:8; read via the studio's site mirror, the yasserfares-site repo is not attached to this scheduled task)",
+   "scheduled_for": {
+    "episode": "2026-12-05T19:00:00+08:00",
+    "short_cut": "2026-12-05T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-05_the-mirror_one-word-17-shanaan_9x16_v1.mp4 / _cover.jpg (frame at 0.6 s: hook, Arabic word, the HATRED weight tipping the scale)",
+    "2026-12-05_the-mirror_one-word-17-shanaan_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 7.9 s: EVEN JUSTIFIED ANGER MAY NOT BREAK THE SCALE, the ANGER weight banned above the level scale)"
+   ],
+   "short_cut": "0.00–2.63 s (hook: weight drops, tips the scale, ban, 'Ever.') + 32.09–49.50 s (the hard part: even justified anger may not break the scale; justice is not a garment, robe lifted off in front of opponents, banned; a balanced scale that remains true for loved and disliked) + end card 59.15–63.29 s; no verse; 40 ms audio fades at the cuts",
+   "short_ig": "not posted: Instagram Trial Reels need 1,000+ followers (RUNBOOK 27 Nov) and learnings 3 Dec keeps IG at one Track A reel a day",
+   "check": "whisper-ar hears شناءان on the isolated word (no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -13.9 / -1.8); music -240 dB in the verse window 5.10–13.84 s; parakeet transcribes every line of the mix (end-card line confirmed on its isolated slice) and of the short. Verse card: the key word شَنَـَٔانُ first rendered with the hamza seated on the alif because verse.py strips the tatweel; quran/display.py now keeps source A's tatweel in the display form (5:8 re-saved, zoom checked). QA gate (qa_oneword.mjs 5) PASSED (one 5 px stage-zone breach fixed first). Review round 1 (5 fps sheets): garment scene opened on an empty stage for 1.3 s (FRIENDS card now pops as the line starts); balanced-scale scene held a lone scale ~4.5 s (now: enters tipped and settles on 'balanced', glows on 'true', two people drop onto the pans); re-rendered, round 2 clean. Frame scan: no isolated garbled frames in either video.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props Weight, Garment"
   }
  ]
 }

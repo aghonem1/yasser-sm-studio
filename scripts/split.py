@@ -3,42 +3,43 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep16 tuzakku (the last two lines are the follow line, spoken over the end card)
-    ("Don't declare yourself pure.", 0, 3),
-    ('Only God knows.', 4, 6),
-    ('One word: tuzakkū.', 7, 9),
-    ('Declare pure.', 10, 11),
-    ("The Qur'an says:", 12, 14),
-    ('“Do not declare yourselves pure.', 15, 19),
-    ('He knows best', 20, 22),
-    ('who is truly mindful of Him.”', 23, 28),
-    ('Religious commitment is not extremism.', 29, 33),
-    ('The sincere believer', 34, 36),
-    ('is concerned with correcting himself.', 37, 41),
-    ('The extremist is occupied', 42, 45),
-    ("with searching other people's hearts.", 46, 50),
-    ('The believer fears committing injustice.', 51, 55),
-    ('The extremist fears appearing too tolerant.', 56, 61),
-    ('The believer becomes humbler', 62, 65),
-    ('as his knowledge grows.', 66, 69),
-    ('The extremist uses his limited knowledge', 70, 75),
-    ('to judge the world.', 76, 79),
+LINES = [   # ep17 shanaan (the last two lines are the follow line, spoken over the end card)
+    ("Don't let hatred make you unjust.", 0, 5),
+    ('Ever.', 6, 6),
+    ("One word: shana'ān.", 7, 9),
+    ('Hatred.', 10, 10),
+    ("The Qur'an says:", 11, 13),
+    ('“Do not let your hatred of a people', 14, 21),
+    ('lead you away from justice.', 22, 26),
+    ('Be just; that is nearer', 27, 31),
+    ('to God-consciousness.”', 32, 34),
+    ('Hatred can start with an honourable feeling:', 35, 41),
+    ('sorrow for people who suffer,', 42, 46),
+    ('anger at injustice.', 47, 49),
+    ('But these feelings can be exploited.', 50, 55),
+    ('Grief, turned into hatred.', 56, 59),
+    ('Anger at one injustice,', 60, 63),
+    ('into permission for another.', 64, 67),
+    ('Not everyone who appeals to your emotions', 68, 74),
+    ('is guiding you towards good.', 75, 79),
     ("Here's the hard part.", 80, 83),
-    ('One sign of genuine faith:', 84, 88),
-    ("you don't use religion", 89, 92),
-    ('to place yourself above others.', 93, 97),
-    ("So, don't declare yourself pure.", 98, 102),
-    ('Correct yourself. He knows best.', 103, 107),
-    ('Be honest: whose heart do you search more,', 108, 115),
-    ('yours or theirs?', 116, 118),
-    ('Tell me below.', 119, 121),
-    ("One Qur'anic word a day.", 122, 126),
-    ("Follow for tomorrow's.", 127, 129),
+    ('Islam does not allow even justified anger', 84, 90),
+    ('to break the scale of justice.', 91, 96),
+    ('Justice is not a garment worn among friends', 97, 104),
+    ('and removed in front of opponents.', 105, 110),
+    ('It is a balanced scale that remains true,', 111, 118),
+    ('whether the person before it is loved or disliked.', 119, 127),
+    ("So, don't let hatred make you unjust.", 128, 134),
+    ('Be honest: who is harder to be fair to,', 135, 143),
+    ('someone you love, or someone you dislike?', 144, 150),
+    ('Tell me below.', 151, 153),
+    ("One Qur'anic word a day.", 154, 158),
+    ("Follow for tomorrow's.", 159, 161),
 ]
-VOICE_END_LINE = 28   # ep16: the end card starts with the follow line
+VOICE_END_LINE = 29   # ep17: the end card starts with the follow line
 PROMISE = True
-MERGE = {}
-MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.4, 4: 0.4, 7: 0.4, 8: 0.4, 10: 0.4, 12: 0.35, 14: 0.35, 16: 0.35, 18: 0.4, 19: 0.4, 22: 0.45, 23: 0.35, 24: 0.4, 26: 0.35, 27: 0.4}
+MERGE = {'God-consciousness.”': 2}
+MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.4, 4: 0.4, 8: 0.4, 11: 0.35, 12: 0.35, 15: 0.35, 17: 0.4, 18: 0.4, 20: 0.4, 22: 0.4, 24: 0.4, 25: 0.35, 27: 0.35, 28: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8
