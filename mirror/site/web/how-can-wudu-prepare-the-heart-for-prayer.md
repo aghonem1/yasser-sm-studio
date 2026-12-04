@@ -61,7 +61,11 @@ Keep reading
 
 ## More reflections
 
-Hold Firmly · 3 Dec 2026 ·
+The Evil I · 4 Dec 2026 ·
+### Is desire the same as the self?
+
+The third chapter of The Evil I asks who the self really is, and finds the Qur’an drawing a line between the self and the desire that calls to it.
+Read the reflection · Hold Firmly · 3 Dec 2026 ·
 ### What are Muslims united upon?
 
 Hold Firmly’s second chapter separates the foundations Allah united us upon from the branches over which scholars differ.
@@ -69,10 +73,6 @@ Read the reflection · The Mirror · 2 Dec 2026 ·
 ### Can faith be forced?
 
 The Mirror explains why the duty to convey stops at the door of another person’s heart.
-Read the reflection · My Prayer · 1 Dec 2026 ·
-### What does facing the qiblah teach the heart?
-
-The fourth chapter of My Prayer begins with the direction the body faces, and asks about the direction the heart faces.
 Read the reflection ·
 
 Watch and follow
