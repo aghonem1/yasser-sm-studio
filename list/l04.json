@@ -1,0 +1,180 @@
+{
+ "id": "l04",
+ "date": "2026-12-04",
+ "series": "THE LIST",
+ "episode": 4,
+ "theme": "hold-firmly",
+ "hook": {
+  "kicker": "IN UNDER 70 SECONDS",
+  "big": "7 VERSES",
+  "sub": "that make Muslims one Ummah",
+  "save": "Save this. Send it to a brother."
+ },
+ "header": "7 VERSES ON THE ONE UMMAH",
+ "items": [
+  {
+   "key": "MUSLIMS",
+   "slug": "muslims",
+   "ar": "سَمَّىٰكُمُ ٱلۡمُسۡلِمِينَ",
+   "ar_font": "quran",
+   "ar_intro": "ٱلۡمُسۡلِمِينَ",
+   "gloss": "the name chosen for us",
+   "line": "He has named you Muslims.",
+   "verse_ar": "هُوَ سَمَّىٰكُمُ ٱلۡمُسۡلِمِينَ",
+   "ref": "Qur'an 22:78",
+   "page": "Hold Firmly, p.12",
+   "symbol": "banner",
+   "keywords": [
+    "MUSLIMS",
+    "MUSLIM",
+    "مسلمين",
+    "المسلمين",
+    "مسلم",
+    "1"
+   ],
+   "episode_ig": null,
+   "reflection": "what-name-did-allah-choose-for-us"
+  },
+  {
+   "key": "BROTHERS",
+   "slug": "brothers",
+   "ar": "إِخۡوَةࣱ",
+   "ar_font": "quran",
+   "ar_intro": "إِخۡوَةࣱ",
+   "gloss": "a bond made by faith",
+   "line": "The believers are but brothers.",
+   "verse_ar": "إِنَّمَا ٱلۡمُؤۡمِنُونَ إِخۡوَةࣱ",
+   "ref": "Qur'an 49:10",
+   "page": "Hold Firmly, p.53",
+   "symbol": "lanterns",
+   "keywords": [
+    "BROTHERS",
+    "BROTHER",
+    "SISTERS",
+    "إخوة",
+    "اخوة",
+    "2"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "ALLIES",
+   "slug": "allies",
+   "ar": "أَوۡلِيَآءُ",
+   "ar_font": "quran",
+   "ar_intro": "أَوۡلِيَآءُ",
+   "gloss": "men and women alike",
+   "line": "The believing men and believing women are allies of one another.",
+   "verse_ar": "وَٱلۡمُؤۡمِنُونَ وَٱلۡمُؤۡمِنَٰتُ بَعۡضُهُمۡ أَوۡلِيَآءُ بَعۡضࣲ",
+   "ref": "Qur'an 9:71",
+   "page": "Saheeh International",
+   "symbol": "bricks",
+   "keywords": [
+    "ALLIES",
+    "ALLY",
+    "أولياء",
+    "اولياء",
+    "3"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "HEARTS",
+   "slug": "hearts",
+   "ar": "وَأَلَّفَ بَيۡنَ قُلُوبِهِمۡ",
+   "ar_font": "quran",
+   "ar_intro": "قُلُوبِهِمۡ",
+   "gloss": "only Allah joins them",
+   "line": "you could not have brought their hearts together; but Allah brought them together.",
+   "verse_ar": "مَّآ أَلَّفۡتَ بَيۡنَ قُلُوبِهِمۡ وَلَٰكِنَّ ٱللَّهَ أَلَّفَ بَيۡنَهُمۡ",
+   "ref": "Qur'an 8:63",
+   "page": "Saheeh International",
+   "symbol": "hearts",
+   "keywords": [
+    "HEARTS",
+    "HEART",
+    "قلوب",
+    "قلوبهم",
+    "4"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "ROPE",
+   "slug": "rope",
+   "ar": "بِحَبۡلِ ٱللَّهِ",
+   "ar_font": "quran",
+   "ar_intro": "بِحَبۡلِ",
+   "gloss": "all together",
+   "line": "Hold firmly to the Rope of Allah, all together, and do not become divided.",
+   "verse_ar": "وَٱعۡتَصِمُواْ بِحَبۡلِ ٱللَّهِ جَمِيعࣰا وَلَا تَفَرَّقُواْ",
+   "ref": "Qur'an 3:103",
+   "page": "Hold Firmly, p.14",
+   "symbol": "rope",
+   "keywords": [
+    "ROPE",
+    "HOLD",
+    "حبل",
+    "بحبل",
+    "اعتصموا",
+    "5"
+   ],
+   "episode_ig": null,
+   "reflection": "what-about-harmony-within-islam"
+  },
+  {
+   "key": "DISPUTE",
+   "slug": "dispute",
+   "ar": "تَنَٰزَعُواْ",
+   "ar_font": "quran",
+   "ar_intro": "تَنَٰزَعُواْ",
+   "gloss": "not difference itself",
+   "line": "And do not dispute with one another, lest you lose courage and your strength depart.",
+   "verse_ar": "وَلَا تَنَٰزَعُواْ فَتَفۡشَلُواْ وَتَذۡهَبَ رِيحُكُمۡ",
+   "ref": "Qur'an 8:46",
+   "page": "Hold Firmly, p.39",
+   "symbol": "sail",
+   "keywords": [
+    "DISPUTE",
+    "STRENGTH",
+    "تنازعوا",
+    "6"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "DEEN",
+   "slug": "deen",
+   "ar": "أَقِيمُواْ ٱلدِّينَ",
+   "ar_font": "quran",
+   "ar_intro": "ٱلدِّينَ",
+   "gloss": "one, from Nuh to 'Isa",
+   "line": "to establish the religion and not be divided therein.",
+   "verse_ar": "أَنۡ أَقِيمُواْ ٱلدِّينَ وَلَا تَتَفَرَّقُواْ فِيهِ",
+   "ref": "Qur'an 42:13",
+   "page": "Saheeh International",
+   "symbol": "lamp",
+   "keywords": [
+    "DEEN",
+    "DIN",
+    "RELIGION",
+    "الدين",
+    "دين",
+    "7"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  }
+ ],
+ "end": {
+  "done": "THAT'S ALL 7.",
+  "ask": "Which verse do we need most today?",
+  "cta": "COMMENT THE WORD",
+  "follow": "Three lists a week. Follow for the next."
+ },
+ "sources": "Arabic: each run of words checked word by word identical in both quran/verse.py sources (A KFGQPC Hafs, B QuranEnc) and passed through quran/display.py on 4 Dec 2026. English: 22:78, 49:10, 3:103 and 8:46 in Hold Firmly's own rendering, verbatim (pp.12, 53, 14, 39; page = the footer that follows the line in yasserfares-site/sources/hold-firmly.txt); 9:71, 8:63 and 42:13 Saheeh International (fawazahmed0/quran-api edition eng-ummmuhammad), verbatim. 42:13 names Noah, Abraham, Moses and Jesus in the verse itself. 21:92 and 23:52 ('one Ummah') were left out: the two sources code the open tanween on أمة واحدة differently, so they fail the two-source check."
+}

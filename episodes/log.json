@@ -878,6 +878,36 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props Mirror, Scale, Books, Gavel, Plinth"
+  },
+  {
+   "track": "list",
+   "id": "l04",
+   "date": "2026-12-04",
+   "status": "scheduled",
+   "scheduled_for": "2026-12-04T12:30:00+08:00",
+   "duration_s": 67.0,
+   "title": "7 verses that make Muslims one Ummah",
+   "theme": "hold-firmly",
+   "items": [
+    "22:78",
+    "49:10",
+    "9:71",
+    "8:63",
+    "3:103",
+    "8:46",
+    "42:13"
+   ],
+   "zernio_post_id": "6b120daac4f0b237613a9aab",
+   "zernio_post_id_tt_yt": "6b120dacc4f0b237613a9abe",
+   "dm_automation_ids": [
+    "6b120dd3cfac7a848bab9b0d",
+    "6b120dd4e43dbc83c4097b12"
+   ],
+   "files": [
+    "2026-12-04_the-list-04_9x16_v1.mp4",
+    "2026-12-04_the-list-04_cover.jpg"
+   ],
+   "note": "Backlog L04 (Hold Firmly theme; previous list L01 Mirror / L03 Evil I). English for 22:78 (p.12), 49:10 (p.53), 3:103 (p.14), 8:46 (p.39) verbatim from Hold Firmly; 9:71, 8:63, 42:13 Saheeh International. 21:92 and 23:52 (the 'one Ummah' verses) dropped: the two verse.py sources code the open tanween on umma wahida differently (same pending decision as 26 Nov). Each Arabic run checked word by word in both sources. Loudness -14.4 LUFS (two-pass, -1.5 dBTP). DM carries all seven Arabic with references + the what-name-did-allah-choose-for-us reflection link, no buttons, 927 chars. New symbols: banner, lanterns, bricks, hearts, rope, sail, lamp."
   }
  ]
 }
