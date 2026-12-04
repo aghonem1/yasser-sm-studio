@@ -796,3 +796,50 @@ export const LampPost: React.FC<{x: number; lit: number; t: number; o?: number; 
     <Lantern x={0} y={-300} s={1.05} t={t} glow={lit} o={0.55 + 0.45 * lit} />
   </g>
 );
+
+// =====================================================================================
+// B09 props (4 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// footprints pressed into the road (a road already walked); x0→x1 along the ground, p 0→1 how far they reach,
+// lit 0→1 (a number or a function of the print's x) turns them warm orange; y = the ground line
+export const Footprints: React.FC<{x0: number; x1: number; p?: number; lit?: number | ((x: number) => number); o?: number; gap?: number; ink?: string; y?: number}> = ({x0, x1, p = 1, lit = 0, o = 1, gap = 70, ink = C.ink, y = GROUND}) => {
+  if (o <= 0.001 || p <= 0) return null;
+  const n = Math.floor((x1 - x0) / gap); const xe = mix(x0, x1, clamp(p));
+  return (
+    <g opacity={o}>
+      {Array.from({length: n + 1}).map((_, i) => {const x = x0 + i * gap; if (x > xe) return null;
+        const L = typeof lit === 'function' ? clamp(lit(x)) : clamp(lit); const yy = y + (i % 2 ? 30 : 14);
+        const f = L > 0 ? lerpColor('#8f7f6a', C.acc, L) : '#8f7f6a';
+        return <g key={i} transform={`translate(${x} ${yy})`}>
+          {L > 0 && <ellipse cx={-6} cy={0} rx={40} ry={14} fill={C.sun} opacity={0.6 * L} />}
+          <ellipse cx={4} cy={0} rx={19} ry={7} fill={f} opacity={0.75 + 0.25 * L} />
+          <ellipse cx={-22} cy={0} rx={10} ry={6} fill={f} opacity={0.75 + 0.25 * L} />
+        </g>;})}
+    </g>
+  );
+};
+// a compass: the needle spins when there is no direction, then settles pointing ahead (angle in degrees, 90 = right)
+export const Compass: React.FC<{x: number; y: number; r?: number; angle: number; o?: number; glow?: number; ink?: string}> = ({x, y, r = 46, angle, o = 1, glow = 0, ink = C.ink}) => o <= 0.001 ? null : (
+  <g transform={`translate(${x} ${y})`} opacity={o}>
+    {glow > 0 && <circle r={r * 1.9} fill={C.sun} opacity={0.5 * glow} />}
+    <circle r={r} fill={C.white} stroke={ink} strokeWidth={6} />
+    {[0, 90, 180, 270].map((a) => <line key={a} x1={0} y1={-r + 6} x2={0} y2={-r + 16} stroke={ink} strokeWidth={4} transform={`rotate(${a})`} />)}
+    <g transform={`rotate(${angle})`}>
+      <path d={`M0 ${-r * 0.78} L${r * 0.2} 0 L${-r * 0.2} 0 Z`} fill={C.acc} stroke={ink} strokeWidth={3} strokeLinejoin="round" />
+      <path d={`M0 ${r * 0.78} L${r * 0.2} 0 L${-r * 0.2} 0 Z`} fill={ink} />
+    </g>
+    <circle r={6} fill={ink} />
+  </g>
+);
+// a small hanging plaque with a word on it (x = centre, y = top of the strings)
+export const Plaque: React.FC<{x: number; y: number; text: string; s?: number; o?: number; lit?: number; size?: number; ink?: string}> = ({x, y, text, s = 1, o = 1, lit = 0, size = 52, ink = C.ink}) => {
+  if (o <= 0.001 || s <= 0) return null; const w = text.length * size * 0.72 + 50;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+      {lit > 0 && <rect x={-w / 2 - 22} y={22} width={w + 44} height={size + 74} rx={30} fill={C.sun} opacity={0.5 * lit} />}
+      <path d={`M${-w / 2 + 30} 44 L0 0 L${w / 2 - 30} 44`} stroke={ink} strokeWidth={4} fill="none" />
+      <rect x={-w / 2} y={40} width={w} height={size + 30} rx={14} fill={lit > 0 ? lerpColor(C.white, '#f6c983', lit) : C.white} stroke={ink} strokeWidth={5} />
+      <text x={0} y={40 + 15 + size * 0.86} textAnchor="middle" fontFamily={FT.enB} fontSize={size} letterSpacing={3} fill={ink}>{text}</text>
+    </g>
+  );
+};

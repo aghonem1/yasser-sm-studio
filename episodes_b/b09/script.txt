@@ -1,0 +1,25 @@
+Track B · 09 · صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, no re-take, 4 Dec 2026 SGT)
+Source: My Prayer, Ch.5 "Al-Fatihah - The Conversation That Maps the Way through Life" → "The path of those You have blessed", printed p.38
+("You are not asking for a road no one has travelled. It is the path of those whom Allah has blessed: the prophets, the truthful, the witnesses
+and the righteous. Among the greatest blessings is to know the road and then be enabled to walk it. A person may possess many of the means of
+worldly life yet still lack its direction; al-Fatihah teaches you that guidance is among the greatest gifts.")
+Verse: 1:7 words 0–3 via quran/verse.py (both sources agree), saved as excerpts.json key "1:7" (B10 uses the rest of 1:7: save it under another key).
+Voice spelling = verse.py text with U+0671→U+0627, U+06E1→U+0652, fatha+U+0670→fatha+alif (mechanical): صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ.
+  whisper-ar on both readings (raw take and final mix): سراط الذين أنعمت عليهم (السراط/سراط is whisper's spelling of ṣirāṭ, as in B08). No re-take needed.
+  "Al-Fatihah" written الْفَاتِحَة in the voice input (on screen: Al-Fatihah).
+"Money, a home, big plans" are the episode's pictures of the book's "many of the means of worldly life". The four groups are never drawn as people
+(four lamps with word plaques). Callback "A road already walked. Ask to walk it too." = the section's "not a road no one has travelled" as a prayer.
+Hooks: round 1 best 80.8 ("You don't ask for a path. You ask for people." dropped: the verse asks for their path, not for people), round 2 80.0,
+  round 3 85.6 (chosen: "Have everything except direction? You're still missing one of the greatest gifts."; 93.8 option "…Allah's greatest gift"
+  dropped: the book says "among the greatest gifts"). Hook type: real-life question (Track B hook-wording test B08–B11, second episode).
+Verse windows (no music): line 1 (6.05–8.38 s) and line 10 (33.70–36.40 s). music.wav −240 dB in both; SFX in them whooshes only.
+ASR (en, parakeet) on the final mix: every English line; Arabic (whisper) on both verse windows of the mix.
+Mix −14.0 LUFS, true peak −1.4 dBFS. Duration 51.6 s (119 spoken words).
+DM reflection: what-does-facing-the-qiblah-teach-the-heart (same book; "life cannot be sound without orientation": the episode is about direction).
+Zernio: IG+FB 6b1257c9b6a8337ccac20b8a (trackb-b09), TikTok+YouTube 6b1257deb6a8337ccac20bed (trackb-b09-tt-yt), both 4 Dec 23:15 SGT.
+Comment-to-DM: IG 6b1257ea4946eecd23f045e7, FB 6b1257eb862121b1ecf26632.
+Captions: humanize → detect (round 1 REVIEW 68.9–71.0, burstiness; body rewritten with varied sentence length) → PASS ig 72.7, fb 73.1, tt 74.7,
+yt 74.0; first comment 62.0 REVIEW (one short question, as B07/B08) → caption.py: PASS except the runbook-required items (IG two asks READ +
+link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] Have everything except direction? You're still missing one of the greatest gifts. [sincere] صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ. [thoughtful] You're not asking for a road no one has walked. Others walked it before you: the prophets, the truthful, the witnesses, the righteous. Their gift: knowing the road, and being able to walk it. [serious] You can have money, a home, big plans, and still have no direction. [thoughtful] الْفَاتِحَة calls guidance one of the greatest gifts. [warm] Next prayer, ask to walk where they walked. [sincere] صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ. A road already walked. Ask to walk it too. [curious] Which is harder for you: knowing the road, or walking it? One word below. One phrase from your prayer, every day. Follow for the next one.

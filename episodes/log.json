@@ -908,6 +908,41 @@
     "2026-12-04_the-list-04_cover.jpg"
    ],
    "note": "Backlog L04 (Hold Firmly theme; previous list L01 Mirror / L03 Evil I). English for 22:78 (p.12), 49:10 (p.53), 3:103 (p.14), 8:46 (p.39) verbatim from Hold Firmly; 9:71, 8:63, 42:13 Saheeh International. 21:92 and 23:52 (the 'one Ummah' verses) dropped: the two verse.py sources code the open tanween on umma wahida differently (same pending decision as 26 Nov). Each Arabic run checked word by word in both sources. Loudness -14.4 LUFS (two-pass, -1.5 dBTP). DM carries all seven Arabic with references + the what-name-did-allah-choose-for-us reflection link, no buttons, 927 chars. New symbols: banner, lanterns, bricks, hearts, rope, sail, lamp."
+  },
+  {
+   "track": "B",
+   "id": "b09",
+   "n": 9,
+   "word": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ",
+   "slug": "sirat-alladhina-anamta",
+   "date": "2026-12-04",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.5 'Al-Fatihah - The Conversation That Maps the Way through Life' → 'The path of those You have blessed', p.38",
+   "verses": [
+    "1:7"
+   ],
+   "duration_s": 51.6,
+   "hook": "Have everything except direction? You're still missing one of the greatest gifts.",
+   "hook_type": "real-life question",
+   "hook_score": 85.6,
+   "hook_score_start": 80.8,
+   "test": "Track B hook wording = real-life question (B08–B11 vs control B02–B07), second episode; music ambient-v2 (B default); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which is harder for you: knowing the road, or walking it? One word below.",
+   "zernio_post_id": "6b1257c9b6a8337ccac20b8a",
+   "zernio_post_id_tt_yt": "6b1257deb6a8337ccac20bed",
+   "dm_automation_ids": [
+    "6b1257ea4946eecd23f045e7",
+    "6b1257eb862121b1ecf26632"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/what-does-facing-the-qiblah-teach-the-heart/",
+   "scheduled_for": "2026-12-04T23:15+08:00",
+   "files": [
+    "2026-12-04_my-prayer_phrase-09-sirat-alladhina-anamta_9x16_v1.mp4",
+    "2026-12-04_my-prayer_phrase-09-sirat-alladhina-anamta_9x16_v1_cover.jpg"
+   ],
+   "check": "Whisper-ar hears سراط الذين أنعمت عليهم in both readings (no re-take). Mix -14.0 LUFS, TP -1.4 dB; music -240 dB in both verse windows; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; new kit props Footprints, Compass, Plaque)"
   }
  ]
 }
