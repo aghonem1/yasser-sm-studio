@@ -288,7 +288,7 @@ export const Card: React.FC<{x: number; y: number; w: number; h: number; o: numb
 );
 export type CardSpec = {label: string; prop: (s: number, lit: number) => React.ReactNode; tin: number; lit?: [number, number]; mark?: 'check' | 'x' | 'ban'; markAt?: number; dimAfterMark?: boolean};
 /** two cards side by side (fixed geometry). Optional OR badge between them. */
-export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: number; y?: number; h?: number}> = ({t, a, b, or, y = 790, h = 440}) => {
+export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: number; orText?: string; y?: number; h?: number}> = ({t, a, b, or, orText = 'OR', y = 790, h = 440}) => {
   const one = (c: CardSpec, x: number, id: string) => {
     const p = pop(t, c.tin); if (p <= 0) return null;
     const lit = c.lit ? win(t, c.lit[0], c.lit[1], 0.15, 0.25) : 0; const mk = c.markAt !== undefined ? outQuint((t - c.markAt) / 0.35) : 0;
@@ -307,7 +307,8 @@ export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: numbe
   return <>
     {one(a, 70, 'a')}{one(b, 590, 'b')}
     {orP > 0 && <div style={{position: 'absolute', left: CX - 40, top: y + h / 2 - 40, width: 80, height: 80, borderRadius: '50%', opacity: orP, display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: NAVY, boxShadow: `inset 0 0 0 3px ${GOLD}`, fontFamily: F.cinzelB, fontSize: 30, color: GOLDL}}>OR</div>}
+      background: NAVY, boxShadow: `inset 0 0 0 3px ${GOLD}`, fontFamily: F.cinzelB, fontSize: 30, color: GOLDL}}>{orText === '≠'
+      ? <svg width={44} height={44} viewBox="-22 -22 44 44"><path d="M -14 -6 L 14 -6 M -14 6 L 14 6 M 8 -16 L -8 16" stroke={RED} strokeWidth={5} strokeLinecap="round" /></svg> : orText}</div>}
   </>;
 };
 export type RowSpec = {ok: string; okProp: (s: number) => React.ReactNode; okAt: number; no: string; noProp: (s: number) => React.ReactNode; noAt: number};
@@ -672,13 +673,15 @@ export const Soil: React.FC<{x: number; y: number; s: number; o?: number; drop?:
 // props added for ep16 (tuzakku, 4 Dec 2026), same style
 // =====================================================================================
 /** a hand mirror (look at yourself); lit brightens the glass */
-export const Mirror: React.FC<{x: number; y: number; s: number; o?: number; lit?: number; rot?: number}> = ({x, y, s, o = 1, lit = 0, rot = 0}) => (
+export const Mirror: React.FC<{x: number; y: number; s: number; o?: number; lit?: number; rot?: number; crack?: number}> = ({x, y, s, o = 1, lit = 0, rot = 0, crack = 0}) => (
   <P x={x} y={y} s={s} o={o} rot={rot} glow={0.2 + 0.5 * lit}>
     <rect x={-13} y={46} width={26} height={52} rx={10} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
     <ellipse cx={0} cy={-18} rx={64} ry={76} fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
     <ellipse cx={0} cy={-18} rx={49} ry={61} fill={lit > 0.5 ? 'url(#kLit)' : 'url(#kGlass)'} stroke={OUT} strokeWidth={3} />
     <path d="M -30 -50 C -38 -34 -40 -16 -36 2" stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.55} />
     <path d="M -18 -62 L -6 -70" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.45} />
+    {crack > 0 && <path d="M 18 -76 L 4 -44 L 22 -22 L -8 4 L 10 22 L -14 50" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp(crack)} stroke={RED} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+    {crack > 0 && <path d="M 22 -22 L 44 -30 M -8 4 L -36 -6" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp(crack * 1.5 - 0.5)} stroke={RED} strokeWidth={5} fill="none" strokeLinecap="round" />}
   </P>
 );
 /** a balance scale (justice); tilt in degrees tips the beam, the pans hang straight */
@@ -759,3 +762,48 @@ export const Garment: React.FC<{x: number; y: number; s: number; o?: number; off
     <path d="M -74 -48 L 0 -78 L 74 -48 Z" fill="none" stroke={GOLDL} strokeWidth={7} strokeLinejoin="round" />
   </P>;
 };
+
+// =====================================================================================
+// props added for ep18 (jadilhum, 6 Dec 2026), same style
+// =====================================================================================
+/** a hammer held at its grip; the grip end is the centre (x, y), so rot swings it around the hand (0 = head straight up) */
+export const Hammer: React.FC<{x: number; y: number; s: number; o?: number; rot?: number; red?: boolean}> = ({x, y, s, o = 1, rot = 0, red}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot}>
+    <rect x={-9} y={-70} width={18} height={76} rx={6} fill="url(#kWood)" stroke={OUT} strokeWidth={4} />
+    <rect x={-46} y={-98} width={92} height={36} rx={8} fill={red ? 'url(#kRed)' : 'url(#kGold)'} stroke={OUT} strokeWidth={5} />
+    <rect x={-52} y={-102} width={14} height={44} rx={5} fill={red ? 'url(#kRed)' : 'url(#kGold)'} stroke={OUT} strokeWidth={4} />
+    <rect x={38} y={-102} width={14} height={44} rx={5} fill={red ? 'url(#kRed)' : 'url(#kGold)'} stroke={OUT} strokeWidth={4} />
+    <path d="M -34 -90 L 24 -90" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.4} />
+  </P>
+);
+/** a megaphone pointing right, with sound arcs (loud = 0..1) */
+export const Megaphone: React.FC<{x: number; y: number; s: number; o?: number; loud?: number}> = ({x, y, s, o = 1, loud = 1}) => (
+  <P x={x} y={y} s={s} o={o}>
+    <path d="M -70 -22 L -30 -22 L 40 -62 L 40 62 L -30 22 L -70 22 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-84} y={-26} width={18} height={52} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <path d="M -46 22 L -40 58 L -22 58 L -26 22" fill="url(#kWood)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <ellipse cx={40} cy={0} rx={10} ry={62} fill="#a87a2c" stroke={OUT} strokeWidth={4} />
+    <path d="M -24 -14 L 30 -46" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.4} />
+    {[0, 1, 2].map((i) => <path key={i} d={`M ${62 + i * 18} ${-30 - i * 10} Q ${76 + i * 22} 0 ${62 + i * 18} ${30 + i * 10}`} stroke={GOLDL} strokeWidth={7} fill="none" strokeLinecap="round" opacity={clamp(loud * 3 - i)} />)}
+  </P>
+);
+/** a trophy cup (an argument won) */
+export const Trophy: React.FC<{x: number; y: number; s: number; o?: number; glow?: number}> = ({x, y, s, o = 1, glow = 0.3}) => (
+  <P x={x} y={y} s={s} o={o} glow={glow}>
+    <path d="M -50 -70 C -92 -70 -88 -10 -40 -8 M 50 -70 C 92 -70 88 -10 40 -8" stroke={OUT} strokeWidth={16} fill="none" />
+    <path d="M -50 -70 C -92 -70 -88 -10 -40 -8 M 50 -70 C 92 -70 88 -10 40 -8" stroke="url(#kGold)" strokeWidth={9} fill="none" />
+    <path d="M -56 -82 L 56 -82 L 50 -30 C 44 6 22 22 0 24 C -22 22 -44 6 -50 -30 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-10} y={22} width={20} height={30} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <rect x={-44} y={50} width={88} height={22} rx={5} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <rect x={-56} y={70} width={112} height={16} rx={5} fill="url(#kWood)" stroke={OUT} strokeWidth={4} />
+    <path d="M -38 -70 C -40 -46 -32 -24 -22 -10" stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.5} />
+  </P>
+);
+/** a rock ledge (a cliff edge): a filled block from (x0, top) to (x1, 1265), with a gold rim; the drop is on its right (flip mirrors it across the frame) */
+export const Ledge: React.FC<{x0: number; x1: number; top: number; o?: number; flip?: boolean}> = ({x0, x1, top, o = 1, flip}) => o <= 0 ? null : (
+  <Svg style={{opacity: o, filter: 'drop-shadow(0 10px 16px rgba(0,0,0,.5))', transform: flip ? 'scaleX(-1)' : undefined}}>
+    <path d={`M ${x0} 1280 L ${x0} ${top + 6} Q ${x0} ${top} ${x0 + 6} ${top} L ${x1 - 6} ${top} Q ${x1} ${top} ${x1} ${top + 8} L ${x1 - 18} ${top + 60} L ${x1 - 4} ${top + 110} L ${x1 - 26} 1280 Z`}
+      fill="url(#kSoil)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d={`M ${x0 + 4} ${top + 3} L ${x1 - 4} ${top + 3}`} stroke={GOLDL} strokeWidth={6} strokeLinecap="round" />
+  </Svg>
+);

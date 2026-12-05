@@ -1053,6 +1053,52 @@
    ],
    "check": "Whisper-ar heard ض as د in the second verse reading; replaced by the first reading of the same take (no new generation); both readings now غير المغضوب عليهم ولا الضالين. Mix -14.0 LUFS, TP -2.0 dB; music -240 dB in both verse windows; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; new kit props Shield, GuardPost, Glyph 'check')"
+  },
+  {
+   "track": "A",
+   "n": 18,
+   "word": "جَادِلْهُم",
+   "slug": "jadilhum",
+   "date": "2026-12-06",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.2 p.21–22 (The Way of Invitation: 16:125 'Invite to the way of your Lord with wisdom and good counsel, and discuss with them in the best manner.'; not only with those who agree, even with those who differ; the purpose of dialogue is not to break another person but to reveal the truth; a person may win an argument yet lose the heart of the person before him, and prove another mistaken while presenting an even more mistaken picture of his own faith; invitation should be a bridge, destroyed through cruelty no one reaches the other side) + Ch.4 p.37–38 (Kindness Towards Those Who Differ / Wisdom Is Not Weakness: present his own faith in an even worse light; a louder voice does not mean a stronger argument)",
+   "verses": [
+    "16:125"
+   ],
+   "duration_s": 51.4,
+   "short_cut_s": 21.1,
+   "hook": "Don't break the person. Reveal the truth.",
+   "hook_onscreen": "DON'T BREAK / THE PERSON + جَادِلْهُم; YOU and THEM on a gold bridge, a red hammer over THEM swings down by 0.5 s; red ban ring on 'break'; lantern lights on 'Reveal the truth.'",
+   "hook_type": "viewer-directed command",
+   "hook_score": 85.8,
+   "hook_score_start": 44.4,
+   "test": "Track A hook wording = viewer-directed command (ep16–19, third of four; learnings 3 Dec experiment log): 'Don't break the person. Reveal the truth.' (7 spoken words, the book's own sentence, p.21); first-3-seconds format unchanged (hook from 0.03 s, Arabic word on frame 1, hammer swing from 0.12 s, no branding first). Control = ep12–15 (real-life questions)",
+   "end_question": "What matters more to you: winning, or the person? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b14998c88fcee89446e3a62",
+    "episode_tt_yt": "6b14998f7c507fad58d3149a",
+    "short_tt_yt": "6b1499a388fcee89446e3aa4"
+   },
+   "dm_automation_ids": [
+    "6b1499a2e681a49450720474",
+    "6b1499a2fff1079c5188a652"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-it-our-duty-to-make-others-believe/ (The Mirror Ch.2, the chapter p.21–22 sits in, on what we are asked to do when inviting; no published reflection covers 16:125; read via the studio's site mirror, the yasserfares-site repo is not attached to this scheduled task)",
+   "scheduled_for": {
+    "episode": "2026-12-06T19:00:00+08:00",
+    "short_cut": "2026-12-06T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-06_the-mirror_one-word-18-jadilhum_9x16_v1.mp4 / _cover.jpg (frame at 0.6 s: hook, Arabic word, the hammer banned over THEM on the bridge)",
+    "2026-12-06_the-mirror_one-word-18-jadilhum_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 5.9 s: WIN THE ARGUMENT / LOSE THE HEART, trophy ticked, heart crossed)"
+   ],
+   "short_cut": "0.00–2.25 s (hook: hammer swing, ban, lantern) + 25.50–40.12 s (win an argument, lose the heart; prove them wrong, your own faith cracks; invitation is a bridge, cruelty destroys it, no one reaches) + end card 47.22–51.42 s; no verse; 40 ms audio fades at the cuts",
+   "short_ig": "not posted: Instagram Trial Reels need 1,000+ followers (RUNBOOK 27 Nov) and learnings 3 Dec keeps IG at one Track A reel a day",
+   "check": "whisper-ar hears جادلهم on the isolated word (no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -13.9 / -1.6); music -240 dB in the verse window 5.29–13.04 s; parakeet transcribes every line of the mix and the short. Verse card marks checked on a full-size crop. QA gate (qa_oneword.mjs 5) PASSED. Review round 1 (5 fps sheets): mirror scene opened on a lone orb for 2 s (mirror now in from the start); ≠ badge glyph too small (now drawn); hook hammer clipped at the right edge (moved in). Frame scan of the render: 8 isolated Chrome drop-out frames (tiled chrome) at 135/137/139/141/687/1111/1423/1469, replaced by re-rendered stills (RGB overlay, colours matched); rescan clean.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props Hammer, Megaphone, Trophy, Ledge; Mirror crack; TwoCards ≠ badge"
   }
  ]
 }

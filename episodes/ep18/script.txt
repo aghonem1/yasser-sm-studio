@@ -1,0 +1,15 @@
+One Word · 18 · جَادِلْهُم (jādilhum) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 6 Dec 2026 SGT)
+Sources: The Mirror Ch.2 "The Way of Invitation" p.21–22 (16:125 in the book's English: "Invite to the way of your Lord with
+wisdom and good counsel, and discuss with them in the best manner."; the verse does not command wisdom only when speaking to those
+who agree with us; even discussion with those who differ must be conducted "in the best manner"; "The purpose of dialogue is not to
+break another person but to reveal the truth."; "A person may win an argument yet lose the heart of the person before him. He may
+prove another person mistaken while presenting an even more mistaken picture of his own faith."; "Invitation should be a bridge by
+which people may approach the truth. If we destroy that bridge through cruelty, no one reaches the other side.") and Ch.4
+"Kindness Towards Those Who Differ" / "Wisdom Is Not Weakness" p.37–38 ("He may prove another person wrong but present his own faith
+in an even worse light."; "They imagine that a louder voice means a stronger argument … The Qur'an teaches otherwise", 16:125).
+Verse window (no music): lines 4–7 ("The Qur'an says:" + 16:125), 5.29–13.04 s. 16:125 words 0–10 via quran/verse.py (sources agree).
+End question from choices the episode names (winning / the person).
+ASR: whisper-ar hears جادلهم on the isolated Arabic word (no re-take). Parakeet transcribes every line of the mix (two lines at
+15-s chunk boundaries confirmed on their isolated slices).
+
+[serious] Don't break the person. Reveal the truth. One word: جَادِلْهُم. Discuss with them. [thoughtful] The Qur'an says: "Invite to the way of your Lord with wisdom and good counsel, and discuss with them in the best manner." Not only with those who agree with you. With those who differ, too. The purpose is not to break another person, but to reveal the truth. A louder voice is not a stronger argument. [lowering their voice] Here's the hard part. You can win an argument, and lose the heart of the person before you. You can prove them wrong, and show your own faith in an even worse light. Invitation should be a bridge. Destroy it with cruelty, and no one reaches the other side. [warm] So, don't break the person. Reveal the truth. What matters more to you: winning, or the person? Tell me below. One Qur'anic word a day. Follow for tomorrow's.
