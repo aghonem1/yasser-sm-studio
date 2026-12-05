@@ -1,0 +1,30 @@
+Track B · 10 · غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 5 Dec 2026 SGT)
+Source: My Prayer, Ch.5 "Al-Fatihah - The Conversation That Maps the Way through Life" → "Not the path of those who incurred anger, nor of those
+who went astray", printed p.38 ("Al-Fatihah closes with two guards upon the road: do not know the truth and then reject it or become arrogant
+towards it, and do not lose the way or travel in a direction that never reaches the goal while imagining that you are doing well. Before making
+the verse a judgement upon others, make it a prayer for yourself: My Lord, do not let my knowledge become evidence against me. Do not let desire
+turn me away from what I have known, and do not leave me moving far from You while I imagine I am coming nearer. … You repeat it in every rak'ah
+because no day makes you independent of any of these meanings.")
+The book does not say who the two groups are; neither the script, the picture nor the captions name any group. The guards are drawn as stone posts
+carrying shields (1, 2); no figure plays a guard. One short quote ("My Lord, don't let my knowledge become evidence against me"); the second plea is
+paraphrased ("Don't let me drift from You, thinking I'm coming closer"). "Moving fast, in a direction that never arrives" = the book's "travel in a
+direction that never reaches the goal".
+Verse: 1:7 words 4–8 via quran/verse.py (both sources agree), saved as excerpts.json key "1:7b" (B09 has words 0–3 as "1:7").
+Voice spelling = verse.py text with U+0671→U+0627, U+06E1→U+0652, U+0622→U+0627 (mechanical): غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ.
+  "Al-Fatihah" written الْفَاتِحَة, "rak'ah" written رَكْعَة in the voice input.
+Arabic check (whisper-ar): first reading غير المغضوب عليهم ولا الضالين; second reading heard as "المغدوب" (ض as د) in two of three windows.
+  Fix without a new generation: the second reading (39.175–43.225 s of the take, quiet cut points −58/−64 dB) was replaced by the first reading of
+  the same take (5.86–9.13 s), 8 ms fades; later words moved −0.78 s in spoken.json. Original take kept as src_take1.wav (not in git).
+  After the splice whisper-ar hears غير المغضوب عليهم ولا الضالين at both readings (raw voice and final mix).
+Hooks: round 1 best 79.3, round 2 85.6, round 3 93.8 (chosen: "Lost, but sure you're doing well? Al-Fatihah ends with two guards.").
+  Hook type: real-life question (Track B hook-wording test B08–B11, third episode).
+Verse windows (no music): line 1 (5.60–8.28 s) and line 10 (36.61–39.28 s). music.wav −240 dB in both; SFX in them whooshes only.
+ASR (en, parakeet) on the final mix: every English line. Mix −14.0 LUFS, true peak −2.0 dBFS. Duration 55.6 s (127 spoken words).
+DM reflection: what-does-facing-the-qiblah-teach-the-heart (same book; its quoted line "may move quickly and still come no nearer to the true
+  destination" is this episode's second guard).
+Zernio: IG+FB 6b13aa519bb1aafdd4e39f8a (trackb-b10), TikTok+YouTube 6b13aa669bb1aafdd4e39ffa (trackb-b10-tt-yt), both 5 Dec 23:15 SGT.
+Comment-to-DM: IG 6b13aa7997fcef64646c5ac5, FB 6b13aa791fc12c943285c350.
+Captions: humanize → detect PASS ig 71.7, fb 72.2, tt 74.3, yt 73.4; first comment 62.0 REVIEW (one short question, as B07–B09) → caption.py:
+  PASS except the runbook-required items (IG two asks READ + link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] Lost, but sure you're doing well? الْفَاتِحَة ends with two guards. [sincere] غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ. [thoughtful] Two guards stand on your road. [serious] One: you know the truth, then reject it, or grow proud. Two: you lose the way, and think you're doing well. Moving fast, in a direction that never arrives. [thoughtful] Before you judge others with this verse, make it a prayer for yourself. [warm] Next prayer, ask: My Lord, don't let my knowledge become evidence against me. Don't let me drift from You, thinking I'm coming closer. [sincere] غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ. Two guards you need, every رَكْعَة, every day. [curious] Which guard do you need more: against pride, or against getting lost? One word below. One phrase from your prayer, every day. Follow for the next one.

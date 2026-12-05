@@ -212,13 +212,14 @@ export const Bubble: React.FC<{x: number; y: number; r: number; o?: number; from
   </g>
 );
 // tiny pictograms for bubbles (drawn, ink)
-export const Glyph: React.FC<{kind: 'clock' | 'phone' | 'bill' | 'chat'; s?: number; c?: string}> = ({kind, s = 1, c = C.ink}) => {
+export const Glyph: React.FC<{kind: 'clock' | 'phone' | 'bill' | 'chat' | 'check'; s?: number; c?: string}> = ({kind, s = 1, c = C.ink}) => {
   const st = {stroke: c, strokeWidth: 7, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   return (
     <g transform={`scale(${s})`}>
       {kind === 'clock' && <><circle r={30} {...st} /><path d="M0 -16 L0 0 L13 9" {...st} /></>}
       {kind === 'phone' && <><rect x={-18} y={-32} width={36} height={64} rx={7} {...st} /><circle cy={22} r={3} fill={c} /></>}
       {kind === 'bill' && <><path d="M-22 -30 L22 -30 L22 30 L-22 30 Z" {...st} /><path d="M-12 -14 L12 -14 M-12 0 L12 0 M-12 14 L4 14" {...st} /></>}
+      {kind === 'check' && <path d="M-26 2 L-8 22 L28 -22" {...st} strokeWidth={11} stroke={C.acc} />}
       {kind === 'chat' && <><path d="M-30 -20 Q -30 -30 -20 -30 L 20 -30 Q 30 -30 30 -20 L 30 8 Q 30 18 20 18 L -6 18 L -20 30 L -18 18 L -20 18 Q -30 18 -30 8 Z" {...st} /></>}
     </g>
   );
@@ -840,6 +841,35 @@ export const Plaque: React.FC<{x: number; y: number; text: string; s?: number; o
       <path d={`M${-w / 2 + 30} 44 L0 0 L${w / 2 - 30} 44`} stroke={ink} strokeWidth={4} fill="none" />
       <rect x={-w / 2} y={40} width={w} height={size + 30} rx={14} fill={lit > 0 ? lerpColor(C.white, '#f6c983', lit) : C.white} stroke={ink} strokeWidth={5} />
       <text x={0} y={40 + 15 + size * 0.86} textAnchor="middle" fontFamily={FT.enB} fontSize={size} letterSpacing={3} fill={ink}>{text}</text>
+    </g>
+  );
+};
+
+
+// =====================================================================================
+// B10 props (5 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a guard's shield (x, y = centre); glow 0→1; mark = a short label inside (e.g. "1", "2")
+export const Shield: React.FC<{x: number; y: number; s?: number; o?: number; glow?: number; mark?: string; rot?: number; ink?: string; c?: string}> = ({x, y, s = 1, o = 1, glow = 0, mark = '', rot = 0, ink = C.ink, c = C.acc}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    {glow > 0 && <><defs><radialGradient id="tbshg"><stop offset="0" stopColor="#ffd9a0" stopOpacity={0.85} /><stop offset="1" stopColor="#ffd9a0" stopOpacity={0} /></radialGradient></defs>
+      <circle r={160} fill="url(#tbshg)" opacity={glow} /></>}
+    <path d="M0 -82 L66 -60 Q 70 30 0 86 Q -70 30 -66 -60 Z" fill={c} stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+    <path d="M0 -62 L48 -46 Q 50 22 0 64 Z" fill={C.white} opacity={0.22} />
+    {mark && <text x={0} y={22} textAnchor="middle" fontFamily={FT.enB} fontSize={64} fill={C.white} stroke={ink} strokeWidth={2}>{mark}</text>}
+  </g>
+);
+// a stone guard post on the road (x = foot of the post); p 0→1 rises it from the ground; the top sits at GROUND - 300·s
+export const GuardPost: React.FC<{x: number; s?: number; o?: number; p?: number; lit?: number; ink?: string}> = ({x, s = 1, o = 1, p = 1, lit = 0, ink = C.ink}) => {
+  if (o <= 0.001 || p <= 0) return null; const q = outBack(clamp(p));
+  return (
+    <g transform={`translate(${x} ${GROUND}) scale(${s} ${s * q})`} opacity={o}>
+      {lit > 0 && <><defs><radialGradient id="tbgpg"><stop offset="0" stopColor="#ffd9a0" stopOpacity={0.6} /><stop offset="1" stopColor="#ffd9a0" stopOpacity={0} /></radialGradient></defs>
+        <ellipse cx={0} cy={-200} rx={150} ry={230} fill="url(#tbgpg)" opacity={lit} /></>}
+      <rect x={-46} y={-300} width={92} height={300} fill="#b3a593" stroke={ink} strokeWidth={6} />
+      {[-230, -160, -90].map((yy) => <line key={yy} x1={-46} x2={46} y1={yy} y2={yy} stroke={ink} strokeWidth={4} opacity={0.35} />)}
+      <rect x={-62} y={-322} width={124} height={26} rx={5} fill="#a49686" stroke={ink} strokeWidth={6} />
+      <rect x={-56} y={-14} width={112} height={14} fill="#a49686" stroke={ink} strokeWidth={5} />
     </g>
   );
 };
