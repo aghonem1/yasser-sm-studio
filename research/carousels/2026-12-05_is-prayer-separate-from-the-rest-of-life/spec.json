@@ -1,0 +1,22 @@
+{
+ "handle": "@yasserfares_",
+ "url": "yasserfares.com/books/my-prayer/",
+ "series": "Reflections · My Prayer",
+ "slides": [
+  {"type": "cover", "title": "Prayer ends. Don't reclaim your day.", "promise": "How prayer's first words reach your whole life."},
+  {"type": "text", "head": "Not an island", "body": "Prayer is not an island cut off from life. It becomes the centre from which the rest of life is returned to its Owner."},
+  {"type": "text", "head": "A boundary in time", "body": "The first takbir, Takbirat al-Ihram, draws a boundary: the time of people and work on one side, intimate speech with Allah on the other."},
+  {"type": "text", "head": "What stays outside", "body": "By it the worshipper enters the sanctity of prayer. Ordinary speech, unnecessary movement, eating and drinking are left behind until it is complete."},
+  {"type": "text", "head": "When the heart wanders", "body": "The tongue can say Allahu Akbar while something else stays more present in the heart: an image, a problem, an appointment."},
+  {"type": "text", "head": "Come back gently", "body": "Do not fight yourself harshly, and do not despair. Bring the heart back: Allah is greater than this thought, and more deserving of these moments."},
+  {"type": "quote", "quote": "Indeed, my prayer, my sacrifice, my living and my dying are for Allah, Lord of all worlds. He has no partner. This is what I have been commanded, and I am of those who submit.", "source": "Qur'an 6:162-163, in the opening supplication"},
+  {"type": "text", "head": "Past the line", "body": "The first words inside the prayer reach past it, to living and dying. I do not give Allah a few minutes, then reclaim my day."},
+  {"type": "recap", "head": "Prayer is not an island", "items": [
+    "The first takbir draws a boundary around the prayer.",
+    "Speech, eating and drinking stay outside it.",
+    "When the heart wanders, bring it back gently.",
+    "The first words inside reach to living and dying.",
+    "From prayer, the rest of life is returned to its Owner."]},
+  {"type": "cta", "head": "Read more in My Prayer", "ask": "Send this to someone whose mind wanders when they pray."}
+ ]
+}
