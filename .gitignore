@@ -13,3 +13,4 @@ remotion/node_modules
 out/
 quiz/out/
 episodes_b/*/*.log
+/exports/
