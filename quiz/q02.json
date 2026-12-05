@@ -1,0 +1,83 @@
+{
+  "id": "q02",
+  "date": "2026-12-05",
+  "title": "THE ONE WORD CHALLENGE",
+  "episode": 2,
+  "questions": [
+    {
+      "q": "Finish 53:32: \"Do not declare yourselves ___. He knows best who is truly mindful of Him.\"",
+      "ar": "فَلَا تُزَكُّوٓاْ أَنفُسَكُمۡ",
+      "options": [
+        "Scholars",
+        "Rich",
+        "Pure",
+        "Judges"
+      ],
+      "correct": 2,
+      "explain": "Real faith corrects itself. It never uses religion to rise above others.",
+      "source": "The Mirror, Ch.5 p.47 (53:32 in the book's English); One Word 16 tuzakku (4 Dec); Arabic 53:32 words 0-2 of excerpts.json via quran/display.py"
+    },
+    {
+      "q": "In The Mirror, the Prophet's Medina, home to Muslims, Jews and pagans, is compared to a…",
+      "ar": "أُسۡوَةٌ حَسَنَةࣱ",
+      "options": [
+        "Ship",
+        "Fortress",
+        "Garden",
+        "Market"
+      ],
+      "correct": 0,
+      "explain": "If it were damaged, the water would not ask anyone's religion.",
+      "source": "The Mirror, Ch.7 p.64 (communities) and p.66-67 ('The city was like a ship'); One Word 14 uswah (2 Dec); Arabic 33:21 excerpt words 6-7 via quran/display.py"
+    },
+    {
+      "q": "14:7: \"If you are grateful, I will surely give you…\"",
+      "ar": "لَئِن شَكَرۡتُمۡ",
+      "options": [
+        "Rest",
+        "Wisdom",
+        "Ease",
+        "More"
+      ],
+      "correct": 3,
+      "explain": "Its opposite, kufr, covers a blessing as if it was never given.",
+      "source": "The Mirror, Ch.1 p.10-11 (14:7 in the book's English); One Word 15 shukr (3 Dec); Arabic 14:7 excerpt words 0-1 via quran/display.py"
+    },
+    {
+      "q": "Which prophet said: \"I desire only to bring reform as far as I am able\"? (11:88)",
+      "ar": "ٱلۡإِصۡلَٰحَ مَا ٱسۡتَطَعۡتُ",
+      "options": [
+        "Musa",
+        "Shu'ayb",
+        "Nuh",
+        "Yunus"
+      ],
+      "correct": 1,
+      "explain": "As far as I am able: responsibility and mercy. Begin with yourself.",
+      "source": "The Mirror, Ch.6 p.56-57 (11:88 in the book's English); One Word 12 islah (30 Nov); speaker checked in the Arabic: 11:84 names Shu'ayb sent to Madyan, 11:87 addresses him (yaa Shu'aybu), 11:88 is his reply (quran/verse.py, both sources agree); Arabic 11:88 excerpt words 3-5 via quran/display.py"
+    },
+    {
+      "q": "In every rak'ah, al-Fatihah asks for the path of those You have…",
+      "ar": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ",
+      "options": [
+        "Tested",
+        "Chosen",
+        "Blessed",
+        "Forgiven"
+      ],
+      "correct": 2,
+      "explain": "The prophets, the truthful, the witnesses and the righteous walked it first.",
+      "source": "My Prayer, Ch.5 'The path of those You have blessed' p.38; Track B 09 (4 Dec); Arabic 1:7 words 0-3 (excerpts.json) via quran/display.py"
+    }
+  ],
+  "bonus": {
+    "q": "Al-Fatihah has how many verses?",
+    "answer": "Seven (1:1 to 1:7)",
+    "source": "General knowledge, checked: source A (KFGQPC Hafs, fawazahmed0 quran-api) has 1:7 and no 1:8 (404); source B (quran-json, QuranEnc) total_verses 7 for Al-Fatihah. Ties to Track B 04-09 (Al-Fatihah, 29 Nov-4 Dec)."
+  },
+  "end": {
+    "score": "COMMENT YOUR SCORE",
+    "share": "Send this to a friend who'd get 5/5",
+    "follow": "Follow for a new word every day"
+  }
+}

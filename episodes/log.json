@@ -989,6 +989,35 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props Weight, Garment"
+  },
+  {
+   "track": "quiz",
+   "id": "q02",
+   "date": "2026-12-05",
+   "status": "scheduled",
+   "scheduled_for": "2026-12-05T20:00+08:00",
+   "duration_s": 62.0,
+   "questions": [
+    "tuzakku 53:32 (pure, C)",
+    "uswah Medina = ship (A)",
+    "shukr 14:7 more (D)",
+    "islah 11:88 Shu'ayb (B)",
+    "Fatihah 1:7 those You have blessed (C)"
+   ],
+   "bonus": "verses in al-Fatihah → seven (1:1–1:7)",
+   "zernio_post_id": "6b1377c103c57e4de76bc01a",
+   "zernio_post_id_tt_yt": "6b1377cbc86550443e563dcb",
+   "dm_automation_ids": [
+    "6b1377d78479a40829d1cbb7",
+    "6b1377d756a0e2168d624f3f"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/what-does-kufr-really-mean/ (closest to Q3, 14:7 shukr vs kufr)",
+   "files": [
+    "2026-12-05_one-word-challenge-02_9x16_v1.mp4",
+    "2026-12-05_one-word-challenge-02_9x16_v1_cover.jpg"
+   ],
+   "captions": "humanize → detect PASS (ig 80.2, fb 83.4, tt 74.4, yt 76.5) → caption.py READY ig/tt; fb/yt REVIEW only for the runbook-required tracked link; first comment REVIEW (one short question, as before)",
+   "loudness": "-14.2 LUFS integrated"
   }
  ]
 }
