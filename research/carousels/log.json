@@ -258,5 +258,29 @@
   "source": "mirror",
   "reflection_published": "2026-12-05",
   "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB (the reflection's 'To sit with' question). Direct curl PUT uploads (all 200). Quote slide = the reflection's English of Qur'an 6:162-163. No slideshow reel: the test closed 3 Dec (research/learnings.md)."
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "why-does-god-let-people-choose-whether-to-believe",
+  "book": "The Mirror",
+  "slides": 10,
+  "reel_slides": null,
+  "reel_duration_s": null,
+  "cover_hook": "Disagree? You can't claim God's knowledge.",
+  "hook_score_before": 48.0,
+  "hook_score_after": 84.4,
+  "zernio_post_ids": {
+   "carousel": "6b14c6c95f1fdb8e9f533136",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-06T12:30:00+08:00",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "source": "mirror",
+  "reflection_published": "2026-12-06",
+  "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB (the reflection's 'To sit with' question). Direct curl PUT uploads (all 200). Quote slide = the reflection's English of al-Kahf 18:29. No slideshow reel: the test closed 3 Dec (research/learnings.md)."
  }
 ]
