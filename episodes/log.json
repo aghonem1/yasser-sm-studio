@@ -1132,6 +1132,52 @@
    ],
    "check": "whisper-ar hears سبحان ربي العظيم at all three readings (source and final mix); no verse window; mix -14.0 LUFS, TP -1.0 dB; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; no new kit props: Dumbbell, Books, Blocks, Gift, Door, Mat, Heart reused)"
+  },
+  {
+   "track": "A",
+   "n": 19,
+   "word": "تَنْهَىٰ",
+   "slug": "tanha",
+   "date": "2026-12-07",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.6 p.57–58 (A Righteous Person Makes Others Feel Safe: 'One sign of righteousness is that people feel safe around us. A neighbour does not fear our harm, a colleague does not fear our dishonesty'; 'What value is there in religious appearance if it does not prevent lying? What is the effect of worship if it does not restrain injustice?'; 29:45 'Surely, prayer restrains from shameful and wrongful conduct.'; 'Prayer does not end when the worshipper gives the final greeting. Its influence should continue beyond the prayer mat. If a person leaves prayer more truthful, patient and just, its fruit has begun to appear.'; 'Worship is not a substitute for good character. It is meant to be one of its deepest sources.')",
+   "verses": [
+    "29:45"
+   ],
+   "duration_s": 59.8,
+   "short_cut_s": 21.4,
+   "hook": "Don't leave prayer on the mat. Carry it.",
+   "hook_onscreen": "DON'T LEAVE PRAYER / ON THE MAT + تَنْهَىٰ; a prayer mat with a lit lantern, YOU (a warm light) walks off the mat from 0.12 s leaving the lantern; red ban ring over it on 'mat'; on 'Carry it.' the lantern follows YOU, tick",
+   "hook_type": "viewer-directed command",
+   "hook_score": 80.2,
+   "hook_score_start": 37.8,
+   "test": "Track A hook wording = viewer-directed command (ep16–19, fourth and last of four; learnings 3 Dec experiment log): 'Don't leave prayer on the mat. Carry it.' (7 spoken words, the book's image, p.58); first-3-seconds format unchanged (hook from 0.03 s, Arabic word on frame 1, YOU walks off the mat from 0.12 s, no branding first). Control = ep12–15 (real-life questions). Judge at the first audit after ep19 is 2 days old",
+   "end_question": "Which is hardest to carry: truth, patience, or justice? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b15eba66f1cf8eaa6c97caa",
+    "episode_tt_yt": "6b15ebbc04968c621d4557ab",
+    "short_tt_yt": "6b15ebc704968c621d4557da"
+   },
+   "dm_automation_ids": [
+    "6b15ebb0323252163cc36276",
+    "6b15ebb1524e264fd83a76d8"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-prayer-separate-from-the-rest-of-life/ (My Prayer Ch.4, 5 Dec 2026: 'Prayer is not an island cut off from life'; no published Mirror reflection covers prayer and conduct, so the closest topic won; read via the studio's site mirror, the yasserfares-site repo is not attached to this scheduled task)",
+   "scheduled_for": {
+    "episode": "2026-12-07T19:00:00+08:00",
+    "short_cut": "2026-12-07T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-07_the-mirror_one-word-19-tanha_9x16_v1.mp4 / _cover.jpg (frame at 0.6 s: hook, Arabic word, YOU stepping off the mat, the lantern left behind)",
+    "2026-12-07_the-mirror_one-word-19-tanha_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 32.15 s: IF IT DOESN'T STOP / LYING?, APPEARANCE → LYING crossed)"
+   ],
+   "short_cut": "0.00–2.62 s (hook: walk off the mat, ban, the lantern follows) + 27.30–41.70 s video (+0.30 s hold of the last frame; audio to 42.00 s so 'appear' keeps its tail: appearance → lying, worship → injustice, the tree with the fruit of prayer) + end card 55.80–59.82 s; no verse; 40 ms audio fades at the cuts",
+   "short_ig": "not posted: Instagram Trial Reels need 1,000+ followers (RUNBOOK 27 Nov) and learnings 3 Dec keeps IG at one Track A reel a day",
+   "check": "whisper-ar hears تنها on the isolated word (no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -14.1 / -1.4); music -240 dB in the verse window 5.21–11.29 s; parakeet transcribes every line of the mix and the short (chunk-boundary misses re-checked on isolated slices). 'mat' at the end of line 8 lost its final t to a gap cut (heard 'mass'): gap kept (KEEP_LONG 8: 0.62), now 'mat'. Verse card checked on a full-size crop. QA gate (qa_oneword.mjs 5) PASSED, re-run on the final version: PASSED. Review: 1 fps contact sheets of both videos and full-size stills; round 1: verse page sat empty for ~1 s before the card (PRAYER card now in with the title), APPEARANCE card late (now at the line start); round 2: the ✗ on LYING and INJUSTICE landed during the page glide (marks moved onto the word, glide to the WORSHIP page 0.3 s later). Frame scan of the render: no isolated drop-out frames.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props PrayerMat, Hourglass, Tree; TwoCards '→' badge"
   }
  ]
 }

@@ -308,7 +308,8 @@ export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: numbe
     {one(a, 70, 'a')}{one(b, 590, 'b')}
     {orP > 0 && <div style={{position: 'absolute', left: CX - 40, top: y + h / 2 - 40, width: 80, height: 80, borderRadius: '50%', opacity: orP, display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: NAVY, boxShadow: `inset 0 0 0 3px ${GOLD}`, fontFamily: F.cinzelB, fontSize: 30, color: GOLDL}}>{orText === '≠'
-      ? <svg width={44} height={44} viewBox="-22 -22 44 44"><path d="M -14 -6 L 14 -6 M -14 6 L 14 6 M 8 -16 L -8 16" stroke={RED} strokeWidth={5} strokeLinecap="round" /></svg> : orText}</div>}
+      ? <svg width={44} height={44} viewBox="-22 -22 44 44"><path d="M -14 -6 L 14 -6 M -14 6 L 14 6 M 8 -16 L -8 16" stroke={RED} strokeWidth={5} strokeLinecap="round" /></svg>
+      : orText === '→' ? <svg width={46} height={40} viewBox="-23 -20 46 40"><path d="M -16 0 L 10 0 M 2 -11 L 15 0 L 2 11" stroke={GOLDL} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg> : orText}</div>}
   </>;
 };
 export type RowSpec = {ok: string; okProp: (s: number) => React.ReactNode; okAt: number; no: string; noProp: (s: number) => React.ReactNode; noAt: number};
@@ -806,4 +807,46 @@ export const Ledge: React.FC<{x0: number; x1: number; top: number; o?: number; f
       fill="url(#kSoil)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
     <path d={`M ${x0 + 4} ${top + 3} L ${x1 - 4} ${top + 3}`} stroke={GOLDL} strokeWidth={6} strokeLinecap="round" />
   </Svg>
+);
+/** a prayer mat lying on the floor, seen in slight perspective (emerald field, gold border, a pointed arch at the far end, fringe
+ *  at the near end). Wide and low: at size s it is ~0.96 s wide and ~0.4 s tall. Added ep19 (7 Dec 2026). */
+export const PrayerMat: React.FC<{x: number; y: number; s: number; o?: number; glow?: number}> = ({x, y, s, o = 1, glow = 0.2}) => (
+  <P x={x} y={y} s={s} o={o} glow={glow}>
+    <defs><linearGradient id="kMat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3f7a66" /><stop offset="1" stopColor="#1d4538" /></linearGradient></defs>
+    <path d="M -66 -36 L 66 -36 L 96 38 L -96 38 Z" fill="url(#kMat)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -58 -29 L 58 -29 L 84 32 L -84 32 Z" fill="none" stroke="url(#kGold)" strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -34 22 L -28 -6 C -24 -16 -10 -22 0 -28 C 10 -22 24 -16 28 -6 L 34 22" fill="none" stroke={GOLDL} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
+    <circle cx={0} cy={4} r={4} fill={GOLDL} />
+    {Array.from({length: 13}, (_, i) => -84 + i * 14).map((fx) => <path key={fx} d={`M ${fx * 1.08} 39 L ${fx * 1.12} 48`} stroke={SAND} strokeWidth={3} strokeLinecap="round" />)}
+    <path d="M -56 -33 L 30 -33" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.3} />
+  </P>
+);
+/** an hourglass (patience); flow 0→1 moves the sand from the top bulb to the bottom */
+export const Hourglass: React.FC<{x: number; y: number; s: number; o?: number; flow?: number; glow?: number}> = ({x, y, s, o = 1, flow = 0.4, glow = 0.25}) => {
+  const f = clamp(flow), top = 58 * (1 - f), bot = 58 * f;
+  return <P x={x} y={y} s={s} o={o} glow={glow}>
+    <path d="M -50 -78 L 50 -78 C 50 -30 10 -14 6 0 C 10 14 50 30 50 78 L -50 78 C -50 30 -10 14 -6 0 C -10 -14 -50 -30 -50 -78 Z" fill="url(#kGlass)" stroke={OUT} strokeWidth={4} />
+    <path d={`M ${-6 - 0.75 * top} ${-6 - top} L ${6 + 0.75 * top} ${-6 - top} L 4 -4 L -4 -4 Z`} fill="url(#kSand)" />
+    <path d={`M ${-48} 76 L 48 76 L ${Math.max(4, 48 - 0.75 * bot)} ${76 - bot} L ${-Math.max(4, 48 - 0.75 * bot)} ${76 - bot} Z`} fill="url(#kSand)" />
+    {f > 0.02 && f < 0.98 && <path d="M 0 -2 L 0 70" stroke={SAND} strokeWidth={3} />}
+    <rect x={-66} y={-96} width={132} height={20} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <rect x={-66} y={76} width={132} height={20} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <path d="M -36 -66 C -32 -44 -20 -30 -12 -22" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.4} />
+  </P>;
+};
+/** a tree (good conduct as fruit); fruits[i] 0→1 pops each gold fruit in, lit 0→1 makes them glow. Base of the trunk at y + 0.45 s */
+export const TREE_FRUITS: [number, number][] = [[-46, -40], [40, -54], [0, -2]];
+export const Tree: React.FC<{x: number; y: number; s: number; o?: number; fruits?: number[]; lit?: number}> = ({x, y, s, o = 1, fruits = [], lit = 0}) => (
+  <P x={x} y={y} s={s} o={o} glow={0.15 + 0.5 * lit}>
+    <defs><linearGradient id="kLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6f9a62" /><stop offset="1" stopColor="#2f5134" /></linearGradient></defs>
+    <path d="M -14 90 C -10 50 -8 20 -4 -6 L 6 -6 C 10 20 12 50 16 90 Z" fill="url(#kWood)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M 0 30 C 16 20 26 8 34 -6 M -2 46 C -18 36 -28 24 -36 10" stroke="url(#kWood)" strokeWidth={9} fill="none" strokeLinecap="round" />
+    <path d="M -70 -10 C -96 -14 -98 -56 -70 -64 C -72 -94 -32 -104 -14 -86 C 0 -108 44 -102 50 -78 C 82 -80 98 -44 76 -24 C 92 0 66 26 40 14 C 26 30 -10 30 -22 14 C -46 26 -78 14 -70 -10 Z"
+      fill="url(#kLeaf)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -64 -54 C -56 -76 -34 -86 -14 -78" stroke="#cfe3c0" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.45} />
+    {TREE_FRUITS.map(([fx, fy], i) => {const p = clamp(fruits[i] ?? 0); if (p <= 0) return null; const r = 15 * Math.min(1.08, p);
+      return <g key={i}>{lit > 0 && <circle cx={fx} cy={fy} r={34} fill="url(#kHaloW)" opacity={lit} />}
+        <circle cx={fx} cy={fy} r={r} fill={lit > 0.5 ? 'url(#kLit)' : 'url(#kGold)'} stroke={OUT} strokeWidth={3} />
+        <path d={`M ${fx} ${fy - r} L ${fx + 4} ${fy - r - 8}`} stroke={OUT} strokeWidth={3} strokeLinecap="round" /></g>;})}
+  </P>
 );

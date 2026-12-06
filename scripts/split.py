@@ -3,39 +3,40 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep18 jadilhum (the last two lines are the follow line, spoken over the end card)
-    ("Don't break the person.", 0, 3),
-    ('Reveal the truth.', 4, 6),
-    ("One word: jādilhum.", 7, 9),
-    ('Discuss with them.', 10, 12),
+LINES = [   # ep19 tanha (the last two lines are the follow line, spoken over the end card)
+    ("Don't leave prayer on the mat.", 0, 5),
+    ('Carry it.', 6, 7),
+    ("One word: tanhā.", 8, 10),
+    ('It restrains.', 11, 12),
     ("The Qur'an says:", 13, 15),
-    ('“Invite to the way of your Lord', 16, 22),
-    ('with wisdom and good counsel,', 23, 27),
-    ('and discuss with them in the best manner.”', 28, 35),
-    ('Not only with those who agree with you.', 36, 43),
-    ('With those who differ, too.', 44, 48),
-    ('The purpose is not to break another person,', 49, 56),
-    ('but to reveal the truth.', 57, 61),
-    ('A louder voice is not a stronger argument.', 62, 69),
-    ("Here's the hard part.", 70, 73),
-    ('You can win an argument,', 74, 78),
-    ('and lose the heart of the person before you.', 79, 87),
-    ('You can prove them wrong,', 88, 92),
-    ('and show your own faith in an even worse light.', 93, 102),
-    ('Invitation should be a bridge.', 103, 107),
-    ('Destroy it with cruelty,', 108, 111),
-    ('and no one reaches the other side.', 112, 118),
-    ("So, don't break the person. Reveal the truth.", 119, 126),
-    ('What matters more to you:', 127, 131),
-    ('winning, or the person?', 132, 135),
-    ('Tell me below.', 136, 138),
-    ("One Qur'anic word a day.", 139, 143),
-    ("Follow for tomorrow's.", 144, 146),
+    ('“Surely, prayer restrains', 16, 18),
+    ('from shameful and wrongful conduct.”', 19, 23),
+    ('Prayer does not end with the final greeting.', 24, 31),
+    ('Its influence should continue beyond the prayer mat.', 32, 39),
+    ('One sign of righteousness:', 40, 43),
+    ('people feel safe around you.', 44, 48),
+    ("Your neighbour doesn't fear your harm.", 49, 54),
+    ("Your colleague doesn't fear your dishonesty.", 55, 60),
+    ("Here's the hard part.", 61, 64),
+    ('What value is there in religious appearance,', 65, 71),
+    ("if it doesn't prevent lying?", 72, 76),
+    ('What is the effect of worship,', 77, 82),
+    ("if it doesn't restrain injustice?", 83, 87),
+    ('If you leave prayer more truthful, patient and just,', 88, 96),
+    ('its fruit has begun to appear.', 97, 102),
+    ('Worship is not a substitute for good character.', 103, 110),
+    ('It is meant to be one of its deepest sources.', 111, 120),
+    ("So, don't leave prayer on the mat. Carry it.", 121, 129),
+    ('Which is hardest to carry:', 130, 134),
+    ('truth, patience, or justice?', 135, 138),
+    ('Tell me below.', 139, 141),
+    ("One Qur'anic word a day.", 142, 146),
+    ("Follow for tomorrow's.", 147, 149),
 ]
-VOICE_END_LINE = 25   # ep18: the end card starts with the follow line
+VOICE_END_LINE = 26   # ep19: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.35, 4: 0.35, 7: 0.4, 9: 0.35, 11: 0.35, 12: 0.4, 13: 0.4, 15: 0.35, 17: 0.4, 18: 0.35, 20: 0.4, 21: 0.35, 23: 0.35, 24: 0.4}
+MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.4, 4: 0.35, 6: 0.4, 7: 0.35, 8: 0.62, 10: 0.35, 11: 0.3, 12: 0.4, 13: 0.4, 15: 0.35, 17: 0.4, 19: 0.4, 20: 0.35, 21: 0.45, 22: 0.4, 24: 0.35, 25: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8

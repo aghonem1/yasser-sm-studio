@@ -1,0 +1,13 @@
+One Word · 19 · تَنْهَىٰ (tanhā) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 7 Dec 2026 SGT)
+Sources: The Mirror Ch.6 "A Righteous Person Makes Others Feel Safe" p.57–58 ("One sign of righteousness is that people feel safe
+around us. A neighbour does not fear our harm, a colleague does not fear our dishonesty …"; "What value is there in religious
+appearance if it does not prevent lying? What is the effect of worship if it does not restrain injustice?"; 29:45 in the book's
+English: "Surely, prayer restrains from shameful and wrongful conduct."; "Prayer does not end when the worshipper gives the final
+greeting. Its influence should continue beyond the prayer mat. If a person leaves prayer more truthful, patient and just, its
+fruit has begun to appear."; "Worship is not a substitute for good character. It is meant to be one of its deepest sources.").
+Verse window (no music): lines 4–6 ("The Qur'an says:" + 29:45), 5.21–11.29 s. 29:45 words 8–13 via quran/verse.py (sources agree).
+End question from choices the episode names (truthful, patient, just → truth, patience, justice).
+ASR: whisper-ar hears تنها on the isolated Arabic word (no re-take). Parakeet transcribes every line of the mix; "mat" at the end of
+line 8 lost its final t to a gap cut (heard "mass"), fixed by keeping that gap (KEEP_LONG 8: 0.62), re-checked: "mat".
+
+[serious] Don't leave prayer on the mat. Carry it. One word: تَنْهَى. It restrains. [thoughtful] The Qur'an says: "Surely, prayer restrains from shameful and wrongful conduct." Prayer does not end with the final greeting. Its influence should continue beyond the prayer mat. One sign of righteousness: people feel safe around you. Your neighbour doesn't fear your harm. Your colleague doesn't fear your dishonesty. [lowering their voice] Here's the hard part. What value is there in religious appearance, if it doesn't prevent lying? What is the effect of worship, if it doesn't restrain injustice? [warm] If you leave prayer more truthful, patient and just, its fruit has begun to appear. Worship is not a substitute for good character. It is meant to be one of its deepest sources. So, don't leave prayer on the mat. Carry it. Which is hardest to carry: truth, patience, or justice? Tell me below. One Qur'anic word a day. Follow for tomorrow's.
