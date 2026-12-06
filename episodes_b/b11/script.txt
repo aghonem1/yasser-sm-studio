@@ -1,0 +1,21 @@
+Track B · 11 · سُبْحَانَ رَبِّيَ الْعَظِيمِ (Subhana Rabbi al-'Azim) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 6 Dec 2026 SGT)
+Source: My Prayer, Ch.7 "Bowing and Rising - Humility Followed by Praise", printed p.40–41 ("The purpose is not for the body to bend while the heart
+remains upright in pride. … Your strength, knowledge and position all stand beneath His majesty. Part of the courtesy of bowing is not to present
+worship as though we were doing Allah a favour. We stand as servants honoured with permission to worship … Remain in the bow long enough for
+tranquillity to be present. Do not turn it into a hurried transition. Give the heart time to catch up with the body and understand what the tongue
+is saying: My Lord is Magnificent, and I am His needy servant. When bowing becomes true in the heart, its effect appears after the prayer. One who
+bows before the Magnificent has less need to stand above the weak.")
+One short quote ("My Lord is Magnificent, and I'm His needy servant"). Not Qur'an: no verse window. Phrase Arabic from trackb/phrases.json "ruku" only.
+Arabic check (whisper-ar): all three readings سبحان ربي العظيم on src.wav and on the final mix; no re-take needed.
+Hooks: round 1 best 63.8, round 2 93.8 (chosen: "Bowing, but still proud? Subhana Rabbi al-'Azim isn't only for your back."); stopped at ≥80.
+  Hook type: real-life question (Track B hook-wording test B08–B11, fourth and last episode).
+beats.py: 46.5 s planned; four beats >4 s handled by a picture change inside each line (storyboard); "no loop" flag = the fixed follow line.
+ASR (en, parakeet) on the final mix: every English line. Mix −14.0 LUFS, true peak −1.0 dBFS. Duration 55.2 s (128 spoken words).
+DM reflection: how-can-wudu-prepare-the-heart-for-prayer (same book; the only approved My Prayer reflection on pride and the bowing head:
+  "a face that prostrates to its Lord should not rise in arrogance over His servants … the head bows in worship to none but Allah").
+Zernio: IG+FB 6b14fb3112f7e44ce2001e11 (trackb-b11), TikTok+YouTube 6b14fb33e97766f674a3e441 (trackb-b11-tt-yt), both 6 Dec 23:15 SGT.
+Comment-to-DM: IG 6b14fb4105ffddaa2494c014, FB 6b14fb417add1273dc325395 (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
+Captions: humanize → detect PASS ig 90.5, fb 90.7, tt 88.1, yt 87.2; first comment 62.0 REVIEW (one short question, as B07–B10) → caption.py:
+  PASS except the runbook-required items (IG two asks READ + link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] Bowing, but still proud? سُبْحَانَ رَبِّيَ الْعَظِيمِ isn't only for your back. [thoughtful] Your back bends, and you say: سُبْحَانَ رَبِّيَ الْعَظِيمِ. [serious] The point isn't a bowing body with a heart still upright in pride. Your strength, your knowledge, your position: all stand beneath His majesty. And you're not doing Him a favour. [warm] You're a servant, honoured to be allowed to worship. [thoughtful] Next prayer, don't rush the bow. Stay until your heart catches up with your body. [sincere] سُبْحَانَ رَبِّيَ الْعَظِيمِ: my Lord is Magnificent, and I'm His needy servant. [warm] A true bow shows after prayer: less need to stand above the weak. [curious] Which is hardest to bow: your strength, your knowledge, or your position? One word below. One phrase from your prayer, every day. Follow for the next one.

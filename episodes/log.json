@@ -1099,6 +1099,39 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props Hammer, Megaphone, Trophy, Ledge; Mirror crack; TwoCards ≠ badge"
+  },
+  {
+   "track": "B",
+   "id": "b11",
+   "n": 11,
+   "word": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+   "slug": "subhana-rabbi-al-azim",
+   "date": "2026-12-06",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.7 'Bowing and Rising - Humility Followed by Praise', p.40–41",
+   "verses": [],
+   "duration_s": 55.2,
+   "hook": "Bowing, but still proud? Subhana Rabbi al-'Azim isn't only for your back.",
+   "hook_type": "real-life question",
+   "hook_score": 93.8,
+   "hook_score_start": 63.8,
+   "test": "Track B hook wording = real-life question (B08–B11 vs control B02–B07), fourth and last episode; music ambient-v2 (B default); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which is hardest to bow: your strength, your knowledge, or your position? One word below.",
+   "zernio_post_id": "6b14fb3112f7e44ce2001e11",
+   "zernio_post_id_tt_yt": "6b14fb33e97766f674a3e441",
+   "dm_automation_ids": [
+    "6b14fb4105ffddaa2494c014",
+    "6b14fb417add1273dc325395"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/how-can-wudu-prepare-the-heart-for-prayer/",
+   "scheduled_for": "2026-12-06T23:15+08:00",
+   "files": [
+    "2026-12-06_my-prayer_phrase-11-subhana-rabbi-al-azim_9x16_v1.mp4",
+    "2026-12-06_my-prayer_phrase-11-subhana-rabbi-al-azim_9x16_v1_cover.jpg"
+   ],
+   "check": "whisper-ar hears سبحان ربي العظيم at all three readings (source and final mix); no verse window; mix -14.0 LUFS, TP -1.0 dB; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; no new kit props: Dumbbell, Books, Blocks, Gift, Door, Mat, Heart reused)"
   }
  ]
 }
