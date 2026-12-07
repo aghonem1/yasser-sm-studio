@@ -282,5 +282,29 @@
   "source": "mirror",
   "reflection_published": "2026-12-06",
   "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB (the reflection's 'To sit with' question). Direct curl PUT uploads (all 200). Quote slide = the reflection's English of al-Kahf 18:29. No slideshow reel: the test closed 3 Dec (research/learnings.md)."
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "when-does-disagreement-become-division",
+  "book": "Hold Firmly",
+  "slides": 10,
+  "reel_slides": null,
+  "reel_duration_s": null,
+  "cover_hook": "Disagree? Are they still your brother?",
+  "hook_score_before": 62.2,
+  "hook_score_after": 81.4,
+  "zernio_post_ids": {
+   "carousel": "6b161872bd96174b956203cb",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-07T12:30:00+08:00",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "source": "mirror",
+  "reflection_published": "2026-12-07",
+  "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic); firstComment on IG/FB (the reflection's 'To sit with' question). Direct curl PUT uploads (all 200). Quote slide = the reflection's own quoted line from Hold Firmly Ch. 3. Hook scores both carry hookscore's capitalised-word SPECIFICITY quirk (see hooks.md). No slideshow reel: the test closed 3 Dec (research/learnings.md)."
  }
 ]

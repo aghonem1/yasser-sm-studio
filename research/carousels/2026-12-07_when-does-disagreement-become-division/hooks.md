@@ -1,0 +1,13 @@
+# Cover hook rounds (tools/ig/hookscore.py), 7 Dec 2026
+
+Round 1 (5 options): You disagree. Are they still your brother? 62.2 · Don't make a branch a foundation. 51.0 · Is your opinion above your Islam? 47.0 · You differ with a Muslim. Now what? 38.4 · When does your disagreement become division? 37.8.
+Round 2 (rewrites against SPECIFICITY / FRONTLOAD): Disagree? He's still your brother. 52.2 · Don't turn your opinion into a foundation. 52.2 · Don't raise a branch to a foundation. 51.0 · You disagree. He's still your brother. 48.6 · Brotherhood ends where you disagree? 37.8 · Your opinion isn't a foundation of Islam. 35.4.
+Round 3 (a real name from the reflection, the Companions): The Companions disagreed. You stay brothers. 50.0 · You disagree. Is he still your brother? 45.0 · Disagree? The Companions stayed brothers. 42.2 · You disagree. The Companions stayed brothers. 38.4 · You differ? So did the Companions. 35.4.
+Round 4 (round 1's best cut to 6 words for the cover limit, FRONTLOAD fixed): Disagree? Are they still your brother? 81.4 · Disagree with a Muslim? Still brothers? 59.0 · Still your brother when you disagree? 52.2 · Disagree? Is he still your brother? 52.2 · Your opinion, or your Islam: which comes first? 46.6.
+
+Chosen: **Disagree? Are they still your brother?** (62.2 → 81.4), 6 words, a real-life question. Scorer caveat: its SPECIFICITY point counts the capitalised "Are" as a name, so both the before and after numbers are inflated by the same quirk; the honest gain is FRONTLOAD (40 → 100) from cutting "You". From the reflection: "none of them counted another outside the bond of brotherhood for it."
+
+Source: mirror/site/web/when-does-disagreement-become-division.md (printed date 7 December 2026, book link /books/hold-firmly/), appeared after an on-demand mirror-site run at 10:18 SGT.
+Slide text: humanize.py changed nothing; detect.py 54.2 REVIEW (no FLAGGED; weakest SPECIFICITY). build.py flagged slide 8 over 25 words; rewritten to 24 ("The way to harmony"). Captions: detect 62.5 / 62.6 / 59.1 REVIEW, no FLAGGED (IG/FB/TikTok); caption.py READY on Instagram after round 3 (round 1 missing "disagreement" in the first 125 chars, round 2 first line 126 chars); FB/TikTok WARN only for the required written book link and the linter not counting "Send this to someone…" as an ask.
+Quote slide = the reflection's own quoted line from Hold Firmly, Chapter Three. No Qur'an text, no Arabic: the reflection prints none, so quran/verse.py was not needed.
+No slideshow reel, no YouTube post: the slideshow test closed 3 Dec (research/learnings.md experiment log).
