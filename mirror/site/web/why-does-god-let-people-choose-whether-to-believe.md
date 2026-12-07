@@ -67,7 +67,11 @@ Keep reading
 
 ## More reflections
 
-My Prayer · 5 Dec 2026 ·
+Hold Firmly · 7 Dec 2026 ·
+### When does disagreement become division?
+
+Hold Firmly’s third chapter says division begins not when Muslims differ, but when they forget the rank of what they differ over.
+Read the reflection · My Prayer · 5 Dec 2026 ·
 ### Is prayer separate from the rest of life?
 
 The opening takbir draws a boundary around the prayer, and the first words spoken inside it reach out to the whole of life.
@@ -75,10 +79,6 @@ Read the reflection · The Evil I · 4 Dec 2026 ·
 ### Is desire the same as the self?
 
 The third chapter of The Evil I asks who the self really is, and finds the Qur’an drawing a line between the self and the desire that calls to it.
-Read the reflection · Hold Firmly · 3 Dec 2026 ·
-### What are Muslims united upon?
-
-Hold Firmly’s second chapter separates the foundations Allah united us upon from the branches over which scholars differ.
 Read the reflection ·
 
 Watch and follow

@@ -65,7 +65,11 @@ Keep reading
 
 ## More reflections
 
-The Mirror · 6 Dec 2026 ·
+Hold Firmly · 7 Dec 2026 ·
+### When does disagreement become division?
+
+Hold Firmly’s third chapter says division begins not when Muslims differ, but when they forget the rank of what they differ over.
+Read the reflection · The Mirror · 6 Dec 2026 ·
 ### Why does God let people choose whether to believe?
 
 The Mirror separates holding a belief firmly from claiming to know another person’s heart.
@@ -73,10 +77,6 @@ Read the reflection · My Prayer · 5 Dec 2026 ·
 ### Is prayer separate from the rest of life?
 
 The opening takbir draws a boundary around the prayer, and the first words spoken inside it reach out to the whole of life.
-Read the reflection · Hold Firmly · 3 Dec 2026 ·
-### What are Muslims united upon?
-
-Hold Firmly’s second chapter separates the foundations Allah united us upon from the branches over which scholars differ.
 Read the reflection ·
 
 Watch and follow
