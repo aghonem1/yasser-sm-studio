@@ -1,0 +1,21 @@
+Track B · 12 · سَمِعَ اللهُ لِمَنْ حَمِدَهُ · رَبَّنَا وَلَكَ الْحَمْدُ (Sami'a Allahu liman hamidah · Rabbana wa laka al-hamd) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 7 Dec 2026 SGT)
+Source: My Prayer, Ch.7 "Rising: Standing in Praise after Humility", printed p.42–43 ("You rise from bowing saying: Sami'a Allahu liman hamidah - Allah hears
+the one who praises Him. Then … you say: Rabbana wa laka al-hamd - Our Lord, to You belongs all praise. Hearing here is more than the fact that no sound is
+hidden from Allah. The words carry the meaning of hearing with acceptance and response: Allah hears the praise of the one who praises Him and rewards it. …
+Praise Him for what He has given and what He has withheld … Praise in ease comes easily to the self; praise in trial requires a heart that knows the wisdom
+of its Lord is wider than its own limited vision. You stand upright after bending, as though learning that the one who humbles himself before Allah is raised by Him …")
+One short quote ("the one who humbles himself before Allah is raised by Him"). Not Qur'an: no verse window. Phrase Arabic from trackb/phrases.json "rafa" and "tahmid" only
+(the book prints "Rabbana wa laka al-hamd", matching the tahmid entry).
+Arabic check (whisper-ar): all four readings correct on src.wav (سمع الله لمن حمده ×3, ربنا ولك الحمد) and on the final mix; no re-take needed.
+Hooks: round 1 best 78.0, round 2 81.6, round 3 no gain (<3) → chosen: "Sami'a Allahu liman hamidah isn't only "Allah hears." Your praise never goes unanswered." (81.6)
+  Hook type: correction ("X isn't only Y"). The B08–B11 real-life-question test is closed and awaiting its audit verdict; B12 tests no new variable.
+beats.py: beats 1, 7, 11 run >4 s, each carried by a picture change inside the line (waves → column; storm → view circle → pull-back; two choice pictures);
+  "no loop"/"nothing concrete" flags = the fixed end lines.
+ASR (en, parakeet) on the final mix: every English line. Mix −14.0 LUFS, true peak −1.3 dBFS. Duration 57.0 s (129 spoken words).
+DM reflection: is-prayer-separate-from-the-rest-of-life (same book; no approved reflection on praise or the rising yet; closest: the words of prayer reaching the whole of life).
+Zernio: IG+FB 6b164c64b579ab03326c1560 (trackb-b12), TikTok+YouTube 6b164c7a9980885df252643e (trackb-b12-tt-yt), both 7 Dec 23:15 SGT.
+Comment-to-DM: IG 6b164c8805fb69e40cde55ce, FB 6b164c8987ad92e7c2f25c37 (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
+Captions: humanize → detect PASS ig 85.5, fb 86.6, tt 85.9, yt 85.6 (round 1 ig 74.0 REVIEW on burstiness, rewritten); first comment = the question (62.0 REVIEW, one short line,
+  as B07–B11) → caption.py: PASS except the runbook-required items (IG two asks READ + link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] سَمِعَ اللهُ لِمَنْ حَمِدَهُ isn't only "Allah hears." Your praise never goes unanswered. [thoughtful] Rising from the bow, you say: سَمِعَ اللهُ لِمَنْ حَمِدَهُ. More than hearing: He accepts your praise, and rewards it. [warm] Then you say: رَبَّنَا وَلَكَ الْحَمْدُ. [thoughtful] Praise Him for what He gave, and for what He withheld. Praise in ease is easy. [serious] A trial needs a heart that knows His wisdom is wider than your view. [thoughtful] Next prayer, as you rise, praise Him for something He withheld. [warm] The one who humbles himself before Allah is raised by Him. [sincere] سَمِعَ اللهُ لِمَنْ حَمِدَهُ: He hears that praise too. [curious] Which is harder to praise Him for: what He gave, or what He withheld? One word below. One phrase from your prayer, every day. Follow for the next one.

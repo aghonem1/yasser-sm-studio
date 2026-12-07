@@ -100,6 +100,8 @@ export const P: Record<string, Pose> = {
   carry: {lean: 42, head: 14, aL: [-150, 158], aR: [-138, 168], lL: [-18, -6], lR: [26, 8], seat: 0},    // bent under a load on his back
   dua: {lean: 2, head: -10, aL: [30, 104], aR: [44, 116], lL: [-5, -3], lR: [5, 3], seat: 0},            // hands open in front, asking
   think: {lean: 2, head: 10, aL: [14, 70], aR: [26, 172], lL: [-5, -3], lR: [5, 3], seat: 0},            // hand to chin
+  // B12 (7 Dec 2026)
+  rejoice: {lean: -5, head: -20, aL: [-142, -158], aR: [142, 158], lL: [-7, -4], lR: [7, 4], seat: 0},     // both arms up and open (praise in ease)
 };
 export const lerpPose = (a: Pose, b: Pose, p: number): Pose => {
   p = clamp(p); const m = (x: number, y: number) => mix(x, y, p);
@@ -872,4 +874,29 @@ export const GuardPost: React.FC<{x: number; s?: number; o?: number; p?: number;
       <rect x={-56} y={-14} width={112} height={14} fill="#a49686" stroke={ink} strokeWidth={5} />
     </g>
   );
+};
+
+
+// =====================================================================================
+// B12 props (7 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a padlock (what is withheld); x, y = centre of the body
+export const Padlock: React.FC<{x: number; y: number; s?: number; o?: number; rot?: number; ink?: string}> = ({x, y, s = 1, o = 1, rot = 0, ink = C.ink}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <path d="M-24 -22 L-24 -46 C -24 -78, 24 -78, 24 -46 L24 -22" stroke={ink} strokeWidth={11} fill="none" strokeLinecap="round" />
+    <rect x={-38} y={-26} width={76} height={60} rx={10} fill="#e6a93b" stroke={ink} strokeWidth={6} />
+    <circle cx={0} cy={0} r={8} fill={ink} /><rect x={-3.5} y={2} width={7} height={18} rx={3} fill={ink} />
+  </g>
+);
+// praise rising: soft arcs that leave (x, y) every `every` s from t0 to t1, climb `rise` px, widen and fade (world space)
+export const PraiseWaves: React.FC<{x: number; y: number; t: number; t0: number; t1: number; every?: number; rise?: number; life?: number; o?: number; c?: string}> = ({x, y, t, t0, t1, every = 0.4, rise = 560, life = 1.7, o = 1, c = C.acc}) => {
+  if (o <= 0.001 || t < t0) return null;
+  const n0 = Math.max(0, Math.floor((t - t0 - life) / every)), n1 = Math.floor((Math.min(t, t1) - t0) / every);
+  const out: React.ReactNode[] = [];
+  for (let n = n0; n <= n1; n++) {
+    const age = t - (t0 + n * every); if (age < 0 || age > life) continue;
+    const p = age / life; const r = 46 + 120 * p; const yy = y - rise * outCubic(p);
+    out.push(<path key={n} d={`M${x - r} ${yy} A ${r} ${r * 0.5} 0 0 1 ${x + r} ${yy}`} stroke={c} strokeWidth={9 - 4 * p} fill="none" strokeLinecap="round" opacity={o * Math.sin(Math.PI * Math.min(1, p * 1.15)) * 0.9} />);
+  }
+  return <g>{out}</g>;
 };

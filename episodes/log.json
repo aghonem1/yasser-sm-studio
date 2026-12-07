@@ -1210,6 +1210,39 @@
     "2026-12-07_the-list-05_cover.jpg"
    ],
    "note": "Backlog L05 (My Prayer theme; previous list L04 Hold Firmly). English lines verbatim from My Prayer pp.31, 35, 37, 41, 43, 45, 46, 50, 53 (footer after the line, checked by script). Prayer phrases from trackb/phrases.json (taslim shortened to its first two words, tahiyyat opening words). Qur'an runs 6:162, 1:2, 1:6, 56:74, 14:39, 87:1, 7:151, 27:59, 6:54 identical in both verse.py sources and through display.py; 6:162 is the verse the book quotes after the takbir, the rest are shown beside a line that shares their words or theme, no origin claim. DM lists the four Track B reels (B01, B03, B08, B11 permalinks) + buttons Free reflections and My Prayer, 452 chars. Loudness -14.5 LUFS, TP -1.4 dB. Captions: IG READY 84.3, FB 85.8 (only the required link flagged), TT READY 78.0, YT 76.6, first comment 74.0 REVIEW after 3 rounds. New symbols: book, path, wheat, near, sunrise (mat and house left out: their lower edge touches an Amiri headword)."
+  },
+  {
+   "track": "B",
+   "id": "b12",
+   "n": 12,
+   "word": "سَمِعَ اللهُ لِمَنْ حَمِدَهُ · رَبَّنَا وَلَكَ الْحَمْدُ",
+   "slug": "samia-allahu-liman-hamidah",
+   "date": "2026-12-07",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.7 'Rising: Standing in Praise after Humility', p.42–43",
+   "verses": [],
+   "duration_s": 57.0,
+   "hook": "Sami'a Allahu liman hamidah isn't only \"Allah hears.\" Your praise never goes unanswered.",
+   "hook_type": "correction",
+   "hook_score": 81.6,
+   "hook_score_start": 78.0,
+   "test": "none new: the B08–B11 real-life-question hook test is closed and awaiting its audit verdict; hook shape chosen by score (correction, as control B02–B07); music ambient-v2 (B default); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which is harder to praise Him for: what He gave, or what He withheld? One word below.",
+   "zernio_post_id": "6b164c64b579ab03326c1560",
+   "zernio_post_id_tt_yt": "6b164c7a9980885df252643e",
+   "dm_automation_ids": [
+    "6b164c8805fb69e40cde55ce",
+    "6b164c8987ad92e7c2f25c37"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-prayer-separate-from-the-rest-of-life/",
+   "scheduled_for": "2026-12-07T23:15+08:00",
+   "files": [
+    "2026-12-07_my-prayer_phrase-12-samia-allahu-liman-hamidah_9x16_v1.mp4",
+    "2026-12-07_my-prayer_phrase-12-samia-allahu-liman-hamidah_9x16_v1_cover.jpg"
+   ],
+   "check": "whisper-ar hears سمع الله لمن حمده (×3) and ربنا ولك الحمد on source and final mix; no verse window; mix -14.0 LUFS, TP -1.3 dB; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; new kit props Padlock, PraiseWaves and pose rejoice; Gift, Star, Cloud, Rain, Sprout, RoadGlow, Mat, Heart, hillAt reused)"
   }
  ]
 }
