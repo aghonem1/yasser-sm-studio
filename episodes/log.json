@@ -1243,6 +1243,55 @@
    ],
    "check": "whisper-ar hears سمع الله لمن حمده (×3) and ربنا ولك الحمد on source and final mix; no verse window; mix -14.0 LUFS, TP -1.3 dB; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; new kit props Padlock, PraiseWaves and pose rejoice; Gift, Star, Cloud, Rain, Sprout, RoadGlow, Mat, Heart, hillAt reused)"
+  },
+  {
+   "track": "A",
+   "n": 20,
+   "word": "يَحْكُمُ",
+   "slug": "yahkumu",
+   "date": "2026-12-08",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.2 p.18 (Belief and Human Judgement: 'This is what I believe to be true' = a statement of faith; 'I know your final destiny' = a claim to knowledge that belongs to God), p.20–21 (Final Judgement Requires Complete Knowledge: a just judge needs the facts, the parties and the evidence; divine judgement needs everything spoken and hidden, every intention, every limitation; 22:69 'God will judge between you on the Day of Resurrection concerning the matters over which you differed.'; 'Differences exist in this world. Their final judgement belongs to God in the next.'; claiming that judgement risks wronging others), p.22 ('We may disagree strongly, yet remain just.')",
+   "verses": [
+    "22:69"
+   ],
+   "backlog_row": 24,
+   "skipped": "backlog row 23 (أَجْر, 9:120) marked blocked: verse.py SOURCES DISAGREE on 9:120 (mark order in word 38, outside the excerpt)",
+   "duration_s": 66.9,
+   "short_cut_s": 19.6,
+   "hook": "Who settles your religious arguments? Not you. God.",
+   "hook_onscreen": "WHO SETTLES RELIGIOUS / ARGUMENTS? + يَحْكُمُ; gold and slate speech bubbles with a red clash, a gavel tapping over YOU from frame 1; ban ring and YOU struck on 'Not'; NOT YOU. / GOD. (word only) on 'God', the gavel rises away",
+   "hook_type": "real-life question + answer",
+   "hook_score": 80.8,
+   "hook_score_start": 37.8,
+   "test": "none new: the Track A command-hook test (ep16–19) is closed and awaiting its verdict (first audit from 9 Dec 11:00 UTC); the queued 'specific person named in the hook' test starts after it. Hook shape chosen by score (a real-life question, as control ep12–15); no specific person named; first-3-seconds format unchanged (hook from 0.03 s, Arabic word on frame 1, motion from frame 1, no branding first)",
+   "end_question": "Which do you hear more often: \"This is what I believe,\" or \"I know your destiny\"? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b173c05ac43b07b4dc14111",
+    "episode_tt_yt": "6b173c1aac43b07b4dc14206",
+    "short_tt_yt": "6b173c1cac43b07b4dc1421b"
+   },
+   "dm_automation_ids": [
+    "6b173c28d5c6b16bb660730b",
+    "6b173c281525893b86f812a1"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/can-we-judge-another-persons-heart/ (The Mirror Ch.2, 24 Nov 2026; read via the studio's site mirror, the yasserfares-site repo is not attached to this scheduled task)",
+   "scheduled_for": {
+    "episode": "2026-12-08T19:00:00+08:00",
+    "short_cut": "2026-12-08T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-08_the-mirror_one-word-20-yahkumu_9x16_v1.mp4 / _cover.jpg (frame at 0.6 s: hook, Arabic word, the two voices, the gavel over YOU)",
+    "2026-12-08_the-mirror_one-word-20-yahkumu_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 44.3 s: “I KNOW YOUR FINAL DESTINY”, FAITH ✓ | A VERDICT banned)"
+   ],
+   "short_cut": "0.00–3.85 s (hook: Not you. God.) + 33.40–44.88 s (the hard part: 'This is what I believe' = statement of faith ✓; 'I know your final destiny' = claim to God's knowledge, banned) + end card 62.70–66.93 s; no verse; 40 ms audio fades at the cuts",
+   "short_ig": "not posted: Instagram Trial Reels need 1,000+ followers (RUNBOOK 27 Nov) and learnings keeps IG at one Track A reel a day",
+   "voice": "two HeyGen generations: take 1 repeated ep18's hard part and end question (win the argument / lose the heart), so the turn was rewritten from p.18 and generated once more; take 2 used (take 1 timings in episodes/ep20/take1_rejected/)",
+   "check": "whisper-ar hears يحكم on isolated slices (no re-take). Mix -14.0 LUFS, true peak -1.0 dB (short -14.1 / -1.9); music -240 dB in the verse window 6.62–14.22 s; parakeet transcribes every line of the mix (chunk-boundary split re-checked on an isolated slice) and of the short. Verse card checked on a full-size crop (font 44 so ﴾ stays on the line). QA gate (qa_oneword.mjs 5): first run 1 overlap (gavel dropping through OTHERS at 49.3 s, now lifts away), then PASSED; re-run after the final fixes: PASSED. Review: stills at scene peaks and 1 fps contact sheets of both videos; fixes: GOD. headline had <0.2 s before the page glide (first bound +0.45 s), the judge's gavel struck during the glide (bound +0.4 s, strike earlier), Arabic word touching GOD. at the callback (fades on 'God'), 0.8 s headline gap before 'I know your final destiny'.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit prop Clash; Bubble gains tone (slate) and flip; through-line object: the gavel"
   }
  ]
 }

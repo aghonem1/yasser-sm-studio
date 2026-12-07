@@ -1,0 +1,17 @@
+One Word · 20 · يَحْكُمُ (yaḥkumu) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, take 2, 8 Dec 2026 SGT)
+Sources: The Mirror Ch.2 p.18 "Belief and Human Judgement" ("there is a difference between saying, 'This is what I believe to be
+true,' and telling a particular person, '... I know your final destiny.' The first is a statement of faith. The second is a claim to
+knowledge that belongs to God."); p.20 "Final Judgement Requires Complete Knowledge" ("A just judge does not issue a decision without
+knowing the facts, hearing the parties and examining the evidence. Divine judgement requires knowledge far beyond this: knowledge of
+everything spoken and hidden, every intention, every opportunity and every limitation. Only God possesses such knowledge."; 22:69 in
+the book's English: "God will judge between you on the Day of Resurrection concerning the matters over which you differed.";
+"Differences exist in this world. Their final judgement belongs to God in the next. When a human being claims that judgement for
+himself, he not only risks wronging others but also steps beyond the limits God has set for him."); p.22 "When People Claim God's
+Judgement" ("We may disagree strongly, yet remain just.").
+Verse window (no music): lines 4–7 ("The Qur'an says:" + 22:69) until the page glides off, 6.62–14.22 s. 22:69 words 0–8 via
+quran/verse.py (sources agree).
+End question from the two sentences the episode names (statement of faith vs claim to God's knowledge).
+ASR: whisper-ar hears يحكم on isolated slices of the Arabic word (no re-take). Parakeet transcribes every line of the mix (one 15 s
+chunk boundary split "exist", re-checked on an isolated slice: "Differences exist in this world.") and every line of the short.
+
+[serious] Who settles your religious arguments? Not you. God. One word: يَحْكُمُ. He judges. [thoughtful] The Qur'an says: "God will judge between you on the Day of Resurrection concerning the matters over which you differed." Differences exist in this world. Their final judgement belongs to God in the next. A just judge doesn't decide without the facts, the parties and the evidence. God's judgement needs far more: everything spoken and hidden, every intention, every limitation. Only God has that knowledge. [lowering their voice] Here's the hard part. Saying, "This is what I believe to be true," is a statement of faith. Telling someone, "I know your final destiny," is a claim to knowledge that belongs to God. Claim that judgement for yourself, and you risk wronging others. [warm] You can disagree strongly, and still remain just. So, who settles your religious arguments? Not you. God. Which do you hear more often: "This is what I believe," or "I know your destiny"? Tell me below. One Qur'anic word a day. Follow for tomorrow's.

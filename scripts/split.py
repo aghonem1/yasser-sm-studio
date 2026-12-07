@@ -3,40 +3,45 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep19 tanha (the last two lines are the follow line, spoken over the end card)
-    ("Don't leave prayer on the mat.", 0, 5),
-    ('Carry it.', 6, 7),
-    ("One word: tanhā.", 8, 10),
-    ('It restrains.', 11, 12),
+LINES = [   # ep20 yahkumu (the last two lines are the follow line, spoken over the end card)
+    ('Who settles your religious arguments?', 0, 4),
+    ('Not you. God.', 5, 7),
+    ('One word: yaḥkumu.', 8, 10),
+    ('He judges.', 11, 12),
     ("The Qur'an says:", 13, 15),
-    ('“Surely, prayer restrains', 16, 18),
-    ('from shameful and wrongful conduct.”', 19, 23),
-    ('Prayer does not end with the final greeting.', 24, 31),
-    ('Its influence should continue beyond the prayer mat.', 32, 39),
-    ('One sign of righteousness:', 40, 43),
-    ('people feel safe around you.', 44, 48),
-    ("Your neighbour doesn't fear your harm.", 49, 54),
-    ("Your colleague doesn't fear your dishonesty.", 55, 60),
-    ("Here's the hard part.", 61, 64),
-    ('What value is there in religious appearance,', 65, 71),
-    ("if it doesn't prevent lying?", 72, 76),
-    ('What is the effect of worship,', 77, 82),
-    ("if it doesn't restrain injustice?", 83, 87),
-    ('If you leave prayer more truthful, patient and just,', 88, 96),
-    ('its fruit has begun to appear.', 97, 102),
-    ('Worship is not a substitute for good character.', 103, 110),
-    ('It is meant to be one of its deepest sources.', 111, 120),
-    ("So, don't leave prayer on the mat. Carry it.", 121, 129),
-    ('Which is hardest to carry:', 130, 134),
-    ('truth, patience, or justice?', 135, 138),
-    ('Tell me below.', 139, 141),
-    ("One Qur'anic word a day.", 142, 146),
-    ("Follow for tomorrow's.", 147, 149),
+    ('“God will judge between you', 16, 20),
+    ('on the Day of Resurrection', 21, 25),
+    ('concerning the matters over which you differed.”', 26, 32),
+    ('Differences exist in this world.', 33, 37),
+    ('Their final judgement belongs to God in the next.', 38, 46),
+    ("A just judge doesn't decide", 47, 51),
+    ('without the facts, the parties and the evidence.', 52, 59),
+    ("God's judgement needs far more:", 60, 64),
+    ('everything spoken and hidden,', 65, 68),
+    ('every intention, every limitation.', 69, 72),
+    ('Only God has that knowledge.', 73, 77),
+    ("Here's the hard part.", 78, 81),
+    ('Saying, “This is what I believe to be true,”', 82, 90),
+    ('is a statement of faith.', 91, 95),
+    ('Telling someone, “I know your final destiny,”', 96, 102),
+    ('is a claim to knowledge that belongs to God.', 103, 111),
+    ('Claim that judgement for yourself,', 112, 116),
+    ('and you risk wronging others.', 117, 121),
+    ('You can disagree strongly,', 122, 125),
+    ('and still remain just.', 126, 129),
+    ('So, who settles your religious arguments?', 130, 135),
+    ('Not you. God.', 136, 138),
+    ('Which do you hear more often:', 139, 144),
+    ('“This is what I believe,”', 145, 149),
+    ('or “I know your destiny”?', 150, 154),
+    ('Tell me below.', 155, 157),
+    ("One Qur'anic word a day.", 158, 162),
+    ("Follow for tomorrow's.", 163, 165),
 ]
-VOICE_END_LINE = 26   # ep19: the end card starts with the follow line
+VOICE_END_LINE = 31   # ep20: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {1: 0.4, 3: 0.4, 4: 0.35, 6: 0.4, 7: 0.35, 8: 0.62, 10: 0.35, 11: 0.3, 12: 0.4, 13: 0.4, 15: 0.35, 17: 0.4, 19: 0.4, 20: 0.35, 21: 0.45, 22: 0.4, 24: 0.35, 25: 0.4}
+MAXG, KEEP_LONG = 0.3, {0: 0.4, 1: 0.45, 3: 0.4, 4: 0.35, 7: 0.45, 9: 0.4, 11: 0.35, 14: 0.4, 15: 0.45, 16: 0.4, 18: 0.4, 20: 0.45, 22: 0.4, 24: 0.5, 25: 0.35, 26: 0.45, 29: 0.4, 30: 0.4}
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8

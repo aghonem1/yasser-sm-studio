@@ -400,9 +400,11 @@ export const Padlock: React.FC<{x: number; y: number; s: number; o?: number; red
     <path d="M -50 0 L 50 0" stroke="#fff" strokeWidth={5} opacity={0.25} />
   </P>
 );
-export const Bubble: React.FC<{x: number; y: number; s: number; o?: number; glow?: number}> = ({x, y, s, o = 1, glow = 0.3}) => (
+/** a speech bubble; tone 'slate' = the other side's voice, flip mirrors the tail (ep20 added tone and flip) */
+export const Bubble: React.FC<{x: number; y: number; s: number; o?: number; glow?: number; tone?: 'gold' | 'slate'; flip?: boolean}> = ({x, y, s, o = 1, glow = 0.3, tone = 'gold', flip}) => (
   <P x={x} y={y} s={s} o={o} glow={glow}>
-    <path d="M -80 -56 Q -80 -76 -60 -76 L 60 -76 Q 80 -76 80 -56 L 80 22 Q 80 42 60 42 L -14 42 L -46 74 L -42 42 L -60 42 Q -80 42 -80 22 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M -80 -56 Q -80 -76 -60 -76 L 60 -76 Q 80 -76 80 -56 L 80 22 Q 80 42 60 42 L -14 42 L -46 74 L -42 42 L -60 42 Q -80 42 -80 22 Z" fill={tone === 'slate' ? 'url(#kSlate)' : 'url(#kGold)'} stroke={OUT} strokeWidth={5} strokeLinejoin="round"
+      transform={flip ? 'scale(-1 1)' : undefined} />
     {[-36, 0, 36].map((cx) => <circle key={cx} cx={cx} cy={-16} r={11} fill={OUT} />)}
     <path d="M -62 -58 L 20 -58" stroke="#fff6dc" strokeWidth={7} strokeLinecap="round" opacity={0.6} />
   </P>
@@ -850,3 +852,16 @@ export const Tree: React.FC<{x: number; y: number; s: number; o?: number; fruits
         <path d={`M ${fx} ${fy - r} L ${fx + 4} ${fy - r - 8}`} stroke={OUT} strokeWidth={3} strokeLinecap="round" /></g>;})}
   </P>
 );
+
+// =====================================================================================
+// props added for ep20 (yahkumu, 8 Dec 2026), same style
+// =====================================================================================
+/** a clash between two voices: a red jagged burst; flick (0..1) jitters the rays, o fades it */
+export const Clash: React.FC<{x: number; y: number; s: number; o?: number; t?: number}> = ({x, y, s, o = 1, t = 0}) => {
+  const j = (i: number) => 1 + 0.12 * Math.sin(t * 17 + i * 2.1);
+  const pts = Array.from({length: 16}, (_, i) => {const a = (i / 16) * Math.PI * 2, r = (i % 2 ? 34 : 78) * (i % 2 ? 1 : j(i)); return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`;}).join(' ');
+  return <P x={x} y={y} s={s} o={o}>
+    <polygon points={pts} fill="url(#kRed)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M -10 -22 L 8 -4 L -6 2 L 12 24" stroke="#fff1e6" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </P>;
+};
