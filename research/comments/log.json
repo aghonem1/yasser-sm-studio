@@ -89,6 +89,15 @@
       "comment": "❤️❤️❤️",
       "reply": "Thank you for the love, and for watching 🤍",
       "time": "2026-12-06T13:12:00Z"
+    },
+    {
+      "id": "Ugxg_kXu7lnHRvxYE1d4AaABAg",
+      "platform": "youtube",
+      "post": "ICqF207MEuY",
+      "author": "@Imran-p1t",
+      "comment": "Subhanallah",
+      "reply": "SubhanAllah indeed. May every ruku' bow the heart along with the back 🤍",
+      "time": "2026-12-07T13:14:00Z"
     }
   ],
   "skipped": [
@@ -109,6 +118,15 @@
       "comment": "One word\nThe Quran.      false.",
       "reason": "hostile provocation against the faith, not good-faith disagreement",
       "time": "2026-11-29T13:11:00Z"
+    },
+    {
+      "id": "UgwEOIaa1rjGcGZkQPJ4AaABAg",
+      "platform": "youtube",
+      "post": "ICqF207MEuY",
+      "author": "@Imran-p1t",
+      "comment": "Subhan 'Allah'",
+      "reason": "duplicate: same author's near-identical comment a minute later was answered",
+      "time": "2026-12-07T13:14:00Z"
     }
   ]
 }
