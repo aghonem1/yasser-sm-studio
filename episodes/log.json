@@ -1178,6 +1178,38 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props PrayerMat, Hourglass, Tree; TwoCards '→' badge"
+  },
+  {
+   "track": "list",
+   "id": "l05",
+   "date": "2026-12-07",
+   "status": "scheduled",
+   "scheduled_for": "2026-12-07T12:30:00+08:00",
+   "duration_s": 83.0,
+   "title": "Your whole prayer in 9 lines, from takbir to salam",
+   "theme": "my-prayer",
+   "items": [
+    "takbir",
+    "fatihah 1:2",
+    "guidance 1:6",
+    "ruku",
+    "rising",
+    "sujud",
+    "forgive",
+    "tashahhud",
+    "salam"
+   ],
+   "zernio_post_id": "6b1602f160dff73e44718125",
+   "zernio_post_id_tt_yt": "6b1602fda4928c950b57b8a4",
+   "dm_automation_ids": [
+    "6b160318b03171009fee2cb5",
+    "6b1603191722f34b16256fd9"
+   ],
+   "files": [
+    "2026-12-07_the-list-05_9x16_v1.mp4",
+    "2026-12-07_the-list-05_cover.jpg"
+   ],
+   "note": "Backlog L05 (My Prayer theme; previous list L04 Hold Firmly). English lines verbatim from My Prayer pp.31, 35, 37, 41, 43, 45, 46, 50, 53 (footer after the line, checked by script). Prayer phrases from trackb/phrases.json (taslim shortened to its first two words, tahiyyat opening words). Qur'an runs 6:162, 1:2, 1:6, 56:74, 14:39, 87:1, 7:151, 27:59, 6:54 identical in both verse.py sources and through display.py; 6:162 is the verse the book quotes after the takbir, the rest are shown beside a line that shares their words or theme, no origin claim. DM lists the four Track B reels (B01, B03, B08, B11 permalinks) + buttons Free reflections and My Prayer, 452 chars. Loudness -14.5 LUFS, TP -1.4 dB. Captions: IG READY 84.3, FB 85.8 (only the required link flagged), TT READY 78.0, YT 76.6, first comment 74.0 REVIEW after 3 rounds. New symbols: book, path, wheat, near, sunrise (mat and house left out: their lower edge touches an Amiri headword)."
   }
  ]
 }

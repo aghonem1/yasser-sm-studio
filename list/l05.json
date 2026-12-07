@@ -1,0 +1,222 @@
+{
+ "id": "l05",
+ "date": "2026-12-07",
+ "series": "THE LIST",
+ "episode": 5,
+ "hook": {
+  "kicker": "IN UNDER 90 SECONDS",
+  "big": "9 LINES OF PRAYER",
+  "sub": "from takbir to salam",
+  "save": "Save this. Pray slower tonight."
+ },
+ "header": "YOUR WHOLE PRAYER, LINE BY LINE",
+ "items": [
+  {
+   "key": "TAKBIR",
+   "slug": "takbir",
+   "ar": "اللهُ أَكْبَرُ",
+   "ar_intro": "أَكْبَرُ",
+   "gloss": "Allah is greater",
+   "line": "Allahu Akbar opens every comparison and then surpasses it.",
+   "verse_ar": "إِنَّ صَلَاتِي وَنُسُكِي وَمَحۡيَايَ وَمَمَاتِي لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+   "ref": "Qur'an 6:162",
+   "page": "My Prayer, p.31",
+   "symbol": "kaaba",
+   "keywords": [
+    "TAKBIR",
+    "AKBAR",
+    "تكبير",
+    "اكبر",
+    "أكبر",
+    "1"
+   ],
+   "episode_ig": "b01",
+   "reflection": "is-prayer-separate-from-the-rest-of-life"
+  },
+  {
+   "key": "FATIHAH",
+   "slug": "fatihah",
+   "ar": "ٱلۡحَمۡدُ لِلَّهِ",
+   "ar_font": "quran",
+   "ar_intro": "ٱلۡحَمۡدُ",
+   "gloss": "the heart of the prayer",
+   "line": "Praise is wider than gratitude for a single blessing.",
+   "verse_ar": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+   "ref": "Qur'an 1:2",
+   "page": "My Prayer, p.35",
+   "symbol": "book",
+   "keywords": [
+    "FATIHAH",
+    "FATIHA",
+    "ALHAMDULILLAH",
+    "الفاتحة",
+    "الحمد",
+    "2"
+   ],
+   "episode_ig": "b03",
+   "reflection": null
+  },
+  {
+   "key": "GUIDANCE",
+   "slug": "guidance",
+   "ar": "ٱهۡدِنَا",
+   "ar_font": "quran",
+   "ar_intro": "ٱهۡدِنَا",
+   "gloss": "in every rak'ah",
+   "line": "Guidance is not information received once and then finished.",
+   "verse_ar": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+   "ref": "Qur'an 1:6",
+   "page": "My Prayer, p.37",
+   "symbol": "path",
+   "keywords": [
+    "GUIDANCE",
+    "IHDINA",
+    "GUIDE",
+    "اهدنا",
+    "3"
+   ],
+   "episode_ig": "b08",
+   "reflection": null
+  },
+  {
+   "key": "RUKU",
+   "slug": "ruku",
+   "ar": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+   "ar_intro": "الْعَظِيمِ",
+   "gloss": "the bow",
+   "line": "One who bows before the Magnificent has less need to stand above the weak.",
+   "verse_ar": "فَسَبِّحۡ بِٱسۡمِ رَبِّكَ ٱلۡعَظِيمِ",
+   "ref": "Qur'an 56:74",
+   "page": "My Prayer, p.41",
+   "symbol": "wheat",
+   "keywords": [
+    "RUKU",
+    "RUKOO",
+    "BOWING",
+    "ركوع",
+    "الركوع",
+    "4"
+   ],
+   "episode_ig": "b11",
+   "reflection": null
+  },
+  {
+   "key": "RISING",
+   "slug": "rising",
+   "ar": "سَمِعَ اللهُ لِمَنْ حَمِدَهُ",
+   "ar_intro": "سَمِعَ",
+   "gloss": "Allah hears",
+   "line": "You were bowing and glorifying the Magnificent; when you rise, you praise Him.",
+   "verse_ar": "إِنَّ رَبِّي لَسَمِيعُ ٱلدُّعَآءِ",
+   "ref": "Qur'an 14:39",
+   "page": "My Prayer, p.43",
+   "symbol": "sunrise",
+   "keywords": [
+    "RISING",
+    "RISE",
+    "SAMIA",
+    "سمع",
+    "5"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "SUJUD",
+   "slug": "sujud",
+   "ar": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+   "ar_intro": "الْأَعْلَى",
+   "gloss": "prostration",
+   "line": "The forehead will rise from the earth, but something of the prostration should remain in your character.",
+   "verse_ar": "سَبِّحِ ٱسۡمَ رَبِّكَ ٱلۡأَعۡلَى",
+   "ref": "Qur'an 87:1",
+   "page": "My Prayer, p.45",
+   "symbol": "near",
+   "keywords": [
+    "SUJUD",
+    "SUJOOD",
+    "SAJDAH",
+    "SAJDA",
+    "سجود",
+    "السجود",
+    "سجدة",
+    "6"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "FORGIVE",
+   "slug": "forgive",
+   "ar": "رَبِّ اغْفِرْ لِي",
+   "ar_intro": "اغْفِرْ",
+   "gloss": "between the prostrations",
+   "line": "The servant rises from prostration asking forgiveness and then returns to prostration again.",
+   "verse_ar": "رَبِّ ٱغۡفِرۡ لِي",
+   "ref": "Qur'an 7:151",
+   "page": "My Prayer, p.46",
+   "symbol": "door",
+   "keywords": [
+    "FORGIVE",
+    "FORGIVENESS",
+    "اغفر",
+    "اغفرلي",
+    "7"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "TASHAHHUD",
+   "slug": "tashahhud",
+   "ar": "التَّحِيَّاتُ لِلَّهِ",
+   "ar_intro": "التَّحِيَّاتُ",
+   "gloss": "the sitting",
+   "line": "The prayer in which you were alone with your Lord reconnects you to the community of His servants.",
+   "verse_ar": "وَسَلَٰمٌ عَلَىٰ عِبَادِهِ ٱلَّذِينَ ٱصۡطَفَىٰٓ",
+   "ref": "Qur'an 27:59",
+   "page": "My Prayer, p.50",
+   "symbol": "lanterns",
+   "keywords": [
+    "TASHAHHUD",
+    "TASHAHUD",
+    "TAHIYYAT",
+    "ATTAHIYYAT",
+    "التحيات",
+    "تشهد",
+    "التشهد",
+    "8"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "SALAM",
+   "slug": "salam",
+   "ar": "السَّلَامُ عَلَيْكُمْ",
+   "ar_intro": "السَّلَامُ",
+   "gloss": "back into life",
+   "line": "How beautiful that the first thing the believer carries back into the world after intimate worship is peace.",
+   "verse_ar": "سَلَٰمٌ عَلَيۡكُمۡ كَتَبَ رَبُّكُمۡ عَلَىٰ نَفۡسِهِ ٱلرَّحۡمَةَ",
+   "ref": "Qur'an 6:54",
+   "page": "My Prayer, p.53",
+   "symbol": "letter",
+   "keywords": [
+    "SALAM",
+    "SALAAM",
+    "السلام",
+    "سلام",
+    "9"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  }
+ ],
+ "end": {
+  "done": "THAT'S ALL 9.",
+  "ask": "Which line will you slow down on tonight?",
+  "cta": "COMMENT THE WORD",
+  "follow": "Three lists a week. Follow for the next."
+ },
+ "sources": "English lines verbatim from My Prayer (yasserfares-site/sources/my-prayer.txt; page = the footer that follows the line), checked by script on 7 Dec 2026. Prayer phrases (takbir, ruku, rafa, sujud, jalsa, tahiyyat opening words, taslim first two words) from trackb/phrases.json only. Arabic Qur'an runs (6:162, 1:2, 1:6, 56:74, 14:39, 87:1, 7:151, 27:59, 6:54) checked word by word identical in both quran/verse.py sources (A KFGQPC Hafs, B QuranEnc) and passed through quran/display.py on 7 Dec 2026. 6:162 is the verse My Prayer quotes after the opening takbir (p.32). The other verses are shown beside the line that shares their words or theme; no claim is made that a prayer phrase comes from a verse."
+}
