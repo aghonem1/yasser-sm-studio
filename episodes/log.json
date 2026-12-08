@@ -1292,6 +1292,39 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit prop Clash; Bubble gains tone (slate) and flip; through-line object: the gavel"
+  },
+  {
+   "track": "B",
+   "id": "b13",
+   "n": 13,
+   "word": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+   "slug": "subhana-rabbi-al-ala",
+   "date": "2026-12-08",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.8 'Prostration and the Pause Between - The Summit of Nearness', p.44–45",
+   "verses": [],
+   "duration_s": 54.5,
+   "hook": "Rushing your sujud? Don't skip the moment that raises you.",
+   "hook_type": "question + command",
+   "hook_score": 81.4,
+   "hook_score_start": 73.0,
+   "test": "none new: the B08–B11 real-life-question hook test is closed and awaiting its audit verdict (first audit from 8 Dec 15:15 UTC); hook shape chosen by score; music ambient-v2 (B default); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which is hardest not to bow to: desire, money, or people? One word below.",
+   "zernio_post_id": "6b179de53b62b72715fe463a",
+   "zernio_post_id_tt_yt": "6b179df99ed4f1e2ab0374b9",
+   "dm_automation_ids": [
+    "6b179e046191c52204610980",
+    "6b179e0cb75102cb7d1d9aa5"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/how-can-wudu-prepare-the-heart-for-prayer/",
+   "scheduled_for": "2026-12-08T23:15+08:00",
+   "files": [
+    "2026-12-08_my-prayer_phrase-13-subhana-rabbi-al-ala_9x16_v1.mp4",
+    "2026-12-08_my-prayer_phrase-13-subhana-rabbi-al-ala_9x16_v1_cover.jpg"
+   ],
+   "check": "whisper-ar hears سبحان ربي الأعلى (×2) on source and final mix; no verse window; mix -14.0 LUFS, TP -1.0 dB; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; new kit props Chain and Coins; Phone, Star, Rise, Mat, PraiseWaves, hillAt reused)"
   }
  ]
 }

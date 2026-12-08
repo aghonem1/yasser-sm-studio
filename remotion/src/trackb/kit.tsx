@@ -900,3 +900,39 @@ export const PraiseWaves: React.FC<{x: number; y: number; t: number; t0: number;
   }
   return <g>{out}</g>;
 };
+
+
+// =====================================================================================
+// B13 props (8 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a hanging chain of links along a curve from (x0, y0) to (x1, y1) that sags/bows by `bow` (negative = arches up);
+// p 0→1 lays the links in from x0; broken 0→1 snaps it: every link falls, spins and fades (world space)
+export const Chain: React.FC<{x0: number; y0: number; x1: number; y1: number; bow?: number; p?: number; broken?: number; o?: number; c?: string; n?: number}> = ({x0, y0, x1, y1, bow = -200, p = 1, broken = 0, o = 1, c = '#5c5651', n = 16}) => {
+  if (o <= 0.001 || p <= 0) return null; broken = clamp(broken);
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + bow;
+  const pt = (u: number) => [(1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * mx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * my + u * u * y1];
+  return (
+    <g opacity={o * (1 - clamp((broken - 0.5) * 2))}>
+      {Array.from({length: n}).map((_, i) => {
+        const u = (i + 0.5) / n; if (u > p) return null;
+        const [x, y] = pt(u); const [xa, ya] = pt(Math.max(0, u - 0.01)), [xb, yb] = pt(Math.min(1, u + 0.01));
+        const ang = (Math.atan2(yb - ya, xb - xa) * 180) / Math.PI;
+        const r = ((i * 37) % 11) / 11; const dy = Math.min(broken * broken * (520 + 260 * r), Math.max(0, GROUND - 14 - y)); const dx = broken * (i % 2 ? 1 : -1) * (30 + 60 * r);
+        return <g key={i} transform={`translate(${x + dx} ${y + dy}) rotate(${ang + broken * (i % 2 ? 140 : -120) + (i % 2 ? 90 : 0)})`}>
+          <ellipse rx={26} ry={13} fill="none" stroke={c} strokeWidth={9} />
+        </g>;
+      })}
+    </g>
+  );
+};
+// a stack of gold coins (money); n = how many have landed (fractional = the top one dropping in); x = centre, on the ground
+export const Coins: React.FC<{x: number; n: number; s?: number; o?: number; y?: number; glow?: number}> = ({x, n, s = 1, o = 1, y = GROUND, glow = 0}) => o <= 0.001 || n <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {glow > 0 && <circle cy={-90} r={150} fill={C.sun} opacity={0.45 * glow} />}
+    {Array.from({length: Math.ceil(n)}).map((_, i) => {const f = clamp(n - i); const yy = -(i + 1) * 26 - (1 - outBack(f)) * 240; const dx = ((i * 13) % 9) - 4;
+      return <g key={i} opacity={clamp(f * 3)} transform={`translate(${dx} ${yy})`}>
+        <rect x={-62} y={0} width={124} height={24} fill="#d9a43a" stroke={C.ink} strokeWidth={5} />
+        <ellipse cx={0} cy={0} rx={62} ry={14} fill="#f0c45a" stroke={C.ink} strokeWidth={5} />
+      </g>;})}
+  </g>
+);

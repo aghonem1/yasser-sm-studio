@@ -1,0 +1,22 @@
+Track B · 13 · سُبْحَانَ رَبِّيَ الْأَعْلَى (Subhana Rabbi al-A'la) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 8 Dec 2026 SGT)
+Source: My Prayer, Ch.8 "Prostration and the Pause Between - The Summit of Nearness", printed p.44–45 ("You place the most honoured outward part of yourself -
+your face and forehead - upon the earth in submission to your Creator. Prostration before Allah is not humiliation that destroys human dignity. It is honour that
+frees. One who truly prostrates to Allah does not sell dignity to desire, money or another human being, because the forehead has learnt to whom absolute surrender
+belongs. … You are in the lowest posture of the prayer while glorifying your Lord, the Most High. … the more truthful the servant becomes in prostration before
+Allah, the more that prostration raises him. … Do not make sujud a hurried passage. … place before Him your weakness and need. You do not need polished language.
+Allah knows what is in the heart before the tongue gives it words.")
+All paraphrase of the section; no quote longer than a phrase. The section's mention of the Prophet's ﷺ words (nearest in sujud) is NOT used. Not Qur'an: no verse
+window. Phrase Arabic from trackb/phrases.json "sujud" only.
+Arabic check (whisper-ar): both readings correct on src.wav and on the final mix (سبحان ربي الأعلى ×2); no re-take needed.
+Hooks: round 1 best 73.0, round 2 81.4, round 3 84.4 ("…the moment Allah raises you", not used: the book says the prostration raises him) → chosen:
+  "Rushing your sujud? Don't skip the moment that raises you." (81.4). Hook type: real-life question + command. No new test (B08–B11 question test awaits its verdict).
+beats.py: beat 7 (the two "forehead that knows / won't sell" lines) runs >4 s, carried by three picture changes inside it (phone, coins, person rise as named);
+  "no loop"/"nothing concrete" flags = the fixed end lines; the callback repeats "raised".
+ASR (en, parakeet) on the final mix: every English line. Mix −14.0 LUFS, true peak −1.0 dBFS. Duration 54.5 s (127 spoken words).
+DM reflection: how-can-wudu-prepare-the-heart-for-prayer (same book; the only approved reflection that speaks of the face resting on the earth in sujud).
+Zernio: IG+FB 6b179de53b62b72715fe463a (trackb-b13), TikTok+YouTube 6b179df99ed4f1e2ab0374b9 (trackb-b13-tt-yt), both 8 Dec 23:15 SGT.
+Comment-to-DM: IG 6b179e046191c52204610980, FB 6b179e0cb75102cb7d1d9aa5 (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
+Captions: humanize → detect PASS ig 82.0, fb 83.0, tt 84.5, yt 84.5 (round 1); first comment = the question (62.0 REVIEW, one short line, as B07–B12) →
+  caption.py: PASS except the runbook-required items (IG two asks READ + link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] Rushing your sujud? Don't skip the moment that raises you. [thoughtful] Your forehead, the most honoured part of you, touches the earth. You say: سُبْحَانَ رَبِّيَ الْأَعْلَى. Glory be to my Lord, the Most High. Body at its lowest. Words for the Highest. [warm] Not humiliation: an honour that frees. [serious] A forehead that knows who it bows to won't sell its dignity to desire, money, or people. [thoughtful] The more truthful your sujud, the higher it raises you. [warm] Next prayer, don't rush your sujud. Bring Him your need, in plain words. He knows your heart. [sincere] سُبْحَانَ رَبِّيَ الْأَعْلَى: face on the earth, and raised. [curious] Which is hardest not to bow to: desire, money, or people? One word below. One phrase from your prayer, every day. Follow for the next one.
