@@ -1,0 +1,17 @@
+One Word · 21 · دِين (dīn) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 9 Dec 2026 SGT)
+Sources: The Mirror Ch.3 p.28 "Difference Is Not Hostility" ("One of the mistakes that opens the door to extremism is the belief that
+every person who disagrees with us must be an enemy. ... We may disagree with a person without despising him, reject his belief
+without denying his dignity, and remain firm in our faith without treating his faith as a reason to wrong him."; 109:6 in the book's
+English: "For you is your religion, and for me is mine."; "These few words combine clarity of belief with recognition of difference.
+The verse does not ask Muslims to mix all beliefs into one, nor does it command hostility towards those who believe differently. Each
+person maintains his position, while the final judgement remains with God."); p.28 "Kindness Does Not Weaken Faith" ("Some fear that
+respecting or treating non-Muslims kindly may weaken a Muslim's faith. ... But a strong belief does not fear good character. Truth
+does not need injustice to support it." "Kindness is not the surrender of belief. ... Mercy is not weakness."); p.5, p.14, p.70 for the
+hook (above). 109:6 words 0–3 via quran/verse.py (sources agree).
+Verse window (no music): lines 9–11 ("The Qur'an says:" + 109:6) until the page glides off, 12.77–17.93 s.
+End question from two things the episode names (stay firm in your faith / kindness).
+Timeline: split.py PAD inserts 0.55 s of silence before "Here's the hard part." (the voice ran straight on).
+ASR: whisper-ar hears دين on the isolated Arabic slice (no re-take). Parakeet transcribes every line of the mix (two 15 s chunk
+boundaries split "you" and repeated "character"; "So, disagree without despising" and the verse re-checked on isolated slices).
+
+[serious] Not your faith? Not your enemy. Don't hate him. One word: دِين. Religion. [thoughtful] Thinking everyone who disagrees with us must be an enemy? That's a mistake. It opens the door to extremism. The Qur'an says: "For you is your religion, and for me is mine." Few words. Clear belief, and room for difference. It doesn't mix all beliefs into one. And it doesn't command hostility. Each keeps his position. The final judgement stays with God. So, disagree without despising. Reject his belief, without denying his dignity. Stay firm in your faith, without wronging him. [lowering their voice] Here's the hard part. Some fear that kindness will weaken their faith. But a strong belief doesn't fear good character. Truth doesn't need injustice to support it. [warm] Kindness is not surrender. Mercy is not weakness. So: not your faith? Not your enemy. Don't hate him. Which is harder for you: staying firm, or staying kind? Tell me below. One Qur'anic word a day. Follow for tomorrow's.

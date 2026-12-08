@@ -32,11 +32,16 @@ Never invent a hadith, a scholarly position or a reference. Anything not in the 
 | 22 | تَنْهَىٰ | نون هاء ياء | Ch.6 p.57–58 (A Righteous Person Makes Others Feel Safe) | 29:45 | "Don't leave prayer on the mat. Carry it." (hook 37.8→80.2; aired as 19) | done |
 | 23 | أَجْر | همزة جيم راء | Ch.4 p.38 (Kindness Is Never Lost) | 9:120 | "Kind, and never thanked?" (round-1 best 87.0 "Nobody thanked you. Was your kindness wasted?", ep20/hooks_r1_ajr.txt) | blocked: verse.py SOURCES DISAGREE on 9:120 (8 Dec; word 38 عَدُوّٖ, shadda and open kasratan stored in opposite order after canon(), outside the excerpt words 46–51). Needs Ahmed's decision (manual check, or verse.py re-normalising after its replacements) |
 | 24 | يَحْكُمُ | حاء كاف ميم | Ch.2 p.20–21 (Final Judgement Requires Complete Knowledge) | 22:69 | "Who settles your religious arguments? Not you. God." (hook 37.8→80.8; aired as 20, + p.18 statement of faith vs claim, p.22) | done |
-| 25 | دِين | دال ياء نون | Ch.3 p.27–28 (Difference Is Not Hostility) | 109:6 | "They differ from you. Not enemies." | todo |
+| 25 | دِين | دال ياء نون | Ch.3 p.27–28 (Difference Is Not Hostility) | 109:6 | "Not your faith? Not your enemy. Don't hate him." (hook 77.8→100; aired as 21, + p.28 Kindness Does Not Weaken Faith) | done |
 | 26 | جَزَاء | جيم زاي همزة | Ch.3 p.27 (People Are Known Through Their Conduct) | 55:60 | "A neighbour was kind. Repay it." | todo |
 | 27 | الخَيْر | خاء ياء راء | Ch.6 p.58–59 (Goodness Knows No Religious Boundary) | 22:77 | "Help first. Don't ask their religion." | todo |
 | 28 | رَسُول | راء سين لام | Ch.1 p.9–10 (The Difference Between Ignorance and Rejection) | 17:15 | "Never heard it clearly? Don't judge." | todo |
 | 29 | العَدْل | عين دال لام | Ch.4 p.35–36 (Beyond Fairness) | 16:90 | "Fair isn't enough. Add kindness." | todo |
+| 30 | كَرَّمْنَا | كاف راء ميم | Ch.3 p.26 (Human Dignity Comes Before Our Labels) | 17:70 (words 0–3) | "Disagree with him. Still honour him." | todo |
+| 31 | أَعْلَمُ | عين لام ميم | Ch.2 p.21 (Final Judgement Requires Complete Knowledge) | 16:125 (words 11–21) | "Sure they've strayed? God knows best." | todo |
+| 32 | المُحْسِنِين | حاء سين نون | Ch.4 p.34 (Islam Is Seen Through Kindness: one cruel word may place a wall) | 2:195 (words 10–13) | "One cruel word builds a wall." | todo |
+| 33 | إِيَابَهُم | همزة ياء باء | Ch.1 p.14 (The Central Meaning); Ch.2 p.24 (The Central Message) | 88:25–26 | "Their final account isn't yours." | todo |
+| 34 | المُفْسِد | فاء سين دال | Ch.6 p.55 (Righteousness and Corruption: the tongue, the mind, a relationship corrupted) | 2:220 | "Your tongue: repair or ruin?" | todo |
 
 Hadith-based ideas (only with the book's exact wording and source line, Arabic from the book page image, and Yasser's check):
 - "His character was the Qur'an" — Sahih Muslim (book p.76)

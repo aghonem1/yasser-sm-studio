@@ -3,45 +3,50 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep20 yahkumu (the last two lines are the follow line, spoken over the end card)
-    ('Who settles your religious arguments?', 0, 4),
-    ('Not you. God.', 5, 7),
-    ('One word: yaḥkumu.', 8, 10),
-    ('He judges.', 11, 12),
-    ("The Qur'an says:", 13, 15),
-    ('“God will judge between you', 16, 20),
-    ('on the Day of Resurrection', 21, 25),
-    ('concerning the matters over which you differed.”', 26, 32),
-    ('Differences exist in this world.', 33, 37),
-    ('Their final judgement belongs to God in the next.', 38, 46),
-    ("A just judge doesn't decide", 47, 51),
-    ('without the facts, the parties and the evidence.', 52, 59),
-    ("God's judgement needs far more:", 60, 64),
-    ('everything spoken and hidden,', 65, 68),
-    ('every intention, every limitation.', 69, 72),
-    ('Only God has that knowledge.', 73, 77),
-    ("Here's the hard part.", 78, 81),
-    ('Saying, “This is what I believe to be true,”', 82, 90),
-    ('is a statement of faith.', 91, 95),
-    ('Telling someone, “I know your final destiny,”', 96, 102),
-    ('is a claim to knowledge that belongs to God.', 103, 111),
-    ('Claim that judgement for yourself,', 112, 116),
-    ('and you risk wronging others.', 117, 121),
-    ('You can disagree strongly,', 122, 125),
-    ('and still remain just.', 126, 129),
-    ('So, who settles your religious arguments?', 130, 135),
-    ('Not you. God.', 136, 138),
-    ('Which do you hear more often:', 139, 144),
-    ('“This is what I believe,”', 145, 149),
-    ('or “I know your destiny”?', 150, 154),
-    ('Tell me below.', 155, 157),
-    ("One Qur'anic word a day.", 158, 162),
-    ("Follow for tomorrow's.", 163, 165),
+LINES = [   # ep21 din (the last two lines are the follow line, spoken over the end card)
+    ('Not your faith?', 0, 2),
+    ('Not your enemy.', 3, 5),
+    ("Don't hate him.", 6, 8),
+    ('One word: dīn.', 9, 11),
+    ('Religion.', 12, 12),
+    ('Thinking everyone who disagrees with us', 13, 18),
+    ('must be an enemy?', 19, 22),
+    ("That's a mistake.", 23, 25),
+    ('It opens the door to extremism.', 26, 31),
+    ("The Qur'an says:", 32, 34),
+    ('“For you is your religion,', 35, 39),
+    ('and for me is mine.”', 40, 44),
+    ('Few words.', 45, 46),
+    ('Clear belief, and room for difference.', 47, 52),
+    ("It doesn't mix all beliefs into one.", 53, 59),
+    ("And it doesn't command hostility.", 60, 64),
+    ('Each keeps his position.', 65, 68),
+    ('The final judgement stays with God.', 69, 74),
+    ('So, disagree without despising.', 75, 78),
+    ('Reject his belief,', 79, 81),
+    ('without denying his dignity.', 82, 85),
+    ('Stay firm in your faith,', 86, 90),
+    ('without wronging him.', 91, 93),
+    ("Here's the hard part.", 94, 97),
+    ('Some fear that kindness will weaken their faith.', 98, 105),
+    ("But a strong belief doesn't fear good character.", 106, 113),
+    ("Truth doesn't need injustice to support it.", 114, 120),
+    ('Kindness is not surrender.', 121, 124),
+    ('Mercy is not weakness.', 125, 128),
+    ('So: not your faith?', 129, 132),
+    ('Not your enemy.', 133, 135),
+    ("Don't hate him.", 136, 138),
+    ('Which is harder for you:', 139, 143),
+    ('staying firm, or staying kind?', 144, 148),
+    ('Tell me below.', 149, 151),
+    ("One Qur'anic word a day.", 152, 156),
+    ("Follow for tomorrow's.", 157, 159),
 ]
-VOICE_END_LINE = 31   # ep20: the end card starts with the follow line
+VOICE_END_LINE = 35   # ep21: the end card starts with the follow line
 PROMISE = True
 MERGE = {}
-MAXG, KEEP_LONG = 0.3, {0: 0.4, 1: 0.45, 3: 0.4, 4: 0.35, 7: 0.45, 9: 0.4, 11: 0.35, 14: 0.4, 15: 0.45, 16: 0.4, 18: 0.4, 20: 0.45, 22: 0.4, 24: 0.5, 25: 0.35, 26: 0.45, 29: 0.4, 30: 0.4}
+MAXG, KEEP_LONG = 0.3, {1: 0.35, 2: 0.45, 4: 0.4, 7: 0.35, 8: 0.4, 11: 0.45, 13: 0.35, 15: 0.35, 17: 0.45, 20: 0.35, 22: 0.85, 26: 0.35, 27: 0.35, 28: 0.45, 30: 0.35, 31: 0.45, 33: 0.45, 34: 0.4}
+PAD = {23: 0.55}   # ep21: silence inserted before these lines (in the quiet part of the gap), e.g. the beat before the hard part
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8
@@ -54,6 +59,21 @@ if os.path.exists(src):
     import soundfile as sf
     audio, sr = sf.read(src)
     if audio.ndim > 1: audio = audio.mean(1)
+for li, dur in sorted(globals().get('PAD', {}).items(), reverse=True):
+    e = SP[LINES[li - 1][2]][2]; s = SP[LINES[li][1]][1]
+    if audio is not None:
+        w = int(0.01 * sr); best = None
+        for tt in np.arange(e + 0.02, s - 0.03, 0.005):
+            v = np.sqrt((audio[int(tt * sr) - w:int(tt * sr) + w] ** 2).mean())
+            if best is None or v < best[0]: best = (v, tt)
+        tp = best[1] if best else (e + s) / 2
+        i = int(tp * sr); f = int(0.006 * sr)
+        a1 = audio[:i].copy(); a2 = audio[i:].copy(); a1[-f:] *= np.linspace(1, 0, f); a2[:f] *= np.linspace(0, 1, f)
+        audio = np.concatenate([a1, np.zeros(int(dur * sr)), a2])
+    else:
+        tp = (e + s) / 2
+    SP = [[w0, a0 + (dur if a0 >= tp else 0), b0 + (dur if b0 >= tp else 0)] for w0, a0, b0 in SP]
+    print('pad', li, round(tp, 3), dur)
 def rms_db(t0, t1):
     if audio is None: return -99
     s = audio[int(t0 * sr):int(t1 * sr)]

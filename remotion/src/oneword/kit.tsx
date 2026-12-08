@@ -312,7 +312,7 @@ export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: numbe
       : orText === '→' ? <svg width={46} height={40} viewBox="-23 -20 46 40"><path d="M -16 0 L 10 0 M 2 -11 L 15 0 L 2 11" stroke={GOLDL} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg> : orText}</div>}
   </>;
 };
-export type RowSpec = {ok: string; okProp: (s: number) => React.ReactNode; okAt: number; no: string; noProp: (s: number) => React.ReactNode; noAt: number};
+export type RowSpec = {ok: string; okProp: (s: number) => React.ReactNode; okAt: number; no: string; noProp: (s: number) => React.ReactNode; noAt: number; fs?: number};
 /** a ✓ | ✗ ladder: each row is a gold card (ticked when said) beside a red-crossed card (struck when said) */
 export const Ladder: React.FC<{t: number; rows: RowSpec[]; y0?: number}> = ({t, rows, y0 = 740}) => <>
   {rows.map((r, j) => {
@@ -321,13 +321,13 @@ export const Ladder: React.FC<{t: number; rows: RowSpec[]; y0?: number}> = ({t, 
       if (p <= 0) return null; reg(`row${j}${id}`, `row${j}${id}`, 'stage', x, y, x + 440, y + 220, p);
       return <Card x={x} y={y} w={440} h={220} o={p} lit={lit} dim={dim}>
         <div style={{position: 'absolute', left: 92, top: 110, width: 0, height: 0}}>{prop}</div>
-        <div style={{position: 'absolute', left: 178, top: 0, height: 220, display: 'flex', alignItems: 'center', fontFamily: F.cinzelB, fontSize: 40, letterSpacing: '0.06em', color: lit > 0.5 ? GOLDL : CREAM}}>{label}</div>
+        <div style={{position: 'absolute', left: 178, top: 0, height: 220, display: 'flex', alignItems: 'center', fontFamily: F.cinzelB, fontSize: r.fs ?? 40, letterSpacing: '0.06em', color: lit > 0.5 ? GOLDL : CREAM}}>{label}</div>
       </Card>;
     };
     return <React.Fragment key={j}>
       {cell(60, pOk, okP, 0, r.okProp(SIZE.S), r.ok, 'ok')}
       {pOk > 0 && <Mark kind="check" x={460} y={y + 44} size={60} p={okP} sw={11} />}
-      {cell(580, pNo, 0, xP, r.noProp(SIZE.S), <Struck p={xP} size={40}><span style={{letterSpacing: '0.06em', marginRight: '-0.06em'}}>{r.no}</span></Struck>, 'no')}
+      {cell(580, pNo, 0, xP, r.noProp(SIZE.S), <Struck p={xP} size={r.fs ?? 40}><span style={{letterSpacing: '0.06em', marginRight: '-0.06em'}}>{r.no}</span></Struck>, 'no')}
       {pNo > 0 && <Mark kind="x" x={980} y={y + 44} size={56} p={xP} sw={11} />}
     </React.Fragment>;
   })}
@@ -863,5 +863,36 @@ export const Clash: React.FC<{x: number; y: number; s: number; o?: number; t?: n
   return <P x={x} y={y} s={s} o={o}>
     <polygon points={pts} fill="url(#kRed)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
     <path d="M -10 -22 L 8 -4 L -6 2 L 12 24" stroke="#fff1e6" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </P>;
+};
+
+// =====================================================================================
+// props added for ep21 (din, 9 Dec 2026), same style
+// =====================================================================================
+/** a door in its frame; open 0→1 swings the leaf inward (hinge on the left) and lets a red light out (a door to harm) */
+export const Door: React.FC<{x: number; y: number; s: number; o?: number; open?: number; red?: boolean}> = ({x, y, s, o = 1, open = 0, red = true}) => {
+  const p = clamp(open), lw = 104 * Math.max(0.08, 1 - 0.86 * outCubic(p));
+  return <P x={x} y={y} s={s} o={o} glow={0.1}>
+    <defs><radialGradient id="kDoorLight" cx="0.5" cy="0.6" r="0.7"><stop offset="0" stopColor={red ? '#ff8a6e' : GOLDL} /><stop offset="0.6" stopColor={red ? '#b3402f' : '#c99a45'} /><stop offset="1" stopColor={red ? '#5a1c16' : '#6a4a1c'} /></radialGradient></defs>
+    {p > 0 && <path d="M -52 94 L 52 94 L 96 100 L -96 100 Z" fill={red ? RED : GOLDL} opacity={0.35 * p} />}
+    <path d="M -66 96 L -66 -70 C -66 -100 66 -100 66 -70 L 66 96 Z" fill="url(#kWood)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M -52 94 L -52 -62 C -52 -84 52 -84 52 -62 L 52 94 Z" fill={p > 0.02 ? 'url(#kDoorLight)' : '#0c1426'} opacity={1} stroke={OUT} strokeWidth={4} />
+    <g transform={`translate(-52 0)`}>
+      <path d={`M 0 94 L 0 -62 C 0 -84 ${lw * 0.5} -86 ${lw} -62 L ${lw} 94 Z`} fill="url(#kGold)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+      {lw > 30 && <><rect x={lw * 0.16} y={-40} width={lw * 0.68} height={46} rx={4} fill="none" stroke={OUT} strokeWidth={3} opacity={0.6} />
+        <rect x={lw * 0.16} y={24} width={lw * 0.68} height={52} rx={4} fill="none" stroke={OUT} strokeWidth={3} opacity={0.6} />
+        <circle cx={lw * 0.84} cy={14} r={6} fill={OUT} /></>}
+    </g>
+    <path d="M -58 -70 C -50 -90 -20 -96 0 -96" stroke="#fff6dc" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.45} />
+  </P>;
+};
+/** a white flag on a pole (surrender); wave animates the cloth */
+export const Flag: React.FC<{x: number; y: number; s: number; o?: number; t?: number}> = ({x, y, s, o = 1, t = 0}) => {
+  const w = 6 * Math.sin(t * 4);
+  return <P x={x} y={y} s={s} o={o}>
+    <rect x={-50} y={-92} width={12} height={188} rx={5} fill="url(#kWood)" stroke={OUT} strokeWidth={4} />
+    <circle cx={-44} cy={-94} r={9} fill="url(#kGold)" stroke={OUT} strokeWidth={3} />
+    <path d={`M -38 -84 C -6 ${-96 + w} 22 ${-72 - w} 62 ${-84 + w} L 62 ${-14 + w} C 22 ${-2 - w} -6 ${-26 + w} -38 -14 Z`} fill="#f4efe4" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d={`M -28 -70 C -4 ${-80 + w} 18 ${-62 - w} 46 ${-70 + w}`} stroke="#c9c1b0" strokeWidth={4} fill="none" opacity={0.7} />
   </P>;
 };

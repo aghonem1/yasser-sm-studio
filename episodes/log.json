@@ -1325,6 +1325,54 @@
    ],
    "check": "whisper-ar hears سبحان ربي الأعلى (×2) on source and final mix; no verse window; mix -14.0 LUFS, TP -1.0 dB; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; new kit props Chain and Coins; Phone, Star, Rise, Mat, PraiseWaves, hillAt reused)"
+  },
+  {
+   "track": "A",
+   "n": 21,
+   "word": "دِين",
+   "slug": "din",
+   "date": "2026-12-09",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.3 p.28 (Difference Is Not Hostility: 'One of the mistakes that opens the door to extremism is the belief that every person who disagrees with us must be an enemy.'; 'We may disagree with a person without despising him, reject his belief without denying his dignity, and remain firm in our faith without treating his faith as a reason to wrong him.'; 109:6 'For you is your religion, and for me is mine.'; the verse combines clarity of belief with recognition of difference, does not mix all beliefs into one nor command hostility; each maintains his position, final judgement with God), p.28 (Kindness Does Not Weaken Faith: 'a strong belief does not fear good character. Truth does not need injustice to support it.'; 'Kindness is not the surrender of belief ... Mercy is not weakness.'); hook support p.5, p.14, p.70",
+   "verses": [
+    "109:6"
+   ],
+   "backlog_row": 25,
+   "duration_s": 64.5,
+   "short_cut_s": 21.3,
+   "hook": "Not your faith? Not your enemy. Don't hate him.",
+   "hook_onscreen": "NOT YOUR FAITH? / NOT YOUR ENEMY. + دِين; a gold and a slate house with a wall rising between them from frame 1; ban ring on 'enemy'; the wall falls on 'hate' and the houses light; at the callback a bridge is built between them",
+   "hook_type": "real-life question + answer + command",
+   "hook_score": 100.0,
+   "hook_score_start": 77.8,
+   "test": "none new: the Track A command-hook test (ep16–19) is closed and awaiting its verdict (first audit from 9 Dec 11:00 UTC); the queued 'specific person named in the hook' test starts after it. Hook shape chosen by score (question + answer + command, as ep20); no specific person in the viewer's life named; first-3-seconds format unchanged (hook from 0.03 s, Arabic word on frame 1, motion from frame 1, no branding first)",
+   "end_question": "Which is harder for you: staying firm, or staying kind? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b188e432e27f23fa84b58b4",
+    "episode_tt_yt": "6b188e5cfa484849ed1cf49a",
+    "short_tt_yt": "6b188e662e27f23fa84b58c8"
+   },
+   "dm_automation_ids": [
+    "6b188e4f121584d0f900a9fe",
+    "6b188e508dd620bbeaf72a4e"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/what-does-kufr-really-mean/ (The Mirror Ch.1: labels and walls; no Mirror reflection on Ch.3 yet; read via the studio's site mirror, the yasserfares-site repo could not be cloned in this scheduled task)",
+   "scheduled_for": {
+    "episode": "2026-12-09T19:00:00+08:00",
+    "short_cut": "2026-12-09T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-09_the-mirror_one-word-21-din_9x16_v1.mp4 / _cover.jpg (frame at 0.6 s: hook, Arabic word, two houses, the wall rising)",
+    "2026-12-09_the-mirror_one-word-21-din_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 9.6 s: A STRONG BELIEF DOESN'T FEAR GOOD CHARACTER, lantern and heart)"
+   ],
+   "short_cut": "0.00–3.40 s (hook) + 38.35–52.02 s (the hard part: some fear kindness weakens faith; a strong belief doesn't fear good character; truth doesn't need injustice; kindness is not surrender, mercy is not weakness) + end card 60.25–64.47 s; no verse; 40–70 ms audio fades at the cuts",
+   "short_ig": "not posted: Instagram Trial Reels need 1,000+ followers (RUNBOOK 27 Nov) and learnings keeps IG at one Track A reel a day",
+   "voice": "one HeyGen generation (no re-take); split.py PAD adds 0.55 s before 'Here's the hard part.'",
+   "check": "whisper-ar hears دين on the isolated slice. Mix -14.0 LUFS, true peak -1.0 dB (short -14.0 / -1.0); music -240 dB in the verse window 12.77–17.93 s; parakeet transcribes every line of the mix (chunk-boundary splits re-checked on isolated slices) and of the short. QA gate (qa_oneword.mjs 5): PASSED. Review: stills at scene peaks and 1 fps contact sheets of both videos; fixes: the callback bridge appeared only 0.1 s before the page glide (now built as the wall falls, glide +0.15 s later, ask cards after the glide); short middle cut moved to 52.02 s so 'weakness' keeps its final s.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props Door and Flag; Ladder rows take fs; through-line: two houses and the wall between them (ends in a bridge)"
   }
  ]
 }
