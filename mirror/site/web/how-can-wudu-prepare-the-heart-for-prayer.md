@@ -61,7 +61,11 @@ Keep reading
 
 ## More reflections
 
-The Evil I · 8 Dec 2026 ·
+My Prayer · 9 Dec 2026 ·
+### Is al-Fatihah a recitation or a conversation?
+
+Al-Fatihah is not a passage repeated from memory but a conversation, and it opens with the name of the One whose mercy comes first.
+Read the reflection · The Evil I · 8 Dec 2026 ·
 ### Should we destroy the self, or purify it?
 
 The Evil I separates three words we often blur, the self, the ego and desire, and finds that the Qur’an asks us to purify the self, not to destroy it.
@@ -69,10 +73,6 @@ Read the reflection · Hold Firmly · 7 Dec 2026 ·
 ### When does disagreement become division?
 
 Hold Firmly’s third chapter says division begins not when Muslims differ, but when they forget the rank of what they differ over.
-Read the reflection · The Mirror · 6 Dec 2026 ·
-### Why does God let people choose whether to believe?
-
-The Mirror separates holding a belief firmly from claiming to know another person’s heart.
 Read the reflection ·
 
 Watch and follow

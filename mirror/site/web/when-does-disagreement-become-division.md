@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-The Evil I · 8 Dec 2026 ·
+My Prayer · 9 Dec 2026 ·
+### Is al-Fatihah a recitation or a conversation?
+
+Al-Fatihah is not a passage repeated from memory but a conversation, and it opens with the name of the One whose mercy comes first.
+Read the reflection · The Evil I · 8 Dec 2026 ·
 ### Should we destroy the self, or purify it?
 
 The Evil I separates three words we often blur, the self, the ego and desire, and finds that the Qur’an asks us to purify the self, not to destroy it.
@@ -71,10 +75,6 @@ Read the reflection · The Mirror · 6 Dec 2026 ·
 ### Why does God let people choose whether to believe?
 
 The Mirror separates holding a belief firmly from claiming to know another person’s heart.
-Read the reflection · My Prayer · 5 Dec 2026 ·
-### Is prayer separate from the rest of life?
-
-The opening takbir draws a boundary around the prayer, and the first words spoken inside it reach out to the whole of life.
 Read the reflection ·
 
 Watch and follow
