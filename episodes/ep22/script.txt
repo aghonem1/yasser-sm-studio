@@ -1,0 +1,17 @@
+One Word · 22 · جَزَاء (jazā') — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 10 Dec 2026 SGT)
+Sources: The Mirror Ch.3 p.27 "People Are Known Through Their Conduct" ("In everyday life, we deal with people according to their
+actions rather than our assumptions about their final account with God. A neighbour who respects our rights deserves respectful
+treatment. A colleague who is honest deserves recognition for that honesty. A friend who stands beside us in difficulty deserves
+gratitude, whatever his religion may be."; 55:60 in the book's English: "Is the reward for goodness anything but goodness?";
+"Islam does not teach us to receive kindness from people and answer it with coldness because they follow another faith.
+Gratitude and loyalty to goodness are themselves part of good character."); p.29 "Prejudice Creates Walls" for the hard part
+("A prejudiced person may imagine that acknowledging the kindness of a non-Muslim weakens his loyalty to Islam. He therefore
+ignores the person's goodness and searches for faults. Religion then stops being a scale of justice and becomes a lens through
+which only the faults of others can be seen."). 55:60 words 0–4 via quran/verse.py (sources agree).
+No root letters spoken: the book gives none for this word (the backlog's "جيم زاي همزة" was not used).
+Verse window (no music): lines 14–16 ("The Qur'an asks:" + 55:60) until the page glides off.
+End question from the three people the episode names (neighbour, colleague, friend).
+Timeline: split.py DROP removes the recorded "Goodness received. Goodness returned." (spoken words 66–69).
+ASR: whisper-ar hears جزاء on the isolated slice 4.9–5.9 s (a 4.85–5.6 s slice gave جزا: final hamza at the slice edge); no re-take.
+
+[serious] Not Muslim, but kind to you? Don't be cold. One word: جَزَاء. Reward. [thoughtful] We deal with people by their actions, not by guesses about their final account. A neighbour who respects your rights deserves respect. A colleague who is honest deserves recognition. A friend who stands by you in difficulty deserves gratitude. Whatever his religion. The Qur'an asks: "Is the reward for goodness anything but goodness?" Goodness received. Goodness returned. Islam doesn't teach us to answer kindness with coldness because they follow another faith. Gratitude, and loyalty to goodness, are part of good character. [lowering their voice] Here's the hard part. Some imagine that acknowledging a non-Muslim's kindness weakens their loyalty to Islam. So they ignore his goodness, and search for his faults. Then religion stops being a scale of justice. It becomes a lens that sees only faults. [warm] So: not Muslim, but kind to you? Don't be cold. Repay goodness with goodness. Who was kind to you lately: a neighbour, a colleague, or a friend? Tell me below. One Qur'anic word a day. Follow for tomorrow's.

@@ -1437,6 +1437,54 @@
    ],
    "check": "whisper-ar hears the connected reading (رب بغفير لي) on all three readings of the final mix; no verse window; mix -14.0 LUFS, TP -1.0 dB; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; new kit props Blot, Cloth, Cross; Door, Dome, Rain, Cloud, Bubble, Glyph, LoopGlyph, Crown, Shield, Mat reused)"
+  },
+  {
+   "track": "A",
+   "n": 22,
+   "word": "جَزَاء",
+   "slug": "jazaa",
+   "date": "2026-12-10",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.3 p.27 (People Are Known Through Their Conduct: 'In everyday life, we deal with people according to their actions rather than our assumptions about their final account with God. A neighbour who respects our rights deserves respectful treatment. A colleague who is honest deserves recognition for that honesty. A friend who stands beside us in difficulty deserves gratitude, whatever his religion may be.'; 55:60 'Is the reward for goodness anything but goodness?'; 'Islam does not teach us to receive kindness from people and answer it with coldness because they follow another faith. Gratitude and loyalty to goodness are themselves part of good character.'), p.29 (Prejudice Creates Walls: 'A prejudiced person may imagine that acknowledging the kindness of a non-Muslim weakens his loyalty to Islam. He therefore ignores the person's goodness and searches for faults. Religion then stops being a scale of justice and becomes a lens through which only the faults of others can be seen.')",
+   "verses": [
+    "55:60"
+   ],
+   "backlog_row": 26,
+   "duration_s": 68.3,
+   "short_cut_s": 23.4,
+   "hook": "Not Muslim, but kind to you? Don't be cold.",
+   "hook_onscreen": "NOT MUSLIM, BUT KIND? / DON'T BE COLD. + جَزَاء; a gift gliding from a slate house to a gold house from frame 1; frost forms over the gold house on 'Don't', banned on 'cold', melts and the house lights; at the callback the gift is carried back on 'Repay goodness with goodness'",
+   "hook_type": "real-life question + command",
+   "hook_score": 100.0,
+   "hook_score_start": 39.2,
+   "test": "none new: the Track A command-hook test (ep16–19) is closed and awaiting its verdict (first audit from 9 Dec 11:00 UTC; learnings.md still shows the 7 Dec audit at this run); the queued 'specific person named in the hook' test starts after it. Hook shape chosen by score (question + command, as ep20–21); no specific person in the viewer's life named in the hook; first-3-seconds format unchanged (hook from 0.03 s, Arabic word on frame 1, motion from frame 1, no branding first)",
+   "end_question": "Who was kind to you lately: a neighbour, a colleague, or a friend? Tell me below.",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b19ded6d83f2dfdb7f15701",
+    "episode_tt_yt": "6b19deed375a11ed5000a30a",
+    "short_tt_yt": "6b19def9533e8f8ca1899ab7"
+   },
+   "dm_automation_ids": [
+    "6b19dee1c614055ff1389911",
+    "6b19dee220f4a2a102b10f58"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/can-we-judge-another-persons-heart/ (The Mirror Ch.2: Islam rests our dealings with people on what they visibly do; no Mirror reflection on Ch.3 yet; read via the studio's site mirror, the yasserfares-site repo could not be attached in this scheduled task)",
+   "scheduled_for": {
+    "episode": "2026-12-10T19:00:00+08:00",
+    "short_cut": "2026-12-10T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-10_the-mirror_one-word-22-jazaa_9x16_v1.mp4 / _cover.jpg (frame at 0.6 s: hook, Arabic word, two houses, the gift gliding)",
+    "2026-12-10_the-mirror_one-word-22-jazaa_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 9.9 s: WEAKENS THEIR LOYALTY?, the gift with a red arrow to a flickering lantern)"
+   ],
+   "short_cut": "0.00–2.80 s (hook) + 36.90–53.30 s (the hard part: some imagine acknowledging a non-Muslim's kindness weakens their loyalty; they ignore his goodness and search for his faults; religion stops being a scale of justice and becomes a lens that sees only faults) + end card 64.05–68.25 s; no verse; 40–70 ms audio fades at the cuts",
+   "short_ig": "not posted: Instagram Trial Reels need 1,000+ followers (RUNBOOK 27 Nov) and learnings keeps IG at one Track A reel a day",
+   "voice": "one HeyGen generation (no re-take); split.py DROP cuts the recorded paraphrase 'Goodness received. Goodness returned.' (length and book fidelity)",
+   "check": "whisper-ar hears جزاء on the isolated slice 4.9–5.9 s. Mix -14.0 LUFS, true peak -1.0 dB (short -13.9 / -1.3); music -240 dB in the verse window 22.79–27.82 s; parakeet transcribes every line of the mix (chunk-boundary splits 'kindness' and 'Who was' re-checked on isolated slices) and of the short. QA gate (qa_oneword.mjs 5): PASSED. Review: scene-peak stills and 1 fps contact sheets of both videos; fixes: houses/gift enlarged (stage felt empty), gift moved off the slate house (QA overlap), Arabic word fades out before the REPAY headline at the callback, short middle cut extended to 53.30 s so 'faults' keeps its s.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit prop Frost; custom three-row 'who deserves what' list and three-card end question; through-line: a gift between his house and yours (arrives, frost banned, carried back)"
   }
  ]
 }

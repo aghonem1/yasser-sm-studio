@@ -896,3 +896,20 @@ export const Flag: React.FC<{x: number; y: number; s: number; o?: number; t?: nu
     <path d={`M -28 -70 C -4 ${-80 + w} 18 ${-62 - w} 46 ${-70 + w}`} stroke="#c9c1b0" strokeWidth={4} fill="none" opacity={0.7} />
   </P>;
 };
+
+// =====================================================================================
+// props added for ep22 (jazāʾ, 10 Dec 2026), same style
+// =====================================================================================
+/** coldness: a six-armed frost crystal, filled slate gradient with a dark outline and a highlight; spin turns it slowly */
+export const Frost: React.FC<{x: number; y: number; s: number; o?: number; spin?: number}> = ({x, y, s, o = 1, spin = 0}) => {
+  const arm = (a: number) => <g key={a} transform={`rotate(${a})`}>
+    <path d="M -9 -12 L -9 -70 L -22 -84 L -10 -96 L 0 -86 L 10 -96 L 22 -84 L 9 -70 L 9 -12 Z" fill="url(#kSlate)" stroke={OUT} strokeWidth={4.5} strokeLinejoin="round" />
+    <path d="M -8 -44 L -30 -60 L -38 -50 L -10 -30 M 8 -44 L 30 -60 L 38 -50 L 10 -30" fill="url(#kSlate)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -3 -22 L -3 -72" stroke="#f4f8ff" strokeWidth={4} strokeLinecap="round" opacity={0.55} />
+  </g>;
+  return <P x={x} y={y} s={s} o={o} rot={spin}>
+    <circle cx={0} cy={0} r={70} fill="#9fb2d0" opacity={0.12} />
+    {[0, 60, 120, 180, 240, 300].map(arm)}
+    <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="url(#kSlate)" stroke={OUT} strokeWidth={4.5} strokeLinejoin="round" />
+  </P>;
+};

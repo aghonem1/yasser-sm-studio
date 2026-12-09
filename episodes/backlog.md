@@ -33,7 +33,7 @@ Never invent a hadith, a scholarly position or a reference. Anything not in the 
 | 23 | أَجْر | همزة جيم راء | Ch.4 p.38 (Kindness Is Never Lost) | 9:120 | "Kind, and never thanked?" (round-1 best 87.0 "Nobody thanked you. Was your kindness wasted?", ep20/hooks_r1_ajr.txt) | blocked: verse.py SOURCES DISAGREE on 9:120 (8 Dec; word 38 عَدُوّٖ, shadda and open kasratan stored in opposite order after canon(), outside the excerpt words 46–51). Needs Ahmed's decision (manual check, or verse.py re-normalising after its replacements) |
 | 24 | يَحْكُمُ | حاء كاف ميم | Ch.2 p.20–21 (Final Judgement Requires Complete Knowledge) | 22:69 | "Who settles your religious arguments? Not you. God." (hook 37.8→80.8; aired as 20, + p.18 statement of faith vs claim, p.22) | done |
 | 25 | دِين | دال ياء نون | Ch.3 p.27–28 (Difference Is Not Hostility) | 109:6 | "Not your faith? Not your enemy. Don't hate him." (hook 77.8→100; aired as 21, + p.28 Kindness Does Not Weaken Faith) | done |
-| 26 | جَزَاء | جيم زاي همزة | Ch.3 p.27 (People Are Known Through Their Conduct) | 55:60 | "A neighbour was kind. Repay it." | todo |
+| 26 | جَزَاء | (root not spoken: the book gives none) | Ch.3 p.27 (People Are Known Through Their Conduct) | 55:60 | "Not Muslim, but kind to you? Don't be cold." (hook 39.2→100; aired as 22, + p.29 Prejudice Creates Walls) | done |
 | 27 | الخَيْر | خاء ياء راء | Ch.6 p.58–59 (Goodness Knows No Religious Boundary) | 22:77 | "Help first. Don't ask their religion." | todo |
 | 28 | رَسُول | راء سين لام | Ch.1 p.9–10 (The Difference Between Ignorance and Rejection) | 17:15 | "Never heard it clearly? Don't judge." | todo |
 | 29 | العَدْل | عين دال لام | Ch.4 p.35–36 (Beyond Fairness) | 16:90 | "Fair isn't enough. Add kindness." | todo |

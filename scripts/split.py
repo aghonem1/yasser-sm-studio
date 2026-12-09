@@ -3,50 +3,56 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep21 din (the last two lines are the follow line, spoken over the end card)
-    ('Not your faith?', 0, 2),
-    ('Not your enemy.', 3, 5),
-    ("Don't hate him.", 6, 8),
-    ('One word: dīn.', 9, 11),
-    ('Religion.', 12, 12),
-    ('Thinking everyone who disagrees with us', 13, 18),
-    ('must be an enemy?', 19, 22),
-    ("That's a mistake.", 23, 25),
-    ('It opens the door to extremism.', 26, 31),
-    ("The Qur'an says:", 32, 34),
-    ('“For you is your religion,', 35, 39),
-    ('and for me is mine.”', 40, 44),
-    ('Few words.', 45, 46),
-    ('Clear belief, and room for difference.', 47, 52),
-    ("It doesn't mix all beliefs into one.", 53, 59),
-    ("And it doesn't command hostility.", 60, 64),
-    ('Each keeps his position.', 65, 68),
-    ('The final judgement stays with God.', 69, 74),
-    ('So, disagree without despising.', 75, 78),
-    ('Reject his belief,', 79, 81),
-    ('without denying his dignity.', 82, 85),
-    ('Stay firm in your faith,', 86, 90),
-    ('without wronging him.', 91, 93),
+LINES = [   # ep22 jazaa (the last two lines are the follow line, spoken over the end card)
+    ('Not Muslim,', 0, 1),
+    ('but kind to you?', 2, 5),
+    ("Don't be cold.", 6, 8),
+    ('One word: jazā’.', 9, 11),
+    ('Reward.', 12, 12),
+    ('We deal with people by their actions,', 13, 19),
+    ('not by guesses about their final account.', 20, 26),
+    ('A neighbour who respects your rights', 27, 32),
+    ('deserves respect.', 33, 34),
+    ('A colleague who is honest', 35, 39),
+    ('deserves recognition.', 40, 41),
+    ('A friend who stands by you in difficulty', 42, 49),
+    ('deserves gratitude.', 50, 51),
+    ('Whatever his religion.', 52, 54),
+    ("The Qur'an asks:", 55, 57),
+    ('“Is the reward for goodness', 58, 62),
+    ('anything but goodness?”', 63, 65),
+    ("Islam doesn't teach us", 70, 73),
+    ('to answer kindness with coldness', 74, 78),
+    ('because they follow another faith.', 79, 83),
+    ('Gratitude, and loyalty to goodness,', 84, 88),
+    ('are part of good character.', 89, 93),
     ("Here's the hard part.", 94, 97),
-    ('Some fear that kindness will weaken their faith.', 98, 105),
-    ("But a strong belief doesn't fear good character.", 106, 113),
-    ("Truth doesn't need injustice to support it.", 114, 120),
-    ('Kindness is not surrender.', 121, 124),
-    ('Mercy is not weakness.', 125, 128),
-    ('So: not your faith?', 129, 132),
-    ('Not your enemy.', 133, 135),
-    ("Don't hate him.", 136, 138),
-    ('Which is harder for you:', 139, 143),
-    ('staying firm, or staying kind?', 144, 148),
-    ('Tell me below.', 149, 151),
-    ("One Qur'anic word a day.", 152, 156),
-    ("Follow for tomorrow's.", 157, 159),
+    ('Some imagine that acknowledging', 98, 101),
+    ("a non-Muslim's kindness", 102, 105),
+    ('weakens their loyalty to Islam.', 106, 110),
+    ('So they ignore his goodness,', 111, 115),
+    ('and search for his faults.', 116, 120),
+    ('Then religion stops being', 121, 124),
+    ('a scale of justice.', 125, 128),
+    ('It becomes a lens', 129, 132),
+    ('that sees only faults.', 133, 136),
+    ('So: not Muslim,', 137, 139),
+    ('but kind to you?', 140, 143),
+    ("Don't be cold.", 144, 146),
+    ('Repay goodness with goodness.', 147, 150),
+    ('Who was kind to you lately:', 151, 156),
+    ('a neighbour, a colleague, or a friend?', 157, 163),
+    ('Tell me below.', 164, 166),
+    ("One Qur'anic word a day.", 167, 171),
+    ("Follow for tomorrow's.", 172, 174),
 ]
-VOICE_END_LINE = 35   # ep21: the end card starts with the follow line
+VOICE_END_LINE = 39   # ep22: the end card starts with the follow line
 PROMISE = True
-MERGE = {}
-MAXG, KEEP_LONG = 0.3, {1: 0.35, 2: 0.45, 4: 0.4, 7: 0.35, 8: 0.4, 11: 0.45, 13: 0.35, 15: 0.35, 17: 0.45, 20: 0.35, 22: 0.85, 26: 0.35, 27: 0.35, 28: 0.45, 30: 0.35, 31: 0.45, 33: 0.45, 34: 0.4}
-PAD = {23: 0.55}   # ep21: silence inserted before these lines (in the quiet part of the gap), e.g. the beat before the hard part
+MERGE = {"non-Muslim's": 2}
+MAXG, KEEP_LONG = 0.27, {1: 0.27, 2: 0.4, 3: 0.4, 4: 0.35, 6: 0.4, 8: 0.35, 10: 0.35, 12: 0.4, 13: 0.4, 16: 0.45, 19: 0.4, 21: 0.7, 22: 0.4,
+    25: 0.4, 27: 0.4, 29: 0.35, 31: 0.45, 34: 0.35, 35: 0.4, 37: 0.4, 38: 0.4}
+PAD = {}
+DROP = [(65, 70, 0.45)]   # ep22: spoken words 66–69 ('Goodness received. Goodness returned.') cut out: (last kept idx, next kept idx, gap kept)
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8
@@ -81,8 +87,12 @@ def rms_db(t0, t1):
 
 # --- gap trimming: remove audio inside long silences between lines ---
 cuts = []   # (source time, seconds removed)  — removal region ends just before next line onset
+DROPS = globals().get('DROP', [])
+for li, ni, keepg in DROPS:   # cut spoken words between li and ni (exclusive), keeping keepg seconds of the gap
+    cuts.append((SP[li][2] + keepg / 2, SP[ni][1] - keepg / 2))
 for i in range(len(LINES) - 1):
     e = SP[LINES[i][2]][2]; s = SP[LINES[i + 1][1]][1]
+    if any(LINES[i][2] == li and LINES[i + 1][1] == ni for li, ni, _ in DROPS): continue
     g = s - e; mx = KEEP_LONG.get(i, MAXG)
     if g > mx:
         rem = g - mx; a, b = s - 0.08 - rem, s - 0.08
