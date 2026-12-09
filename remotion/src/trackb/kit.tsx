@@ -936,3 +936,35 @@ export const Coins: React.FC<{x: number; n: number; s?: number; o?: number; y?: 
       </g>;})}
   </g>
 );
+
+
+// =====================================================================================
+// B14 props (9 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a dark stain on the road (a sin); x = centre, sits on the ground; p 0→1 spreads it in
+export const Blot: React.FC<{x: number; s?: number; o?: number; p?: number; t?: number}> = ({x, s = 1, o = 1, p = 1, t = 0}) => o <= 0.001 || p <= 0 ? null : (
+  <g transform={`translate(${x} ${GROUND}) scale(${s * outBack(clamp(p))} ${s * outBack(clamp(p))})`} opacity={o}>
+    <path d="M-150 -4 C -160 -30, -110 -46, -70 -40 C -40 -70, 30 -64, 50 -44 C 90 -60, 150 -40, 152 -14 C 170 0, 120 8, 60 6 C 0 10, -80 10, -150 -4 Z" fill={C.dark} />
+    {[[-40, -70, 12], [36, -84, 9], [96, -66, 7]].map(([bx, by, r], i) => <circle key={i} cx={bx} cy={by - 6 * Math.sin(t * 2 + i)} r={r} fill={C.dark} opacity={0.55} />)}
+  </g>
+);
+// a cloth that drops over something and drapes on the ground (covering); x = centre; drop 0→1 lowers it from above; w = width
+export const Cloth: React.FC<{x: number; drop: number; w?: number; h?: number; o?: number; c?: string; ink?: string}> = ({x, drop, w = 380, h = 120, o = 1, c = '#efe3cc', ink = C.ink}) => {
+  if (o <= 0.001 || drop <= 0) return null;
+  const d = outBack(clamp(drop)); const lift = (1 - d) * 520; const hw = w / 2;
+  const sag = 1 - clamp(drop * 1.3 - 0.3) * 0.0;
+  return (
+    <g transform={`translate(${x} ${GROUND - lift})`} opacity={o * clamp(drop * 4)}>
+      <path d={`M${-hw} 0 C ${-hw + 30} ${-h * 0.9 * sag}, ${-hw * 0.4} ${-h * sag}, 0 ${-h * sag} C ${hw * 0.4} ${-h * sag}, ${hw - 30} ${-h * 0.9 * sag}, ${hw} 0 Z`} fill={c} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+      {[-0.45, -0.1, 0.3].map((f, i) => <path key={i} d={`M${f * hw} ${-h * 0.92 * sag} C ${f * hw + 10} ${-h * 0.5}, ${f * hw - 14} ${-h * 0.25}, ${f * hw + 6} -4`} stroke={ink} strokeWidth={4} fill="none" opacity={0.35} strokeLinecap="round" />)}
+      <path d={`M${-hw + 18} -10 L${hw - 18} -10`} stroke={C.acc} strokeWidth={6} strokeLinecap="round" opacity={0.85} />
+    </g>
+  );
+};
+// a bold orange cross drawn over something (x, y = centre); p 0→1 draws the two strokes in turn
+export const Cross: React.FC<{x: number; y: number; r?: number; p: number; o?: number; c?: string}> = ({x, y, r = 80, p, o = 1, c = C.acc}) => o <= 0.001 || p <= 0 ? null : (
+  <g opacity={o} stroke={c} strokeWidth={18} strokeLinecap="round">
+    <line x1={x - r} y1={y - r} x2={x - r + 2 * r * clamp(p * 2)} y2={y - r + 2 * r * clamp(p * 2)} />
+    {p > 0.5 && <line x1={x + r} y1={y - r} x2={x + r - 2 * r * clamp(p * 2 - 1)} y2={y - r + 2 * r * clamp(p * 2 - 1)} />}
+  </g>
+);

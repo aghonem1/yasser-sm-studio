@@ -1,0 +1,25 @@
+Track B · 14 · رَبِّ اغْفِرْ لِي (Rabbi-ghfir li) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 9 Dec 2026 SGT)
+Source: My Prayer, Ch.8 "Between the Two Prostrations: Need for Forgiveness", printed p.46–47 ("You raise your head with the takbir and sit in stillness.
+Among the established words are: Rabbi-ghfir li, Rabbi-ghfir li - My Lord, forgive me; my Lord, forgive me. … it teaches that you never become independent
+of forgiveness, even in the heart of worship. The servant does not say: I have prayed, therefore I am without fault. The servant rises from prostration asking
+forgiveness and then returns to prostration again. Forgiveness is more than the erasure of punishment. It is concealment of sin, protection from its effects and
+the opening of a door towards repair. … Do not say: I did this only moments ago. … the servant does not outgrow another return. The posture repeats, but
+presence can always be renewed.")
+All paraphrase of the section; no quote longer than a phrase. Not used: "other authentic forms" (mercy, guidance, wellbeing, provision) and the note on praying for
+parents and the believers in sujud and before the salam (one idea per reel). No hadith, no Qur'an: no verse window. Phrase Arabic from trackb/phrases.json "jalsa" only.
+Arabic check (whisper-ar): src.wav first two readings heard as "رب بغفير لي" (the connected reading rabbighfir-li, hamzat al-wasl dropped), the callback as
+"رب اغفر لي"; on the final mix all three are heard alike ("رب بغفير لي"). Not a wrong word: kept. One single-phrase re-take was generated (url_retake.txt,
+language ar, speed 0.85) and was worse in ASR ("رب دخفر لي"); NOT used.
+Hooks: round 1 best 80.0 ("You never outgrow forgiveness. Not even in the middle of your prayer."), round 2 100.0 → chosen:
+  "Never outgrow forgiveness. Not even between your two sujuds." (100.0). Hook type: viewer-directed command. No new test (B08–B11 question test awaits its verdict).
+beats.py: beat 2 (rise, sit, the phrase twice) runs 5.1 s, carried by picture changes inside it (sujud → sit, push-in, the phrase dropping in, then pulsing word
+  by word on the repeat); "nothing concrete" flags = the end lines; the callback repeats "outgrow" from the hook (loop).
+ASR (en, parakeet) on the final mix: every English line. Mix −14.0 LUFS, true peak −1.0 dBFS. Duration 51.6 s (115 spoken words).
+DM reflection: where-does-repentance-begin (The Evil I). No approved My Prayer reflection speaks of forgiveness; this one is the closest topic (the one who
+  defends himself vs. the one who returns), so it was chosen over an off-topic same-book reflection.
+Zernio: IG+FB 6b18ef318ca999d6464bd9f3 (trackb-b14), TikTok+YouTube 6b18ef448ca999d6464bda68 (trackb-b14-tt-yt), both 9 Dec 23:15 SGT.
+Comment-to-DM: IG 6b18ef4d9a23ded9746d0548, FB 6b18ef4ef78942dfca5b993b (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
+Captions: humanize → detect PASS ig 73.6, fb 73.9, tt 76.8, yt 76.1 (round 2, after adding the chapter name); first comment = the question (62.0 REVIEW, one short
+  line, as B07–B13) → caption.py: PASS except the runbook-required items (IG two asks READ + link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[serious] Never outgrow forgiveness. Not even between your two sujuds. [thoughtful] You rise from sujud, sit still, and say: رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي. My Lord, forgive me. [serious] You don't say: I've prayed, so I'm without fault. [warm] You ask, then go back down to sujud. [thoughtful] Forgiveness is more than erasing punishment: it covers the sin, protects you from its effects, and opens a door to repair. [warm] Next prayer, don't think: I did this a moment ago. The posture repeats. Your presence can be new. [sincere] رَبِّ اغْفِرْ لِي: you never outgrow another return. [curious] Which do you need most: cover, protection, or repair? One word below. One phrase from your prayer, every day. Follow for the next one.

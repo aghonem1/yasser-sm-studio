@@ -1404,6 +1404,39 @@
     "2026-12-09_the-list-06_cover.jpg"
    ],
    "note": "Backlog L06 (The Mirror theme; previous list L05 My Prayer). 8 items from 49:6-13 (title changed from '...in 13 verses' to the 8 verses actually used). Arabic runs 49:6, 49:9, 49:10, 49:11, 49:12, 49:13 identical in both verse.py sources and through display.py; headwords and frame-1 words from the same runs; zoomed crops checked (open tanween, iqlab mim, maddah). English: 49:6, 49:11, 49:12 Saheeh International verbatim (with its brackets); Hold Firmly p.53 (on 49:10) and The Mirror pp.59, 80, 24 verbatim, checked by script (p.24 is the book's own comment on 49:13; p.59 and p.80 shown beside a verse that shares their theme). DM lists the islah, qist and ta'aruf reels + buttons Free reflections and The Mirror, 380 chars; keywords JUST/CHECK/NAME left out (too common in ordinary comments). Loudness -14.9 LUFS integrated, peak -1.4 dBFS. Captions: IG 88.5 READY, FB 87.9 (only the required link flagged), TT 77.5 READY, YT 82.4, first comment 82.6. New symbols: magnifier, bubble, tag, cloud, chair (faces away from the voices: 'behind their back')."
+  },
+  {
+   "track": "B",
+   "id": "b14",
+   "n": 14,
+   "word": "رَبِّ اغْفِرْ لِي",
+   "slug": "rabbi-ghfir-li",
+   "date": "2026-12-09",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.8 'Between the Two Prostrations: Need for Forgiveness', p.46–47",
+   "verses": [],
+   "duration_s": 51.6,
+   "hook": "Never outgrow forgiveness. Not even between your two sujuds.",
+   "hook_type": "viewer-directed command",
+   "hook_score": 100.0,
+   "hook_score_start": 80.0,
+   "test": "none new: the B08–B11 real-life-question hook test is closed and awaiting its audit verdict; hook shape chosen by score; music ambient-v2 (B default); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which do you need most: cover, protection, or repair? One word below.",
+   "zernio_post_id": "6b18ef318ca999d6464bd9f3",
+   "zernio_post_id_tt_yt": "6b18ef448ca999d6464bda68",
+   "dm_automation_ids": [
+    "6b18ef4d9a23ded9746d0548",
+    "6b18ef4ef78942dfca5b993b"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/where-does-repentance-begin/",
+   "scheduled_for": "2026-12-09T23:15+08:00",
+   "files": [
+    "2026-12-09_my-prayer_phrase-14-rabbi-ghfir-li_9x16_v1.mp4",
+    "2026-12-09_my-prayer_phrase-14-rabbi-ghfir-li_9x16_v1_cover.jpg"
+   ],
+   "check": "whisper-ar hears the connected reading (رب بغفير لي) on all three readings of the final mix; no verse window; mix -14.0 LUFS, TP -1.0 dB; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; new kit props Blot, Cloth, Cross; Door, Dome, Rain, Cloud, Bubble, Glyph, LoopGlyph, Crown, Shield, Mat reused)"
   }
  ]
 }
