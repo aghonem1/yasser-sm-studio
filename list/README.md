@@ -84,7 +84,7 @@ fawazahmed0/quran-api edition `eng-ummmuhammad` on raw.githubusercontent.com), a
 | L03 | 6 du'as of the prophets for forgiveness | The Evil I theme; Qur'an + Saheeh (check speakers in context) | done (30 Nov 2026) |
 | L04 | Verses that say Muslims are one Ummah | Hold Firmly theme; Qur'an + the book's own lines | done (4 Dec 2026; 21:92 and 23:52 fail the two-source check, not used) |
 | L05 | Your whole prayer, line by line (takbir to salam) | My Prayer; trackb/phrases.json; Al-Fatihah via verse.py | done (7 Dec 2026) |
-| L06 | 8 manners Surah al-Hujurat teaches in 13 verses | The Mirror theme; Qur'an 49 via verse.py + Saheeh | todo |
+| L06 | 8 manners Surah al-Hujurat teaches (49:6–13) | The Mirror theme; Qur'an 49 via verse.py + Saheeh | done (9 Dec 2026) |
 | L07 | What the Qur'an calls a marriage (the verses on spouses) | Marital Repair theme; Qur'an only, careful tone | todo |
 | L08 | The words of the adhan, and what each one asks of you | My Prayer Ch.1; phrases.json (verify every phrase) | todo |
 | L09 | 7 verses The Mirror uses about people who differ from you | The Mirror; verse.py | todo |

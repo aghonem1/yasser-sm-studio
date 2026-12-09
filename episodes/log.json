@@ -1373,6 +1373,37 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props Door and Flag; Ladder rows take fs; through-line: two houses and the wall between them (ends in a bridge)"
+  },
+  {
+   "track": "list",
+   "id": "l06",
+   "date": "2026-12-09",
+   "status": "scheduled",
+   "scheduled_for": "2026-12-09T20:00:00+08:00",
+   "duration_s": 75.0,
+   "title": "8 manners from Surah al-Hujurat",
+   "theme": "the-mirror",
+   "items": [
+    "verify 49:6",
+    "peace 49:10",
+    "justice 49:9",
+    "mocking 49:11",
+    "names 49:11",
+    "suspicion 49:12",
+    "backbiting 49:12",
+    "know 49:13"
+   ],
+   "zernio_post_id": "6b18a596d00bc587081c1dba",
+   "zernio_post_id_tt_yt": "6b18a5a0d00bc587081c1ded",
+   "dm_automation_ids": [
+    "6b18a5bc6832a1cbb829fb4f",
+    "6b18a5bdd6aa74069742e708"
+   ],
+   "files": [
+    "2026-12-09_the-list-06_9x16_v1.mp4",
+    "2026-12-09_the-list-06_cover.jpg"
+   ],
+   "note": "Backlog L06 (The Mirror theme; previous list L05 My Prayer). 8 items from 49:6-13 (title changed from '...in 13 verses' to the 8 verses actually used). Arabic runs 49:6, 49:9, 49:10, 49:11, 49:12, 49:13 identical in both verse.py sources and through display.py; headwords and frame-1 words from the same runs; zoomed crops checked (open tanween, iqlab mim, maddah). English: 49:6, 49:11, 49:12 Saheeh International verbatim (with its brackets); Hold Firmly p.53 (on 49:10) and The Mirror pp.59, 80, 24 verbatim, checked by script (p.24 is the book's own comment on 49:13; p.59 and p.80 shown beside a verse that shares their theme). DM lists the islah, qist and ta'aruf reels + buttons Free reflections and The Mirror, 380 chars; keywords JUST/CHECK/NAME left out (too common in ordinary comments). Loudness -14.9 LUFS integrated, peak -1.4 dBFS. Captions: IG 88.5 READY, FB 87.9 (only the required link flagged), TT 77.5 READY, YT 82.4, first comment 82.6. New symbols: magnifier, bubble, tag, cloud, chair (faces away from the voices: 'behind their back')."
   }
  ]
 }
