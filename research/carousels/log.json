@@ -330,5 +330,29 @@
   "source": "mirror",
   "reflection_published": "2026-12-08",
   "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic; TikTok title = the hook, description = full caption); firstComment on IG/FB (the reflection's 'To sit with' question). Direct curl PUT uploads (all 200). Quote slide = the reflection's English of al-Fajr 27-28. Hook score carries hookscore's capitalised-word SPECIFICITY quirk (see hooks.md). No slideshow reel: the test closed 3 Dec (research/learnings.md)."
+ },
+ {
+  "date": "2026-12-09",
+  "slug": "is-al-fatihah-a-recitation-or-a-conversation",
+  "book": "My Prayer",
+  "slides": 10,
+  "reel_slides": null,
+  "reel_duration_s": null,
+  "cover_hook": "Reciting al-Fatihah? You're not just repeating.",
+  "hook_score_before": 50.0,
+  "hook_score_after": 84.4,
+  "zernio_post_ids": {
+   "carousel": "6b18bb455eedb89dffea9190",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-09T12:30:00+08:00",
+   "slideshow_reel": null,
+   "slideshow_youtube": null
+  },
+  "source": "mirror",
+  "reflection_published": "2026-12-09",
+  "note": "Scheduled run. Today's entry appeared after an on-demand mirror-site run at 10:18 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic; TikTok title = the hook, description = full caption); firstComment on IG/FB (the reflection's 'To sit with' question). Direct curl PUT uploads (all 200). Quote slide = the reflection's own quoted line from My Prayer Ch. 5. Cover uses a non-breaking hyphen in al-Fatihah to stop a line break. No slideshow reel: the test closed 3 Dec (research/learnings.md)."
  }
 ]
