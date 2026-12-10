@@ -34,14 +34,14 @@ Never invent a hadith, a scholarly position or a reference. Anything not in the 
 | 24 | يَحْكُمُ | حاء كاف ميم | Ch.2 p.20–21 (Final Judgement Requires Complete Knowledge) | 22:69 | "Who settles your religious arguments? Not you. God." (hook 37.8→80.8; aired as 20, + p.18 statement of faith vs claim, p.22) | done |
 | 25 | دِين | دال ياء نون | Ch.3 p.27–28 (Difference Is Not Hostility) | 109:6 | "Not your faith? Not your enemy. Don't hate him." (hook 77.8→100; aired as 21, + p.28 Kindness Does Not Weaken Faith) | done |
 | 26 | جَزَاء | (root not spoken: the book gives none) | Ch.3 p.27 (People Are Known Through Their Conduct) | 55:60 | "Not Muslim, but kind to you? Don't be cold." (hook 39.2→100; aired as 22, + p.29 Prejudice Creates Walls) | done |
-| 27 | الخَيْر | خاء ياء راء | Ch.6 p.58–59 (Goodness Knows No Religious Boundary) | 22:77 | "Help first. Don't ask their religion." | todo |
-| 28 | رَسُول | راء سين لام | Ch.1 p.9–10 (The Difference Between Ignorance and Rejection) | 17:15 | "Never heard it clearly? Don't judge." | todo |
-| 29 | العَدْل | عين دال لام | Ch.4 p.35–36 (Beyond Fairness) | 16:90 | "Fair isn't enough. Add kindness." | todo |
-| 30 | كَرَّمْنَا | كاف راء ميم | Ch.3 p.26 (Human Dignity Comes Before Our Labels) | 17:70 (words 0–3) | "Disagree with him. Still honour him." | todo |
-| 31 | أَعْلَمُ | عين لام ميم | Ch.2 p.21 (Final Judgement Requires Complete Knowledge) | 16:125 (words 11–21) | "Sure they've strayed? God knows best." | todo |
-| 32 | المُحْسِنِين | حاء سين نون | Ch.4 p.34 (Islam Is Seen Through Kindness: one cruel word may place a wall) | 2:195 (words 10–13) | "One cruel word builds a wall." | todo |
-| 33 | إِيَابَهُم | همزة ياء باء | Ch.1 p.14 (The Central Meaning); Ch.2 p.24 (The Central Message) | 88:25–26 | "Their final account isn't yours." | todo |
-| 34 | المُفْسِد | فاء سين دال | Ch.6 p.55 (Righteousness and Corruption: the tongue, the mind, a relationship corrupted) | 2:220 | "Your tongue: repair or ruin?" | todo |
+| 27 | الخَيْر | خاء ياء راء | Ch.6 p.58–59 (Goodness Knows No Religious Boundary) | 22:77 | "The Mirror compares a righteous person to one thing: rain." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
+| 28 | رَسُول | راء سين لام | Ch.1 p.9–10 (The Difference Between Ignorance and Rejection) | 17:15 | "Before God holds anyone to account, the Qur'an says He does one thing first." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
+| 29 | العَدْل | عين دال لام | Ch.4 p.35–36 (Beyond Fairness) | 16:90 | "Someone greets you. Returning it is justice. The Qur'an commands a second thing." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
+| 30 | كَرَّمْنَا | كاف راء ميم | Ch.3 p.26 (Human Dignity Comes Before Our Labels) | 17:70 (words 0–3) | "God says He honoured someone. The verse names no race, no nation, no religion." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
+| 31 | أَعْلَمُ | عين لام ميم | Ch.2 p.21 (Final Judgement Requires Complete Knowledge) | 16:125 (words 11–21) | "A judge needs the facts, both sides and the evidence. Judging a heart needs more." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
+| 32 | المُحْسِنِين | حاء سين نون | Ch.4 p.34 (Islam Is Seen Through Kindness: one cruel word may place a wall) | 2:195 (words 10–13) | "Many people will never read the Qur'an. The Mirror says they read something else." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
+| 33 | إِيَابَهُم | همزة ياء باء | Ch.1 p.14 (The Central Meaning); Ch.2 p.24 (The Central Message) | 88:25–26 | "The Mirror closes two chapters with the same two verses." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
+| 34 | المُفْسِد | فاء سين دال | Ch.6 p.55 (Righteousness and Corruption: the tongue, the mind, a relationship corrupted) | 2:220 | "Water is corrupted when it can no longer be used safely. The Mirror says a tongue can be too." (spoken opening, growth sprint 10 Dec; on-screen head stays ≤5 words) | todo |
 
 Hadith-based ideas (only with the book's exact wording and source line, Arabic from the book page image, and Yasser's check):
 - "His character was the Qur'an" — Sahih Muslim (book p.76)

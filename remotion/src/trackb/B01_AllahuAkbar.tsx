@@ -247,7 +247,7 @@ export const B01: React.FC = () => {
       {qO > 0 && <div style={{position: 'absolute', left: qx - 100, top: qy - 160, width: 200, textAlign: 'center', fontFamily: FT.enB, fontSize: 230 * cam.z, color: C.acc, opacity: qO,
         transform: `scale(${qS}) rotate(${10 * Math.sin(t * 3)}deg)`, transformOrigin: '50% 80%'}}>?</div>}
 
-      <SeriesLabel text="MY PRAYER · 01" o={1 - endO * 0.6} c={night > 0.5 ? '#8e98ad' : C.mute} />
+      {/* growth sprint 10 Dec 2026: no series label inside the reel */}
       <Captions t={t} L={L} ar={AR} keyEn={KEY_EN} keyAr={KEY_AR} o={1 - loopIn} size={50} top={300} ink={m.cap} inkAr={m.capAr} />
       {loopIn > 0 && <Captions t={t} L={L} ar={AR} keyEn={KEY_EN} keyAr={KEY_AR} force={0} o={loopIn} size={50} top={300} ink={m.cap} inkAr={m.capAr} />}
       {endO > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 1488, textAlign: 'center', fontFamily: FT.enM, fontSize: 30, letterSpacing: 2, color: m.ink, opacity: endO * 0.75}}>

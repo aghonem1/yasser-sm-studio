@@ -125,7 +125,9 @@ export const Background: React.FC<{t: number; dim?: number}> = ({t, dim = 0}) =>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 48%, rgba(7,12,23,0) 52%, rgba(4,7,14,.78) 100%)'}} />
   </AbsoluteFill>
 );
-export const Chrome: React.FC<{n: number; t: number; vend: number; bar?: boolean}> = ({n, t, vend, bar = true}) => (
+// Growth sprint 10 Dec 2026: no name header, series line or progress bar inside the reel (the study: 34 of 46 of our reels opened on a
+// brand label, 1 of 24 winners and 0 of 8 controls do). The brand stays on the end card only (EndCard passes brand).
+export const Chrome: React.FC<{n: number; t: number; vend: number; bar?: boolean; brand?: boolean}> = ({n, t, vend, bar = true, brand = false}) => !brand ? null : (
   <AbsoluteFill>
     <div style={{position: 'absolute', top: 236, width: W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24}}>
       <div style={{width: 170, height: 1.5, background: `linear-gradient(90deg, ${GOLD}00, ${GOLD})`}} />
@@ -172,7 +174,7 @@ export const EndCard: React.FC<{t: number; vend: number; followAt: number; n: nu
   return (
     <AbsoluteFill style={{opacity: a}}>
       <Background t={t} />
-      <Chrome n={n} t={t} vend={vend} bar={false} />
+      <Chrome n={n} t={t} vend={vend} bar={false} brand />
       <div style={{position: 'absolute', left: CX - 420, top: 340, width: 840, height: 840, borderRadius: '50%', opacity: q, background: 'radial-gradient(circle, rgba(241,208,138,.22) 0%, rgba(241,208,138,0) 62%)'}} />
       <Img src={staticFile('img/the-mirror.jpg')} style={{position: 'absolute', height: 580, left: '50%', top: 380, borderRadius: 4,
         transform: `translateX(-50%) translateY(${(1 - q) * 30}px)`, opacity: q, boxShadow: '0 30px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(241,208,138,.35)'}} />

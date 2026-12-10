@@ -166,6 +166,8 @@ export const List: React.FC<{spec: any}> = ({spec}) => {
   const qi = Math.floor((t - INTRO) / ITEM); const inI = t >= INTRO && qi < N; const lt = t - INTRO - qi * ITEM;
   const outroT = t - (INTRO + N * ITEM);
   const introO = t < INTRO ? 1 - k(t, INTRO - 0.25, 0.25) : loopIn;
+  // growth sprint 10 Dec 2026: frame 0 is blank paper; the promise builds in (kicker+number 0.1 s, sub 0.7 s, Arabic 1.2 s, save line 1.8 s)
+  const en = (s0: number): React.CSSProperties => {const p = t < INTRO ? k(t, s0, 0.35) : 1; return {opacity: p, transform: `translateY(${(1 - p) * 28}px)`};};
 
   return (
     <AbsoluteFill style={{background: '#f4ecdf'}}>
@@ -175,21 +177,21 @@ export const List: React.FC<{spec: any}> = ({spec}) => {
       <div style={{position: 'absolute', top: 176, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop6', fontSize: 26, letterSpacing: 6, color: C.mute,
         opacity: inI ? 1 : 0}}>{spec.header}</div>
 
-      {/* ---------- intro: frame 1 is the whole promise ---------- */}
+      {/* ---------- intro: builds in from blank paper (growth sprint, 10 Dec 2026) ---------- */}
       {introO > 0 && <div style={{position: 'absolute', inset: 0, opacity: introO}}>
-        <div style={{position: 'absolute', top: 380, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 40, letterSpacing: 8, color: C.acc}}>{spec.hook.kicker}</div>
-        <div style={{position: 'absolute', top: 470, left: 70, right: 70, textAlign: 'center', fontFamily: 'LPop7', fontSize: 150, lineHeight: 1.0, color: C.ink, letterSpacing: -3}}>
+        <div style={{position: 'absolute', top: 380, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 40, letterSpacing: 8, color: C.acc, ...en(0.1)}}>{spec.hook.kicker}</div>
+        <div style={{position: 'absolute', top: 470, left: 70, right: 70, textAlign: 'center', fontFamily: 'LPop7', fontSize: 150, lineHeight: 1.0, color: C.ink, letterSpacing: -3, ...en(0.25)}}>
           {spec.hook.big}</div>
-        <div style={{position: 'absolute', top: 800, left: 80, right: 80, textAlign: 'center', fontFamily: 'LCorm', fontSize: 78, lineHeight: 1.1, color: C.ink2}}>{spec.hook.sub}</div>
-        <div style={{position: 'absolute', top: 1010, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22}}>
+        <div style={{position: 'absolute', top: 800, left: 80, right: 80, textAlign: 'center', fontFamily: 'LCorm', fontSize: 78, lineHeight: 1.1, color: C.ink2, ...en(0.7)}}>{spec.hook.sub}</div>
+        <div style={{position: 'absolute', top: 1010, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, ...en(1.2)}}>
           {I.map((it, i) => <div key={i} dir="rtl" lang="ar" style={{fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri', fontSize: 50, color: i % 2 ? C.ink : C.acc,
             opacity: 0.35 + 0.65 * clamp(Math.sin(t * 2.2 - i * 0.5) * 0.5 + 0.5)}}>{it.ar_intro || it.ar}</div>).slice(0, Math.ceil(N / 2))}
         </div>
-        <div style={{position: 'absolute', top: 1095, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22}}>
+        <div style={{position: 'absolute', top: 1095, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, ...en(1.3)}}>
           {I.map((it, i) => <div key={i} dir="rtl" lang="ar" style={{fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri', fontSize: 50, color: i % 2 ? C.ink : C.acc,
             opacity: 0.35 + 0.65 * clamp(Math.sin(t * 2.2 - i * 0.5) * 0.5 + 0.5)}}>{it.ar_intro || it.ar}</div>).slice(Math.ceil(N / 2))}
         </div>
-        <div style={{position: 'absolute', top: 1235, left: 0, right: 0, textAlign: 'center', fontFamily: 'LHand', fontSize: 54, color: C.teal, transform: 'rotate(-2deg)'}}>{spec.hook.save}</div>
+        <div style={{position: 'absolute', top: 1235, left: 0, right: 0, textAlign: 'center', fontFamily: 'LHand', fontSize: 54, color: C.teal, transform: `rotate(-2deg) translateY(${(1 - (t < INTRO ? k(t, 1.8, 0.35) : 1)) * 28}px)`, opacity: t < INTRO ? k(t, 1.8, 0.35) : 1}}>{spec.hook.save}</div>
       </div>}
 
       {/* ---------- one card per item ---------- */}

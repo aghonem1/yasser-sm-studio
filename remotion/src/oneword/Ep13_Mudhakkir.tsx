@@ -12,7 +12,7 @@ import {
 // =====================================================================================
 // One Word · 13 · mudhakkir — v2 on the One Word kit (1 Dec 2026). Same voice, timeline and mix as v1.
 // STORYBOARD (slot → line → picture → what it says). Each slot is one page; pages glide sideways at the slot boundaries.
-//  0 HOOK      0 Control their faith?        CONTROL / THEIR FAITH? + مُذَكِّر on frame 1; a rope already flying at a cool light (THEM)
+//  0 HOOK      0 Control their faith?        frame 0 = the rope already flying at a cool light (THEM), no text; CONTROL / THEIR FAITH? types in with the voice from 0.1 s; مُذَكِّر at 1.0 s
 //              1 Not your job.               CONTROL struck (measured); the rope turns red
 //              2 You only remind.            the rope drops; ONLY REMIND; a signpost springs up, its arm pointing to a lit lantern
 //  1 WORD      3 One word: mudhakkir.        ONE WORD; the Arabic word large; "mudhakkir · one who reminds"
@@ -56,9 +56,9 @@ const SlotHook: React.FC<{t: number}> = ({t}) => {
   const sign = pop(t, ST[2] + 0.1);
   reg('lantern', 'lantern', 'stage', 830, 750, 970, 900, clamp(sign * 2));
   return <AbsoluteFill>
-    <Head t={t} id="h0" lines={[{text: 'CONTROL', big: true, strike: tNot + 0.02}, {text: 'THEIR FAITH?'}]} tin={-1} tout={ST[2] - 0.05} />
+    <Head t={t} id="h0" lines={[{text: 'CONTROL', big: true, strike: tNot + 0.02}, {text: 'THEIR FAITH?'}]} tin={0.1} tout={ST[2] - 0.05} />
     <Head t={t} id="h1" lines={[{text: 'ONLY REMIND', big: true}]} tin={ST[2] + 0.18} />
-    <ArabicWord word={WORD} y={622} size={80} />
+    <ArabicWord word={WORD} y={622} size={80} o={k(t, 1.0, 0.35)} />
     <Orb x={THEM.x} y={THEM.y} r={24} warm={false} id="them" />
     <Tag x={THEM.x} y={THEM.y + 62} o={1} text="THEM" c={SLATE} group="them" />
     <Rope x1={THEM.x} y1={THEM.y} p={0.62 + 0.38 * k(t, 0, 0.9)} t={t} red={red} o={1 - fall} fall={fall} />

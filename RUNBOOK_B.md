@@ -18,7 +18,7 @@ Our own numbers (research/learnings.md): 65–75% of Instagram viewers leave in 
 - No faces, no realistic people, no prophets. The stick figure is a faceless everyman (a black line figure with a plain round head). Other people are the same kind of figure in teal.
 
 ## Script (40–50 s, ~110–125 spoken words)
-- **Hook (0.0–3 s):** say the phrase and correct or sharpen what the viewer assumes it means, aimed at "you": B01 "Allahu Akbar is not only 'Allah is great.' You've been saying 'greater.'" Other shapes that fit: a question that the phrase itself raises ("Greater than what?"), a scenario from the viewer's day. Never a fake personal confession in Yasser's voice ("I've been saying it my whole life…") that he did not write. 5 options → `tools/ig/hookscore.py` → rewrite best two → up to 3 rounds; target ≥ 80 (RUNBOOK §2a).
+- **Hook (0.0–3 s), growth sprint 10 Dec 2026 (research/learnings.md "GROWTH SPRINT" rules 2–3 override the rest of this line):** open on the subject (a small story, what the book says the phrase does, or the moment in prayer), not a question or correction aimed at "you"; hookscore.py no longer picks the hook. Earlier rule, kept for history: say the phrase and correct or sharpen what the viewer assumes it means, aimed at "you": B01 "Allahu Akbar is not only 'Allah is great.' You've been saying 'greater.'" Other shapes that fit: a question that the phrase itself raises ("Greater than what?"), a scenario from the viewer's day. Never a fake personal confession in Yasser's voice ("I've been saying it my whole life…") that he did not write. 5 options → `tools/ig/hookscore.py` → rewrite best two → up to 3 rounds; target ≥ 80 (RUNBOOK §2a).
 - **Body:** concrete, daily-life pictures of what the book says (fear, a phone, someone's opinion, success, a sin), one per line, 3–6 words of picture per line.
 - **Turn:** what to do with it in your next prayer (the book's own advice).
 - **Callback:** the phrase again, now meaning more (B01: "Allahu Akbar. Greater than this thought too.").
@@ -47,8 +47,8 @@ Reference reel studied frame by frame (@osama_alsadeq_, the 3.3M "astaghfirullah
 
 ## Design rules (the kit enforces most of them)
 - 1080×1920, 30 fps. Paper `#f4ecdf`, ink `#25221f`, one accent orange `#d8692d` (key words, the phrase), teal `#3f7b8c` for other people. Poppins (English), Cairo (Arabic); OFL licences in `remotion/public/fonts/trackb/`.
-- Zones (screen): series label `MY PRAYER · NN` at 178 · captions 300–580 · story 600–1440 · ground line at 1440 when the camera is at rest · bottom quarter stays empty (platform UI).
-- **Frame 1** = the hook caption fully visible + the figure in the phrase's posture + the phrase in Arabic, large. Spoken hook from 0.0 s; first motion within 1 s.
+- Zones (screen): no series label inside the reel (growth sprint, 10 Dec 2026) · captions 300–580 · story 600–1440 · ground line at 1440 when the camera is at rest · bottom quarter stays empty (platform UI).
+- **Frame 0** (growth sprint, 10 Dec 2026) = the figure already moving (first motion by 0.3 s) and the hook caption line; no series label; the phrase in Arabic, large, enters with the spoken phrase, not on frame 0. Spoken hook from 0.0 s.
 - English appears word by word as spoken; its Arabic line fades in under it; one or two key words per line in orange in both languages.
 - One idea on screen at a time; something changes every 2–3 s; a "thing" grows or shrinks to show weight; the figure's pose carries the feeling (cower, pulled, small, reach, kneel, hug, takbir, folded).
 - End on the frame-1 picture (the last half second returns to it) so the loop is seamless.

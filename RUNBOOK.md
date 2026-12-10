@@ -46,6 +46,8 @@ It trims long inter-line gaps (with 6 ms fades), writes voice_raw.wav and timeli
 Copy timeline.json to `remotion/src/episodes/timeline_epNN.json`.
 
 ## 5. Animation — pictures that EXPLAIN (Ahmed, 22 Nov), built ONLY on the One Word kit (Ahmed, 1 Dec 2026)
+**Growth sprint (10 Dec 2026):** `research/learnings.md` "GROWTH SPRINT" overrides this section where they differ: no name header, series line or progress bar inside the reel (the kit's `Chrome` now renders only on the end card), frame 0 is the picture without text, the hook types in with the voice, the Arabic word follows at about 1.0 s, and hooks open on the subject.
+
 **Style lock (1 Dec 2026).** Ahmed: Track B and The List looked clean and smooth; Track A looked "broken, overlapped elements,
 crossing not aligned over the element, made by an amateur". Cause: every Track A episode was an ~800-line one-off file with
 hand-placed pixels, thin stock icons mixed with custom drawings and a dozen fade timings. From ep13 v2 every Track A episode is

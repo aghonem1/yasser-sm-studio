@@ -8,6 +8,8 @@ the end card asks viewers to comment one item, and every comment says what to ma
 It sits outside the daily Track A vs Track B comparison (log it with `track: "list"`).
 
 ## Style lock (Ahmed, 27 Nov 2026: "I love the style, make sure it's locked for all future videos")
+
+**Growth sprint (10 Dec 2026, overrides where it differs):** the intro now builds in from blank paper (kicker and number at 0.1–0.25 s, sub 0.7 s, Arabic 1.2 s, save line 1.8 s; done in `List.tsx`); pick complete sets a viewer wants to know (the prophets' du'as, the lines of prayer), not themes; hooks open on the promise, never on a question to "you". See `research/learnings.md` "GROWTH SPRINT".
 Every List reel uses `remotion/src/list/List.tsx` exactly as it looks in L01/L02. Do not change: the cream paper
 (`public/list/paper.jpg`) and the faint orange margin line; the palette (ink #25221f, orange #d8692d, teal #3f7b8c, mute #8f8271);
 the fonts (Poppins 500/600/700, Amiri Bold headwords, Amiri Quran for Qur'anic text, Cormorant Garamond Italic quotes,
