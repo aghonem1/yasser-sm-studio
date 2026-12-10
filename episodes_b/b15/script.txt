@@ -1,0 +1,22 @@
+Track B · 15 · التَّحِيَّاتُ لِلَّهِ (At-tahiyyatu lillah) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 10 Dec 2026 SGT)
+Source: My Prayer, Ch.10 "The Tashahhud - All Greetings Belong to Allah, and the Covenant Is Renewed", printed p.49–51 ("After the second rak'ah, you
+sit for the tashahhud. … 'All greetings, prayers and pure words belong to Allah. …' The tashahhud begins with honouring and magnifying Allah. … Then you
+send peace upon the Prophet (peace and blessings be upon him), through whom the message reached you … Then you say: 'Peace be upon us and upon the
+righteous servants of Allah.' The prayer does not close you in upon yourself. Your salam reaches every righteous servant in the heavens and the earth.
+The prayer in which you were alone with your Lord reconnects you to the community of His servants. … Do not hurry through these final moments of
+intimate speech. They are a place of supplication, and how quickly the world will return with its noise.")
+One short quote (the book's English of the opening line); everything else is paraphrase of the section. Not used: the two testimonies, "servant before
+Messenger", the Abrahamic prayer. Phrase Arabic from trackb/phrases.json "tahiyyat" only (opening words); the rest of the tashahhud is never shown in
+Arabic (hadith wording, not in phrases.json): the Arabic caption lines paraphrase the English lines. No Qur'an: no verse window.
+Arabic check (whisper-ar): both readings heard as "التحيات لله" in src.wav and in the final mix. No re-take needed.
+Hooks: round 1 best 80.0 ("Before you honour anyone, at-tahiyyatu lillah: every greeting belongs to Allah."), round 2 93.8 ("Never pray alone. …",
+  rejected: reads as a ruling on congregation that the section does not give), round 3 93.8 → chosen:
+  "Prayed alone? Still not shut in. Your salam reaches every righteous servant." (93.8). Hook type: real-life question.
+ASR (en, parakeet) on the final mix: every English line. Mix −14.0 LUFS, true peak −1.1 dBFS. Duration 52.8 s (123 spoken words).
+DM reflection: is-prayer-separate-from-the-rest-of-life (My Prayer; prayer is not an island cut off from life ≈ "the prayer does not close you in").
+Zernio: IG+FB 6b1a3fe8a93e813e2e1a9483 (trackb-b15), TikTok+YouTube 6b1a3ffe4c345fc9e0edc73c (trackb-b15-tt-yt), both 10 Dec 23:15 SGT.
+Comment-to-DM: IG 6b1a400ad7c6b3e00670c36f, FB 6b1a400bfdd3e9fc79f7d2f2 (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
+Captions: humanize → detect PASS ig 75.1, fb 75.3, tt 78.3, yt 77.5 (round 1); first comment 62.0 REVIEW (one short line, as B07–B14) → caption.py:
+  PASS except the runbook-required items (IG two asks READ + link in bio; FB/YT the tracked book link; TT/YT no CTA beyond the question).
+
+[curious] Prayed alone? Still not shut in. Your salam reaches every righteous servant. [thoughtful] After the second rak'ah you sit and say: التَّحِيَّاتُ لِلَّهِ. All greetings, prayers and pure words belong to Allah. [warm] Then peace on the Prophet, peace be upon him, who brought you the message. Then on us, and on Allah's righteous servants. It reaches them in the heavens and the earth. Alone with your Lord, you're brought back to His servants. [thoughtful] Next prayer, don't rush the last sitting. It's a place of dua. The world's noise returns fast. [sincere] التَّحِيَّاتُ لِلَّهِ: Allah first, then His servants. [curious] Which do you rush most: the greeting, the salam, or the dua? One word below. One phrase from your prayer, every day. Follow for the next one.

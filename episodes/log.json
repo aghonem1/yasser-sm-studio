@@ -1485,6 +1485,39 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode) and YouTube (short); TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit prop Frost; custom three-row 'who deserves what' list and three-card end question; through-line: a gift between his house and yours (arrives, frost banned, carried back)"
+  },
+  {
+   "track": "B",
+   "id": "b15",
+   "n": 15,
+   "word": "التَّحِيَّاتُ لِلَّهِ",
+   "slug": "at-tahiyyatu-lillah",
+   "date": "2026-12-10",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.10 'The Tashahhud - All Greetings Belong to Allah, and the Covenant Is Renewed', p.49–51",
+   "verses": [],
+   "duration_s": 52.8,
+   "hook": "Prayed alone? Still not shut in. Your salam reaches every righteous servant.",
+   "hook_type": "real-life question",
+   "hook_score": 93.8,
+   "hook_score_start": 80.0,
+   "test": "none new: the B08–B11 real-life-question hook test awaits its audit verdict; hook shape chosen by score; music ambient-v2 (B default); end question + READ comment-to-DM",
+   "music": "ambient-v2",
+   "end_question": "Which do you rush most: the greeting, the salam, or the dua? One word below.",
+   "zernio_post_id": "6b1a3fe8a93e813e2e1a9483",
+   "zernio_post_id_tt_yt": "6b1a3ffe4c345fc9e0edc73c",
+   "dm_automation_ids": [
+    "6b1a400ad7c6b3e00670c36f",
+    "6b1a400bfdd3e9fc79f7d2f2"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-prayer-separate-from-the-rest-of-life/",
+   "scheduled_for": "2026-12-10T23:15+08:00",
+   "files": [
+    "2026-12-10_my-prayer_phrase-15-at-tahiyyatu-lillah_9x16_v1.mp4",
+    "2026-12-10_my-prayer_phrase-15-at-tahiyyatu-lillah_9x16_v1_cover.jpg"
+   ],
+   "check": "whisper-ar hears التحيات لله on both readings, in src.wav and in the final mix; no verse window; mix -14.0 LUFS, TP -1.1 dB; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; new kit props Wall, Ripple, Letter, Palm, Hands; Mat, Bubble, Glyph, Cross, Heart reused)"
   }
  ]
 }

@@ -968,3 +968,55 @@ export const Cross: React.FC<{x: number; y: number; r?: number; p: number; o?: n
     {p > 0.5 && <line x1={x + r} y1={y - r} x2={x + r - 2 * r * clamp(p * 2 - 1)} y2={y - r + 2 * r * clamp(p * 2 - 1)} />}
   </g>
 );
+
+// =====================================================================================
+// B15 props (10 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a brick wall panel standing on the ground (shut in); x = centre of its base; fall 0→1 tips it flat AWAY from the centre (side -1 left, +1 right)
+export const Wall: React.FC<{x: number; h?: number; w?: number; rise?: number; fall?: number; side?: number; o?: number; ink?: string}> = ({x, h = 420, w = 70, rise = 1, fall = 0, side = 1, o = 1, ink = C.ink}) => {
+  if (o <= 0.001 || rise <= 0) return null;
+  const hh = h * outBack(clamp(rise)); const ang = 90 * side * (fall <= 0 ? 0 : 1 - Math.pow(1 - clamp(fall), 2) + (fall > 0.75 && fall < 1 ? 0.04 * Math.sin(((fall - 0.75) / 0.25) * Math.PI) : 0));
+  const px = x + side * w / 2;   // hinge: the outer bottom corner
+  return (
+    <g opacity={o} transform={`rotate(${ang} ${px} ${GROUND})`}>
+      <rect x={x - w / 2} y={GROUND - hh} width={w} height={hh} fill="#b9a789" stroke={ink} strokeWidth={6} />
+      {Array.from({length: Math.floor(hh / 46)}).map((_, i) => <g key={i}>
+        <line x1={x - w / 2} x2={x + w / 2} y1={GROUND - (i + 1) * 46} y2={GROUND - (i + 1) * 46} stroke={ink} strokeWidth={3} opacity={0.45} />
+        <line x1={x + (i % 2 ? -8 : 10)} x2={x + (i % 2 ? -8 : 10)} y1={GROUND - i * 46} y2={GROUND - (i + 1) * 46} stroke={ink} strokeWidth={3} opacity={0.45} />
+      </g>)}
+    </g>
+  );
+};
+// a ring of light spreading from a point on the ground (x) out along the road and up into the sky; r = radius (world px)
+export const Ripple: React.FC<{x: number; r: number; o?: number; c?: string; sky?: boolean; sw?: number}> = ({x, r, o = 1, c = C.acc, sky = true, sw = 10}) => o <= 0.001 || r <= 0 ? null : (
+  <g opacity={o} fill="none" stroke={c} strokeLinecap="round">
+    <ellipse cx={x} cy={GROUND + 4} rx={r} ry={Math.max(6, r * 0.06)} strokeWidth={sw} />
+    {sky && <path d={`M${x - r} ${GROUND} A ${r} ${r * 0.9} 0 0 1 ${x + r} ${GROUND}`} strokeWidth={sw * 0.7} opacity={0.55} />}
+  </g>
+);
+// a sealed letter (the message); x, y = centre
+export const Letter: React.FC<{x: number; y: number; s?: number; rot?: number; o?: number; glow?: number; ink?: string}> = ({x, y, s = 1, rot = 0, o = 1, glow = 0, ink = C.ink}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    {glow > 0 && <circle r={120} fill={C.sun} opacity={0.5 * glow} />}
+    <rect x={-80} y={-52} width={160} height={104} rx={8} fill={C.white} stroke={ink} strokeWidth={6} />
+    <path d="M-78 -48 L0 12 L78 -48" fill="none" stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+    <circle cx={0} cy={12} r={17} fill={C.acc} stroke={ink} strokeWidth={4} />
+  </g>
+);
+// an open hand raised in greeting (palm toward us); x, y = wrist; also used in pairs for dua (Hands)
+export const Palm: React.FC<{x: number; y: number; s?: number; rot?: number; o?: number; ink?: string; fill?: string}> = ({x, y, s = 1, rot = 0, o = 1, ink = C.ink, fill = C.white}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M-34 0 L-38 -58 Q -38 -74 -22 -76 L 22 -76 Q 38 -74 38 -58 L 34 0 Z" fill={fill} stroke={ink} strokeWidth={6} />
+    {[-27, -9, 9, 27].map((fx, i) => {const len = [44, 56, 54, 42][i]; return <line key={i} x1={fx} y1={-74} x2={fx + (i - 1.5) * 4} y2={-74 - len} stroke={ink} strokeWidth={17} />;})}
+    {[-27, -9, 9, 27].map((fx, i) => {const len = [44, 56, 54, 42][i]; return <line key={'f' + i} x1={fx} y1={-74} x2={fx + (i - 1.5) * 4} y2={-74 - len} stroke={fill} strokeWidth={6} />;})}
+    <line x1={36} y1={-30} x2={70} y2={-62} stroke={ink} strokeWidth={17} /><line x1={36} y1={-30} x2={70} y2={-62} stroke={fill} strokeWidth={6} />
+  </g>
+);
+// two hands open together, asking (dua); x, y = where the wrists meet
+export const Hands: React.FC<{x: number; y: number; s?: number; o?: number; ink?: string; glow?: number}> = ({x, y, s = 1, o = 1, ink = C.ink, glow = 0}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {glow > 0 && <circle cy={-70} r={120} fill={C.sun} opacity={0.5 * glow} />}
+    <g transform="scale(-1 1)"><Palm x={34} y={0} rot={-22} s={0.9} ink={ink} /></g>
+    <Palm x={34} y={0} rot={22} s={0.9} ink={ink} />
+  </g>
+);
