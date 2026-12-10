@@ -1,0 +1,16 @@
+{
+ "handle": "@yasserfares_",
+ "url": "yasserfares.com/books/the-mirror/",
+ "series": "Reflections · The Mirror",
+ "slides": [
+  {"type": "cover", "title": "Dislike your colleague? Don't lose justice.", "promise": "Justice is a scale. It stays level whether you like them or not."},
+  {"type": "text", "head": "Judge what people do", "body": "A peaceful society becomes possible when people are treated by what they do, not by what we assume lies hidden in their hearts."},
+  {"type": "text", "head": "Honesty is honesty", "body": "If someone is honest with us, we recognise it. If a neighbour respects our rights, we respect his, whatever his religion."},
+  {"type": "text", "head": "Oppose injustice, fairly", "body": "When someone behaves unjustly, we oppose the injustice, but fairly. Religious difference is never allowed to push us beyond the limits of justice."},
+  {"type": "quote", "quote": "Do not let your hatred of a people lead you away from justice. Be just; that is nearer to God-consciousness.", "source": "Surah al-Ma'idah, 5:8"},
+  {"type": "text", "head": "A scale, not a garment", "body": "Justice is not a garment we wear among friends and take off before opponents. It is a scale that stays true, loved or disliked."},
+  {"type": "text", "head": "From the harder case", "body": "If God commands justice even towards people we strongly dislike, peaceful neighbours and colleagues have an even greater claim on our fairness and kindness."},
+  {"type": "recap", "head": "Keep the scale level", "items": ["Judge what people do, not their hearts.", "Recognise honesty, whatever their religion.", "Oppose injustice, but oppose it fairly.", "Don't let dislike lead you from justice.", "Neighbours have an even greater claim."]},
+  {"type": "cta", "head": "Read more in The Mirror", "ask": "Send this to someone who finds it hard to be fair to people they dislike."}
+ ]
+}
