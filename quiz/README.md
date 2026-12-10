@@ -22,6 +22,6 @@ It sits outside the daily Track A vs Track B comparison (log it with `track: "qu
 4. Render (`npx remotion render src/index.ts qNN out/qNN_silent.mp4 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=16 --concurrency=2`).
 5. Sound: `python3 scripts/quiz_audio.py quiz/qNN.json /tmp/qNN && ffmpeg -i /tmp/qNN/quiz_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 /tmp/qNN/quiz_mix.wav`; mux; cover = frame at 0.6 s.
    Name `YYYY-MM-DD_one-word-challenge-NN_9x16_v1.mp4`.
-6. Captions (humanize → detect → caption.py): "Can you score 5/5?" first, the bonus question, "Comment READ…" (IG/FB), share ask, ≤5 hashtags (#QuranQuiz #IslamicQuiz …).
+6. Captions (humanize → detect → caption.py): "Can you score 5/5?" first, the bonus question, share ask; "Comment READ…" goes in the first comment (IG/FB, growth sprint rule 8), ≤5 hashtags (#QuranQuiz #IslamicQuiz …).
    firstComment = the bonus question. The NEXT quiz's caption reveals last week's bonus answer in one line.
 7. Post as RUNBOOK "Posting through Zernio" (IG+FB post, TikTok+YouTube post; YouTube title "Can you score 5/5? … #Shorts"), external_id `quiz-qNN`; then the READ comment-to-DM automations (RUNBOOK "Comments" §3).

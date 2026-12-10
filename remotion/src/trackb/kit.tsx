@@ -242,7 +242,9 @@ export const Captions: React.FC<{t: number; L: Line[]; ar: string[]; keyEn: stri
   const fadeOut = (force !== undefined ? 1 : clamp((nextStart - t) / 0.1)) * o;
   const isKey = (w: string) => keyEn[i]?.some((kw) => w.toLowerCase().replace(/[^a-z’']/g, '').startsWith(kw.toLowerCase()));
   const arT = ar[i] ?? '';
-  const arIn = i === 0 ? 1 : k(t, line.start - 0.05, 0.3);
+  // growth sprint (10 Dec 2026, research/learnings.md rule 1): frame 0 carries no text. The hook line types in word by word with the
+  // voice like every other line (first word no earlier than 0.05 s); its Arabic follows at ~1.0 s. A forced line (the loop-back) stays whole.
+  const arIn = force !== undefined ? 1 : i === 0 ? k(t, Math.max(0.9, line.start + 0.9), 0.3) : k(t, line.start - 0.05, 0.3);
   // split Arabic around key phrases
   const parts: {s: string; key: boolean}[] = [];
   {let rest = arT; const keys = [...quranParts, ...(keyAr[i] ?? [])];
@@ -257,7 +259,7 @@ export const Captions: React.FC<{t: number; L: Line[]; ar: string[]; keyEn: stri
     <div style={{position: 'absolute', left: 70, right: 70, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: fadeOut}}>
       <div style={{fontFamily: FT.en, fontSize: size, lineHeight: 1.22, color: ink, textAlign: 'center', letterSpacing: -0.5}}>
         {line.words.map(([w, s], n) => {
-          const p = i === 0 || force !== undefined ? 1 : k(t, s - 0.08, 0.16);
+          const p = force !== undefined ? 1 : k(t, Math.max(0.05, s - 0.08), 0.16);
           return <span key={n} style={{display: 'inline-block', marginRight: '0.26em', opacity: p, transform: `translateY(${(1 - p) * 14}px)`, color: isKey(w) ? C.acc : ink,
             fontFamily: isKey(w) ? FT.enB : FT.en}}>{w}</span>;
         })}
@@ -277,7 +279,9 @@ export const BigArabic: React.FC<{text: string; x: number; y: number; size: numb
   );
 
 // series label at the top (quiet)
-export const SeriesLabel: React.FC<{text: string; o?: number; c?: string}> = ({text, o = 1, c = C.mute}) => (
+// growth sprint (10 Dec 2026): no series label anywhere in the reel (research/learnings.md rule 1). Kept as a no-op so older episodes
+// still compile; pass show to bring it back after the sprint.
+export const SeriesLabel: React.FC<{text: string; o?: number; c?: string; show?: boolean}> = ({text, o = 1, c = C.mute, show = false}) => !show ? null : (
   <div style={{position: 'absolute', top: 178, left: 0, right: 0, textAlign: 'center', fontFamily: FT.enM, fontSize: 24, letterSpacing: 7, color: c, opacity: o}}>{text}</div>
 );
 
