@@ -915,3 +915,76 @@ export const Frost: React.FC<{x: number; y: number; s: number; o?: number; spin?
     <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="url(#kSlate)" stroke={OUT} strokeWidth={4.5} strokeLinejoin="round" />
   </P>;
 };
+
+// =====================================================================================
+// props added for ep23 (al-khayr, 11 Dec 2026), same style
+// =====================================================================================
+/** a rain cloud: puffy, filled slate gradient with a dark outline and a highlight; lit 0→1 warms its rim to gold (the good it carries) */
+export const Cloud: React.FC<{x: number; y: number; s: number; o?: number; lit?: number; sx?: number}> = ({x, y, s, o = 1, lit = 0, sx = 1}) => (
+  <P x={x} y={y} s={s} o={o} glow={0.12 + 0.5 * lit}>
+    <g transform={`scale(${sx} 1)`}>
+      <path d="M -88 34 C -112 34 -116 2 -94 -6 C -98 -36 -64 -50 -44 -34 C -38 -70 12 -80 26 -46 C 44 -64 82 -54 80 -22 C 108 -20 114 30 86 34 Z"
+        fill="url(#kSlate)" stroke={lit > 0.5 ? GOLD : OUT} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -88 34 L 86 34 C 70 44 -70 44 -88 34 Z" fill="#71849f" opacity={0.6} />
+      <path d="M -82 -8 C -80 -28 -60 -38 -46 -28 M -30 -44 C -20 -66 10 -66 20 -48" stroke="#f4f8ff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.6} />
+      {lit > 0 && <path d="M -88 34 C -112 34 -116 2 -94 -6 C -98 -36 -64 -50 -44 -34 C -38 -70 12 -80 26 -46 C 44 -64 82 -54 80 -22 C 108 -20 114 30 86 34 Z"
+        fill="none" stroke={GOLDL} strokeWidth={3} opacity={0.7 * lit} />}
+    </g>
+  </P>
+);
+/** falling rain between x0..x1 from y0 to y1; a 0→1 is the intensity; drops are short soft streaks, deterministic in t */
+export const Rain: React.FC<{x0: number; x1: number; y0: number; y1: number; t: number; a: number; n?: number}> = ({x0, x1, y0, y1, t, a, n = 26}) => {
+  if (a <= 0.01) return null; const H = y1 - y0;
+  return <Svg style={{opacity: clamp(a)}}>
+    {Array.from({length: n}, (_, i) => {
+      const fx = ((i * 0.6180339) % 1), ph = ((i * 0.7548776) % 1), sp = 1.25 + 0.35 * ((i * 0.37) % 1);
+      const u = (t * sp * 420 / H + ph) % 1, y = y0 + u * H, x = x0 + fx * (x1 - x0) - u * 14;
+      const fade = clamp(u / 0.08) * clamp((1 - u) / 0.12);
+      return <path key={i} d={`M ${x} ${y} L ${x - 5} ${y + 30}`} stroke="#d7e6fa" strokeWidth={5} strokeLinecap="round" opacity={0.75 * fade} />;
+    })}
+  </Svg>;
+};
+/** a strip of ground seen from the side, x0..x1 with its top at y; the part left of wetX is dark, watered soil, the rest cracked
+ *  dry sand (wetX ≥ x1 = all watered) */
+export const Field: React.FC<{x0: number; x1: number; y: number; wetX: number; o?: number; id?: string}> = ({x0, x1, y, wetX, o = 1, id = 'f'}) => {
+  if (o <= 0) return null; const wx = Math.max(x0, Math.min(x1, wetX));
+  const top = `M ${x0} ${y + 8} Q ${x0} ${y} ${x0 + 10} ${y} L ${x1 - 10} ${y} Q ${x1} ${y} ${x1} ${y + 8} L ${x1} ${y + 70} L ${x0} ${y + 70} Z`;
+  const cracks = Array.from({length: Math.floor((x1 - x0) / 90)}, (_, i) => x0 + 50 + i * 90);
+  return <Svg style={{opacity: o, filter: 'drop-shadow(0 10px 16px rgba(0,0,0,.5))'}}>
+    <defs><clipPath id={`kWet-${id}`}><rect x={x0 - 10} y={y - 10} width={wx - x0 + 10} height={100} /></clipPath></defs>
+    <path d={top} fill="url(#kSand)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    <path d={top} fill="url(#kSoil)" clipPath={`url(#kWet-${id})`} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    {cracks.map((cx, i) => <path key={i} d={`M ${cx} ${y + 4} L ${cx + 10} ${y + 22} L ${cx - 4} ${y + 38} L ${cx + 8} ${y + 60}`} stroke={OUT} strokeWidth={3} fill="none"
+      opacity={cx + 12 < wx ? 0 : 0.7} />)}
+    <path d={`M ${x0 + 14} ${y + 6} L ${x1 - 14} ${y + 6}`} stroke="#f5e2c0" strokeWidth={4} strokeLinecap="round" opacity={0.45} />
+  </Svg>;
+};
+/** a sprout that grows from the ground (p 0→1); its base sits at (x, y) */
+export const Sprout: React.FC<{x: number; y: number; s: number; p: number; o?: number}> = ({x, y, s, p, o = 1}) => {
+  const g = clamp(p); if (g <= 0.01 || o <= 0) return null; const h = 110 * outCubic(g), lf = clamp((g - 0.35) / 0.65);
+  return <svg width={s} height={s} viewBox="-100 -180 200 200" style={{position: 'absolute', left: x - s / 2, top: y - s * 0.9, overflow: 'visible', opacity: o, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.45))'}}>
+    <defs><linearGradient id="kLeafS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fbf7a" /><stop offset="1" stopColor="#3d6a3f" /></linearGradient></defs>
+    <path d={`M -5 0 C -4 ${-h * 0.5} -2 ${-h * 0.8} 0 ${-h} L 6 ${-h} C 6 ${-h * 0.6} 6 ${-h * 0.3} 7 0 Z`} fill="url(#kLeafS)" stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+    {lf > 0 && <g transform={`translate(2 ${-h * 0.78}) scale(${lf})`}>
+      <path d="M 0 0 C -20 -4 -50 -10 -62 -38 C -34 -44 -10 -30 0 0 Z" fill="url(#kLeafS)" stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M 0 -6 C 18 -12 46 -20 58 -50 C 28 -54 6 -36 0 -6 Z" fill="url(#kLeafS)" stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M -10 -8 C -26 -14 -40 -22 -50 -34" stroke="#dff0cf" strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.6} />
+    </g>}
+  </svg>;
+};
+/** an adhesive bandage (care), laid at an angle */
+export const Bandage: React.FC<{x: number; y: number; s: number; o?: number}> = ({x, y, s, o = 1}) => (
+  <P x={x} y={y} s={s} o={o} rot={-35} glow={0.2}>
+    <rect x={-94} y={-30} width={188} height={60} rx={30} fill="url(#kSand)" stroke={OUT} strokeWidth={5} />
+    <rect x={-32} y={-24} width={64} height={48} rx={8} fill="#f4ead4" stroke={OUT} strokeWidth={4} />
+    {[[-64, -10], [-64, 10], [-50, 0], [50, 0], [64, -10], [64, 10]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={3.5} fill={OUT} opacity={0.45} />)}
+    <path d="M -80 -18 L -40 -18" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.45} />
+  </P>
+);
+/** a gold plus sign (something added) */
+export const Plus: React.FC<{x: number; y: number; s: number; o?: number}> = ({x, y, s, o = 1}) => (
+  <P x={x} y={y} s={s} o={o} glow={0.5}>
+    <path d="M -18 -70 L 18 -70 L 18 -18 L 70 -18 L 70 18 L 18 18 L 18 70 L -18 70 L -18 18 L -70 18 L -70 -18 L -18 -18 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M -8 -58 L -8 -24 M -58 -8 L -26 -8" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.5} />
+  </P>
+);

@@ -1518,6 +1518,55 @@
    ],
    "check": "whisper-ar hears التحيات لله on both readings, in src.wav and in the final mix; no verse window; mix -14.0 LUFS, TP -1.1 dB; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; new kit props Wall, Ripple, Letter, Palm, Hands; Mat, Bubble, Glyph, Cross, Heart reused)"
+  },
+  {
+   "track": "A",
+   "n": 23,
+   "word": "الخَيْر",
+   "slug": "al-khayr",
+   "date": "2026-12-11",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.6 p.58 (Goodness Knows No Religious Boundary: 'A sincere teacher benefits others through knowledge; a trustworthy doctor through care; ... and a compassionate neighbour through kindness.'; 'A righteous person does not first ask a person in need about his religion before helping him. He sees service to a human being as an act of obedience to the Creator of that human being.'; 22:77 'And do good, so that you may succeed.'; 'The command is wide enough to include every pure benefit: every hand that builds, every word that heals, every action that protects a right and every effort that reduces suffering. A righteous person is like rain. He carries benefit wherever he is able to reach.'), p.62 (Be an Addition to Life: 'What did I add to the lives of those around me?')",
+   "verses": [
+    "22:77"
+   ],
+   "backlog_row": 27,
+   "duration_s": 55.0,
+   "short_cut_s": 20.9,
+   "hook": "The Mirror compares a righteous person to rain.",
+   "hook_onscreen": "frame 0: a rain cloud raining on cracked dry ground, no text; THE MIRROR COMPARES / A RIGHTEOUS PERSON / TO RAIN types in with the voice from 0.1 s; الخَيْر at 1.0 s; the cloud glides on and sprouts rise where it rains",
+   "hook_type": "subject-first: a claim the book makes (the book's own comparison)",
+   "hook_score": 39.2,
+   "test": "sprint-v1",
+   "end_question": "Which will you carry today: a hand that builds, or a word that heals? (first comment; the reel ends on the sendable line 'Be like rain. Carry good wherever you can reach.')",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b1b2f820cf904ab0a14077e",
+    "episode_tt_yt": "6b1b2f935eeb42a3e0074342",
+    "short_yt": "6b1b2fae6e0cce5fee6b5102",
+    "short_ig_trial": "6b1b2fb79f1aa0ee3c8fe24a"
+   },
+   "dm_automation_ids": [
+    "6b1b2fa0b77b586329f654a8",
+    "6b1b2fa0f564eaa8a769527a"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/should-we-be-just-to-people-we-dislike/ (The Mirror: dealing with neighbours and colleagues by what they do, whatever their religion; no Mirror reflection on Ch.6 yet; read via the studio's site mirror of 10 Dec, the yasserfares-site repo was not attached to this scheduled task)",
+   "scheduled_for": {
+    "episode": "2026-12-11T19:00:00+08:00",
+    "short_cut": "2026-12-11T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-11_the-mirror_one-word-23-al-khayr_9x16_v1.mp4 / _cover.jpg (frame at 3.0 s: the full hook headline, الخَيْر, the cloud raining on dry ground)",
+    "2026-12-11_the-mirror_one-word-23-al-khayr_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 5.5 s: BEFORE HE HELPS / A PERSON IN NEED, three houses under the cloud)"
+   ],
+   "short_cut": "0.00–3.05 s (hook) + 31.45–41.92 s (he does not first ask a person in need about his religion; serving a human being is obedience to that human being's Creator) + 47.58–54.97 s (callback 'Be like rain. Carry good wherever you can reach.' + end card); no verse; 50–70 ms audio fades at the cuts",
+   "short_ig": "scheduled as an Instagram Trial Reel (trialParams SS_PERFORMANCE); Zernio warned Instagram publishes Trial Reels only for accounts with 200+ followers (95 on 10 Dec), so it will likely be refused; not posted as a regular reel (sprint: IG keeps A + B only)",
+   "short_tiktok": "not posted (growth sprint rule 6)",
+   "voice": "one HeyGen generation (no re-take); split.py trims gaps only",
+   "check": "whisper-ar hears الخير on src.wav 4.95–5.95 s and on the mix 4.4–5.4 s. Mix -14.1 LUFS, true peak -1.0 dB (short -13.9 / -1.8); music -240 dB in the verse window 13.64–18.24 s (rain and other SFX masked there too, whooshes only); parakeet transcribes every line of the mix and of the short. QA gate (qa_oneword.mjs 5): PASSED (after fading the Arabic word's QA box with its opacity). Frame 0: no text; no header/series line before the end card. Review: stills at every scene peak, 1 fps contact sheets of both videos; fixes: hook Arabic word moved below the headline (touched TO RAIN), transliteration moved off the Arabic word.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit props Cloud, Rain, Field, Sprout, Bandage, Plus; through-line: a rain cloud (waters dry ground, reaches teacher/doctor/neighbour, widens over the whole command, rains on three different houses alike, waters the hook's ground again at the callback)"
   }
  ]
 }

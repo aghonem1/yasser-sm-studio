@@ -1,0 +1,13 @@
+One Word · 23 · الخَيْر (al-khayr) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 11 Dec 2026 SGT)
+Sources: The Mirror Ch.6 p.58 "Goodness Knows No Religious Boundary" ("A sincere teacher benefits others through knowledge; a
+trustworthy doctor through care; a diligent worker through service; and a compassionate neighbour through kindness. A righteous
+person does not first ask a person in need about his religion before helping him. He sees service to a human being as an act of
+obedience to the Creator of that human being."; 22:77 in the book's English "And do good, so that you may succeed."; "The command
+is wide enough to include every pure benefit: every hand that builds, every word that heals, every action that protects a right
+and every effort that reduces suffering. A righteous person is like rain. He carries benefit wherever he is able to reach.");
+p.62 "Be an Addition to Life" ("At the end of each day, we might ask ourselves: What did I add to the lives of those around me?").
+22:77 words 7–10 via quran/verse.py (sources agree). No root letters spoken: the book gives none for this word.
+Verse window (no music): lines 8–10 ("God says:" + 22:77) until the page glides at line 11.
+ASR: whisper-ar hears الخير on the slice 4.95–5.95 s of src.wav and 4.4–5.4 s of the mix; no re-take.
+
+[thoughtful] The Mirror compares a righteous person to rain. The Qur'an's word: الخَيْر. Good. He carries benefit wherever he is able to reach. A teacher through knowledge. A doctor through care. A neighbour through kindness. [serious] God says: "And do good, so that you may succeed." [warm] The Mirror says this command is wide enough to include every pure benefit: every hand that builds, every word that heals, every action that protects a right, and every effort that reduces suffering. [lowering their voice] And before he helps a person in need, he does not first ask about his religion. He sees serving a human being as obedience to that human being's Creator. [warm] At the end of today, ask yourself: what did I add to the lives of those around me? Be like rain. Carry good wherever you can reach. One Qur'anic word a day. Follow for tomorrow's.

@@ -3,56 +3,41 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep22 jazaa (the last two lines are the follow line, spoken over the end card)
-    ('Not Muslim,', 0, 1),
-    ('but kind to you?', 2, 5),
-    ("Don't be cold.", 6, 8),
-    ('One word: jazā’.', 9, 11),
-    ('Reward.', 12, 12),
-    ('We deal with people by their actions,', 13, 19),
-    ('not by guesses about their final account.', 20, 26),
-    ('A neighbour who respects your rights', 27, 32),
-    ('deserves respect.', 33, 34),
-    ('A colleague who is honest', 35, 39),
-    ('deserves recognition.', 40, 41),
-    ('A friend who stands by you in difficulty', 42, 49),
-    ('deserves gratitude.', 50, 51),
-    ('Whatever his religion.', 52, 54),
-    ("The Qur'an asks:", 55, 57),
-    ('“Is the reward for goodness', 58, 62),
-    ('anything but goodness?”', 63, 65),
-    ("Islam doesn't teach us", 70, 73),
-    ('to answer kindness with coldness', 74, 78),
-    ('because they follow another faith.', 79, 83),
-    ('Gratitude, and loyalty to goodness,', 84, 88),
-    ('are part of good character.', 89, 93),
-    ("Here's the hard part.", 94, 97),
-    ('Some imagine that acknowledging', 98, 101),
-    ("a non-Muslim's kindness", 102, 105),
-    ('weakens their loyalty to Islam.', 106, 110),
-    ('So they ignore his goodness,', 111, 115),
-    ('and search for his faults.', 116, 120),
-    ('Then religion stops being', 121, 124),
-    ('a scale of justice.', 125, 128),
-    ('It becomes a lens', 129, 132),
-    ('that sees only faults.', 133, 136),
-    ('So: not Muslim,', 137, 139),
-    ('but kind to you?', 140, 143),
-    ("Don't be cold.", 144, 146),
-    ('Repay goodness with goodness.', 147, 150),
-    ('Who was kind to you lately:', 151, 156),
-    ('a neighbour, a colleague, or a friend?', 157, 163),
-    ('Tell me below.', 164, 166),
-    ("One Qur'anic word a day.", 167, 171),
-    ("Follow for tomorrow's.", 172, 174),
+LINES = [   # ep23 al-khayr (the last two lines are the follow line, spoken over the end card)
+    ('The Mirror compares a righteous person to rain.', 0, 7),
+    ("The Qur'an's word: al-khayr.", 8, 11),
+    ('Good.', 12, 12),
+    ('He carries benefit', 13, 15),
+    ('wherever he is able to reach.', 16, 21),
+    ('A teacher through knowledge.', 22, 25),
+    ('A doctor through care.', 26, 29),
+    ('A neighbour through kindness.', 30, 33),
+    ('God says:', 34, 35),
+    ('“And do good,', 36, 38),
+    ('so that you may succeed.”', 39, 43),
+    ('The Mirror says this command', 44, 48),
+    ('is wide enough to include', 49, 53),
+    ('every pure benefit:', 54, 56),
+    ('every hand that builds,', 57, 60),
+    ('every word that heals,', 61, 64),
+    ('every action that protects a right,', 65, 70),
+    ('and every effort that reduces suffering.', 71, 76),
+    ('And before he helps a person in need,', 77, 84),
+    ('he does not first ask about his religion.', 85, 92),
+    ('He sees serving a human being', 93, 98),
+    ('as obedience to that human being’s Creator.', 99, 105),
+    ('At the end of today, ask yourself:', 106, 112),
+    ('what did I add to the lives of those around me?', 113, 123),
+    ('Be like rain.', 124, 126),
+    ('Carry good wherever you can reach.', 127, 132),
+    ("One Qur'anic word a day.", 133, 137),
+    ("Follow for tomorrow's.", 138, 140),
 ]
-VOICE_END_LINE = 39   # ep22: the end card starts with the follow line
-PROMISE = True
-MERGE = {"non-Muslim's": 2}
-MAXG, KEEP_LONG = 0.27, {1: 0.27, 2: 0.4, 3: 0.4, 4: 0.35, 6: 0.4, 8: 0.35, 10: 0.35, 12: 0.4, 13: 0.4, 16: 0.45, 19: 0.4, 21: 0.7, 22: 0.4,
-    25: 0.4, 27: 0.4, 29: 0.35, 31: 0.45, 34: 0.35, 35: 0.4, 37: 0.4, 38: 0.4}
+VOICE_END_LINE = 26   # ep23: the end card starts with the follow line
+MERGE = {}
+MAXG, KEEP_LONG = 0.27, {0: 0.35, 2: 0.35, 4: 0.35, 7: 0.4, 8: 0.3, 10: 0.5, 13: 0.3, 17: 0.5, 19: 0.4, 21: 0.5, 22: 0.3, 23: 0.5, 24: 0.3, 25: 0.4}
 PAD = {}
-DROP = [(65, 70, 0.45)]   # ep22: spoken words 66–69 ('Goodness received. Goodness returned.') cut out: (last kept idx, next kept idx, gap kept)
+DROP = []
 LEAD = 0.03
 ENDCARD = 3.2
 HOLD = 0.8
