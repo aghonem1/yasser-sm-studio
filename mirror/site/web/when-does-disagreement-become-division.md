@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-My Prayer · 9 Dec 2026 ·
+The Mirror · 10 Dec 2026 ·
+### Should we be just to people we dislike?
+
+The Mirror asks us to deal with people by what they do, and to keep justice level even towards those we dislike.
+Read the reflection · My Prayer · 9 Dec 2026 ·
 ### Is al-Fatihah a recitation or a conversation?
 
 Al-Fatihah is not a passage repeated from memory but a conversation, and it opens with the name of the One whose mercy comes first.
@@ -71,10 +75,6 @@ Read the reflection · The Evil I · 8 Dec 2026 ·
 ### Should we destroy the self, or purify it?
 
 The Evil I separates three words we often blur, the self, the ego and desire, and finds that the Qur’an asks us to purify the self, not to destroy it.
-Read the reflection · The Mirror · 6 Dec 2026 ·
-### Why does God let people choose whether to believe?
-
-The Mirror separates holding a belief firmly from claiming to know another person’s heart.
 Read the reflection ·
 
 Watch and follow
