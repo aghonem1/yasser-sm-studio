@@ -38,6 +38,7 @@ import {L03, TOTAL as TL03} from './list/L03';
 import {L04, TOTAL as TL04} from './list/L04';
 import {L05, TOTAL as TL05} from './list/L05';
 import {L06, TOTAL as TL06} from './list/L06';
+import {L07, TOTAL as TL07} from './list/L07';
 import {B02, TOTAL as TB02} from './trackb/B02_Bismillah';
 import {B03, TOTAL as TB03} from './trackb/B03_Alhamdulillah';
 import {B04, TOTAL as TB04} from './trackb/B04_RahmanRahim';
@@ -85,6 +86,7 @@ export const Root: React.FC = () => (<>
   <Composition id="l04" component={L04} durationInFrames={Math.round(TL04 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l05" component={L05} durationInFrames={Math.round(TL05 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l06" component={L06} durationInFrames={Math.round(TL06 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l07" component={L07} durationInFrames={Math.round(TL07 * FPS)} fps={FPS} width={1080} height={1920} />
   {/* Track B ("a phrase you say every day", light stick-figure style) */}
   <Composition id="b01" component={B01} durationInFrames={Math.round(TB01 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="b02" component={B02} durationInFrames={Math.round(TB02 * FPS)} fps={FPS} width={1080} height={1920} />

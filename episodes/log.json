@@ -1567,6 +1567,38 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit; new kit props Cloud, Rain, Field, Sprout, Bandage, Plus; through-line: a rain cloud (waters dry ground, reaches teacher/doctor/neighbour, widens over the whole command, rains on three different houses alike, waters the hook's ground again at the callback)"
+  },
+  {
+   "track": "list",
+   "id": "l07",
+   "date": "2026-12-11",
+   "status": "scheduled",
+   "scheduled_for": "2026-12-11T12:30:00+08:00",
+   "duration_s": 75.0,
+   "title": "8 words the Qur'an uses for marriage",
+   "theme": "marital-repair",
+   "items": [
+    "mate 4:1",
+    "tranquility 30:21",
+    "mercy 30:21",
+    "garment 2:187",
+    "covenant 4:21",
+    "kindness 4:19",
+    "repair 4:35",
+    "comfort 25:74"
+   ],
+   "zernio_post_id": "6b1b493380ad172e999c9853",
+   "zernio_post_id_tt_yt": "6b1b493ebf9727d50c274196",
+   "dm_automation_ids": [
+    "6b1b4966c4d937f926887bb1",
+    "6b1b496797f89ddedb097833"
+   ],
+   "files": [
+    "2026-12-11_the-list-07_9x16_v1.mp4",
+    "2026-12-11_the-list-07_cover.jpg"
+   ],
+   "test": "growth-sprint-list",
+   "note": "Backlog L07 (Marital Repair theme; previous list L06 The Mirror). First list built after the growth sprint: intro builds from blank paper, hook = a promised set, caption ≤500 chars with one share ask, comment invitation in the first comment. Arabic runs 4:1 (5-11), 30:21 (5-9, 13-19), 2:187, 4:21, 4:19 (21-22), 4:35, 25:74 identical in both verse.py sources and through display.py; whole-verse checks fail for 4:1, 30:21 and 4:19 on words not shown; 30:21 مودة itself differs (U+08F0 vs U+0657), so affection has no card. Zoomed crops checked (open tanween on nafsin wahidatin, libasun, ghalizan, islahan, a'yunin). English: 4:1, 2:187, 4:19, 25:74 Saheeh International verbatim; The Language of Marital Repair pp.145 (x2, the book's own comment on 30:21), 141 (on islah in 4:35) and 76 (beside 4:21, shared theme), checked by script; nothing from the book's discussion of 4:34. New symbols: sprout, nest, umbrella, robe, scroll, mended. Loudness -14.4 LUFS, peak -1.4 dBFS. Captions: IG 77.4 PASS / READY, FB 75.5 PASS (only the required link flagged), TT 77.0 READY, YT 85.9 (link + long first line flagged), after 2 rounds. DM: the islah reel + the two-verses-one-movement-towards-repair reflection, buttons Free reflections and the Marital Repair book, 406 chars."
   }
  ]
 }

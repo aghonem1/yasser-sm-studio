@@ -1,0 +1,201 @@
+{
+ "id": "l07",
+ "date": "2026-12-11",
+ "series": "THE LIST",
+ "episode": 7,
+ "hook": {
+  "kicker": "IN 75 SECONDS",
+  "big": "8 WORDS",
+  "sub": "the Qur'an uses for a marriage",
+  "save": "Save this. Send it to your spouse."
+ },
+ "header": "8 WORDS THE QUR'AN USES FOR MARRIAGE",
+ "items": [
+  {
+   "key": "MATE",
+   "slug": "mate",
+   "ar": "زَوۡجَهَا",
+   "ar_font": "quran",
+   "ar_intro": "زَوۡجَهَا",
+   "gloss": "from one soul",
+   "line": "who created you from one soul and created from it its mate",
+   "verse_ar": "خَلَقَكُم مِّن نَّفۡسࣲ وَٰحِدَةࣲ وَخَلَقَ مِنۡهَا زَوۡجَهَا",
+   "ref": "Qur'an 4:1",
+   "page": "Saheeh International",
+   "symbol": "sprout",
+   "keywords": [
+    "MATE",
+    "ZAWJ",
+    "SPOUSE",
+    "زوج",
+    "زوجها",
+    "1"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "TRANQUILITY",
+   "slug": "tranquility",
+   "ar": "لِّتَسۡكُنُوٓاْ",
+   "ar_font": "quran",
+   "ar_intro": "لِّتَسۡكُنُوٓاْ",
+   "gloss": "rest in each other",
+   "line": "Tranquillity allows each spouse to find settled security with the other.",
+   "verse_ar": "مِّنۡ أَنفُسِكُمۡ أَزۡوَٰجࣰا لِّتَسۡكُنُوٓاْ إِلَيۡهَا",
+   "ref": "Qur'an 30:21",
+   "page": "Marital Repair, p.145",
+   "symbol": "nest",
+   "keywords": [
+    "TRANQUILITY",
+    "TRANQUILLITY",
+    "SAKAN",
+    "SUKOON",
+    "سكن",
+    "لتسكنوا",
+    "2"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "MERCY",
+   "slug": "mercy",
+   "ar": "وَرَحۡمَةً",
+   "ar_font": "quran",
+   "ar_intro": "وَرَحۡمَةً",
+   "gloss": "when things get hard",
+   "line": "Affection preserves nearness, while mercy restrains harshness when weakness, disagreement or hardship arises.",
+   "verse_ar": "وَرَحۡمَةً إِنَّ فِي ذَٰلِكَ لَأٓيَٰتࣲ لِّقَوۡمࣲ يَتَفَكَّرُونَ",
+   "ref": "Qur'an 30:21",
+   "page": "Marital Repair, p.145",
+   "symbol": "umbrella",
+   "keywords": [
+    "MERCY",
+    "RAHMA",
+    "RAHMAH",
+    "رحمة",
+    "ورحمة",
+    "3"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "GARMENT",
+   "slug": "garment",
+   "ar": "لِبَاسࣱ",
+   "ar_font": "quran",
+   "ar_intro": "لِبَاسࣱ",
+   "gloss": "each covers the other",
+   "line": "They are clothing for you and you are clothing for them.",
+   "verse_ar": "هُنَّ لِبَاسࣱ لَّكُمۡ وَأَنتُمۡ لِبَاسࣱ لَّهُنَّ",
+   "ref": "Qur'an 2:187",
+   "page": "Saheeh International",
+   "symbol": "robe",
+   "keywords": [
+    "GARMENT",
+    "CLOTHING",
+    "LIBAS",
+    "لباس",
+    "4"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "COVENANT",
+   "slug": "covenant",
+   "ar": "مِّيثَٰقًا غَلِيظࣰا",
+   "ar_font": "quran",
+   "ar_intro": "مِّيثَٰقًا",
+   "gloss": "a solemn one",
+   "line": "Both spouses stand within a covenant whose rights and limits are preserved by God.",
+   "verse_ar": "وَأَخَذۡنَ مِنكُم مِّيثَٰقًا غَلِيظࣰا",
+   "ref": "Qur'an 4:21",
+   "page": "Marital Repair, p.76",
+   "symbol": "scroll",
+   "keywords": [
+    "COVENANT",
+    "MITHAQ",
+    "ميثاق",
+    "5"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "KINDNESS",
+   "slug": "kindness",
+   "ar": "بِٱلۡمَعۡرُوفِ",
+   "ar_font": "quran",
+   "ar_intro": "بِٱلۡمَعۡرُوفِ",
+   "gloss": "how to live together",
+   "line": "And live with them in kindness.",
+   "verse_ar": "وَعَاشِرُوهُنَّ بِٱلۡمَعۡرُوفِ",
+   "ref": "Qur'an 4:19",
+   "page": "Saheeh International",
+   "symbol": "cup",
+   "keywords": [
+    "KINDNESS",
+    "MARUF",
+    "MAROOF",
+    "معروف",
+    "بالمعروف",
+    "6"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  },
+  {
+   "key": "REPAIR",
+   "slug": "repair",
+   "ar": "إِصۡلَٰحࣰا",
+   "ar_font": "quran",
+   "ar_intro": "إِصۡلَٰحࣰا",
+   "gloss": "not just appearances",
+   "line": "It means repairing what has been damaged and restoring the relationship to a sound condition.",
+   "verse_ar": "إِن يُرِيدَآ إِصۡلَٰحࣰا يُوَفِّقِ ٱللَّهُ بَيۡنَهُمَآ",
+   "ref": "Qur'an 4:35",
+   "page": "Marital Repair, p.141",
+   "symbol": "mended",
+   "keywords": [
+    "REPAIR",
+    "ISLAH",
+    "اصلاح",
+    "إصلاح",
+    "7"
+   ],
+   "episode_ig": "https://www.instagram.com/reel/DgXQEiUst11/",
+   "reflection": "two-verses-one-movement-towards-repair"
+  },
+  {
+   "key": "COMFORT",
+   "slug": "comfort",
+   "ar": "قُرَّةَ أَعۡيُنࣲ",
+   "ar_font": "quran",
+   "ar_intro": "قُرَّةَ",
+   "gloss": "the du'a for your home",
+   "line": "Our Lord, grant us from among our wives and offspring comfort to our eyes",
+   "verse_ar": "رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعۡيُنࣲ",
+   "ref": "Qur'an 25:74",
+   "page": "Saheeh International",
+   "symbol": "eye",
+   "keywords": [
+    "COMFORT",
+    "QURRA",
+    "قرة",
+    "8"
+   ],
+   "episode_ig": null,
+   "reflection": null
+  }
+ ],
+ "end": {
+  "done": "THAT'S ALL 8.",
+  "ask": "Which one does your home need most?",
+  "cta": "COMMENT THE WORD",
+  "follow": "Three lists a week. Follow for the next."
+ },
+ "sources": "Arabic: every run (4:1 words 5-11, 30:21 words 5-9 and 13-19, 2:187, 4:21, 4:19, 4:35, 25:74) checked word by word identical in both quran/verse.py sources (A KFGQPC Hafs, B QuranEnc) and passed through quran/display.py on 11 Dec 2026. Whole-verse checks fail for 4:1 (word 16), 30:21 (word 12, مودة, open tanween U+08F0 vs U+0657) and 4:19 (word 28); those words are not used, so 'affection' (mawadda) has no card of its own. Headwords and frame-1 words are words of the same runs. English: 4:1, 2:187, 4:19 and 25:74 are Saheeh International (fawazahmed0/quran-api edition eng-ummmuhammad), verbatim (4:1 and 25:74 shortened). The other four lines are verbatim from Yasser Fares, The Language of Marital Repair (yasserfares-site/sources; page = the footer that follows the line, checked by script 11 Dec 2026): p.145 twice (the book's own comment on 30:21), p.141 (on islah in 4:35) and p.76 (shown beside 4:21, which shares its theme; no claim that the book comments on 4:21). Nothing from the book's discussion of 4:34 is used."
+}

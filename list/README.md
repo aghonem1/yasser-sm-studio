@@ -87,10 +87,14 @@ fawazahmed0/quran-api edition `eng-ummmuhammad` on raw.githubusercontent.com), a
 | L04 | Verses that say Muslims are one Ummah | Hold Firmly theme; Qur'an + the book's own lines | done (4 Dec 2026; 21:92 and 23:52 fail the two-source check, not used) |
 | L05 | Your whole prayer, line by line (takbir to salam) | My Prayer; trackb/phrases.json; Al-Fatihah via verse.py | done (7 Dec 2026) |
 | L06 | 8 manners Surah al-Hujurat teaches (49:6–13) | The Mirror theme; Qur'an 49 via verse.py + Saheeh | done (9 Dec 2026) |
-| L07 | What the Qur'an calls a marriage (the verses on spouses) | Marital Repair theme; Qur'an only, careful tone | todo |
+| L07 | What the Qur'an calls a marriage (the verses on spouses) | Marital Repair theme; Qur'an only, careful tone | done (11 Dec 2026, "8 words the Qur'an uses for marriage"; 30:21 مودة fails the two-source check, so no affection card; 4 lines from the book pp.145, 141, 76) |
 | L08 | The words of the adhan, and what each one asks of you | My Prayer Ch.1; phrases.json (verify every phrase) | todo |
 | L09 | 7 verses The Mirror uses about people who differ from you | The Mirror; verse.py | todo |
 | L10 | The newest One Word episodes, all in one place (like L01) | Track A log | todo |
+| L11 | The three selves the Qur'an names (ammarah 12:53, lawwamah 75:2, mutma'innah 89:27) and what each asks of you | The Evil I theme; verse.py + the book's own lines on the self (verify each run in both sources) | todo |
+| L12 | The names the Qur'an gives itself (al-Furqan, Huda, Shifa', Nur, Dhikr…), each with its verse | Hold Firmly theme ("the Qur'an first"); verse.py + Saheeh + Hold Firmly lines | todo |
+| L13 | The du'a that ends Surah al-Baqarah (2:285–286), line by line | My Prayer theme; verse.py (check both verses run by run) + Saheeh; complete-set du'a list (AMEEN/DUA keywords) | todo |
+| L14 | Six ways the Qur'an tells us to speak (qawlan sadida, karima, layyina, ma'rufa, baligha, maysura) | The Mirror theme; verse.py + Saheeh + The Mirror lines on speech | todo |
 
 ## Results
 Compare saves, shares and comments per 1,000 views with Track A, Track B and the quiz in the Monday/Thursday audit.
