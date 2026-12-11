@@ -377,5 +377,25 @@
   },
   "source": "mirror",
   "note": "Scheduled run. Today's entry was already in the mirror at 10:17 SGT. Carousel to IG, FB and TikTok photo mode (autoAddMusic; TikTok title = the hook, description = full caption); firstComment on IG/FB (the reflection's 'To sit with' question). Direct curl PUT uploads (all 200). Quote slide = the reflection's English of al-Ma'idah 5:8. Hook score carries hookscore's capitalised-word SPECIFICITY quirk (see hooks.md). No slideshow reel: the test closed 3 Dec (research/learnings.md)."
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "what-turns-disagreement-into-conflict",
+  "book": "Hold Firmly",
+  "slides": 10,
+  "reel_slides": 7,
+  "reel_duration_s": 42.4,
+  "cover_hook": "The Companions differed. They stayed brothers.",
+  "hook_score": 42.2,
+  "zernio_post_ids": {
+   "carousel": "6b1b6356b110c01c309dcb03",
+   "slideshow_youtube": "6b1b636107ff2e1b75ef6980"
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-11T12:30:00+08:00",
+   "slideshow_youtube": "2026-12-11T16:30:00+08:00"
+  },
+  "source": "mirror",
+  "note": "Scheduled run, first under the GROWTH SPRINT rules. Reflection not in the mirror at 10:17 SGT; appeared after the second on-demand mirror run (10:36 SGT). Subject-first cover (hookscore logged only). Instagram caption 498 characters, one 'Send this to someone who...' ask, subject hashtags only. Carousel to IG, FB and TikTok photo mode (autoAddMusic; TikTok title = hook, description = full caption); firstComment on IG/FB/YT = the reflection's 'To sit with' question. Slideshow to YouTube Shorts only (not IG/FB, sprint rule 6), music zeroed under the 8:46 quote slide (-91 dB). Direct curl PUT uploads (all 200)."
  }
 ]
