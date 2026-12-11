@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-The Mirror · 10 Dec 2026 ·
+Hold Firmly · 11 Dec 2026 ·
+### What turns disagreement into conflict?
+
+Hold Firmly’s fourth chapter says the Qur’an does not warn against difference itself, but against what happens when each side starts seeking victory instead of truth.
+Read the reflection · The Mirror · 10 Dec 2026 ·
 ### Should we be just to people we dislike?
 
 The Mirror asks us to deal with people by what they do, and to keep justice level even towards those we dislike.
@@ -71,10 +75,6 @@ Read the reflection · The Evil I · 8 Dec 2026 ·
 ### Should we destroy the self, or purify it?
 
 The Evil I separates three words we often blur, the self, the ego and desire, and finds that the Qur’an asks us to purify the self, not to destroy it.
-Read the reflection · Hold Firmly · 7 Dec 2026 ·
-### When does disagreement become division?
-
-Hold Firmly’s third chapter says division begins not when Muslims differ, but when they forget the rank of what they differ over.
 Read the reflection ·
 
 Watch and follow
