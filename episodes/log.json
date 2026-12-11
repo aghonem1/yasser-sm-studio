@@ -1632,6 +1632,56 @@
    ],
    "check": "frame 0 no text, figure moving by 0.3 s, no series label; whisper-ar hears the connected rabbighfir-li on both readings (as B14); music −240 dB in the phrase and silent-beat windows; mix −14.0 LUFS, TP −1.4 dB; parakeet transcribes every English line.",
    "version": "v1 (kit v2; say-along: one place, one calm camera with a slow push-in, one mood; phrase reading slowed 0.85 with pauses by scripts/episodes/b16_slow.py)"
+  },
+  {
+   "track": "A",
+   "n": 24,
+   "word": "رَسُول",
+   "slug": "rasul",
+   "date": "2026-12-12",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.1 p.9–10 (The Difference Between Ignorance and Rejection: 'Ignorance is not the same as deliberate rejection.'; 'Some people encounter Islam through the honesty and mercy of a good Muslim. Others encounter it through anger, injustice or frightening images presented in the media. Some are able to read the Qur'an in a language they understand, while others know Islam only through incomplete translations…'; 'Can we honestly say that all these people have received and understood the same message?'; 17:15 'We would never punish until We had sent a messenger.'; 'The verse expresses a fundamental principle of divine justice: responsibility follows clear communication.'; 'If God, who fully knows every heart, establishes the truth before holding people to account, how can we—who see only the surface—rush to judge them?'), p.8 ('A person cannot deliberately hide a truth that has never reached him'), Ch.2 p.15 ('Truth does not reach everyone in the same form.'), p.11 ('What reached him? How was it presented?')",
+   "verses": [
+    "17:15"
+   ],
+   "backlog_row": 28,
+   "duration_s": 64.0,
+   "short_cut_s": 23.4,
+   "hook": "Before God holds anyone to account, He does one thing first.",
+   "hook_onscreen": "frame 0: a dark house, a dim scale, a sealed letter already flying along a dotted path to the house, no text; BEFORE GOD HOLDS / ANYONE TO ACCOUNT / ONE THING FIRST types in with the voice from 0.1 s; رَسُول at 1.0 s; on 'first' the letter lands, the house lights, then the scale",
+   "hook_type": "subject-first: what God does before any account (the backlog's spoken opening trimmed from 14 to 11 words)",
+   "hook_score": 63.2,
+   "test": "sprint-v1",
+   "end_question": "How did Islam first reach the people around you: a good Muslim, the media, or a translation? (first comment; the reel ends on the sendable line 'Ignorance is not the same as rejection. Before you judge anyone, ask: what reached them?')",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b1c8012eda431c83584ec41",
+    "episode_tt_yt": "6b1c801feda431c83584ec81",
+    "short_yt": "6b1c8031d991176713da029f",
+    "short_ig_trial": "6b1c8037bbba0b128b8aadd4"
+   },
+   "dm_automation_ids": [
+    "6b1c802813d0a39dd887aed0",
+    "6b1c8029451750359ff67974"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/what-does-kufr-really-mean/ (The Mirror Ch.1; quotes 17:15 and 'what actually reached this person'; read via the studio's site mirror, the yasserfares-site repo could not be cloned from this scheduled run)",
+   "scheduled_for": {
+    "episode": "2026-12-12T19:00:00+08:00",
+    "short_cut": "2026-12-12T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-12_the-mirror_one-word-24-rasul_9x16_v1.mp4 / _cover.jpg (frame at 3.9 s: the full hook headline, رَسُول, the letter landing on the house)",
+    "2026-12-12_the-mirror_one-word-24-rasul_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 14.6 s: A PERSON CANNOT HIDE / A TRUTH THAT / NEVER REACHED HIM, the letter fallen at the gap, red ✗)"
+   ],
+   "short_cut": "0.00–11.10 s (hook + rasūl + 17:15, verse window music-free as in the episode) + 18.30–22.00 s ('A person cannot hide a truth that has never reached him.') + 55.38–64.03 s (sendable line 'Before you judge anyone, ask: what reached them?' + end card); 50–60 ms audio fades at the cuts",
+   "short_ig": "scheduled as an Instagram Trial Reel (trialParams SS_PERFORMANCE); Zernio warned again that Instagram publishes Trial Reels only for accounts with 200+ followers (97 on 11 Dec), so it will likely be refused",
+   "short_tiktok": "not posted (growth sprint rule 6)",
+   "voice": "one HeyGen generation (no re-take); split.py trims gaps only; KEEP_LONG holds the sendable line ~3 s before the end card",
+   "check": "whisper-ar hears رسول on src.wav 5.8–6.75 s and on the mix 5.3–6.2 s. Mix -14.0 LUFS, true peak -1.2 dB (short -14.0 / -1.4); music -240 dB in the verse window 6.83–11.55 s (SFX there whooshes only); parakeet transcribes every line of the mix ('Others,' confirmed on its own slice) and of the short. QA gate (qa_oneword.mjs 5): PASSED (after lowering the letter's arc off the hook's Arabic word). Frame 0: no text; no header/series line before the end card. Review: stills at every scene peak, 1 fps contact sheets of both videos.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit; new kit prop Letter (lit / smudge / tear); through-line: a sealed letter (the message, never a person): reaches the house before the scale lights, stands before the scale under the verse, falls into a gap (never reached), arrives clear / smudged / torn, four unequal letters with ≠, letter → scale again in the turn, travels to the hook's house at the callback while the scale stays dim",
+   "note": "ep23's Instagram reel did not publish on 11 Dec (Zernio: 'Your Instagram account has been restricted'; the post is 'partial', Facebook went out). The Instagram account showed healthy again on 11 Dec 22:57 UTC and B16 published on Instagram at 15:15 UTC."
   }
  ]
 }

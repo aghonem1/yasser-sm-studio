@@ -1,0 +1,15 @@
+One Word · 24 · رَسُول (rasūl) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 12 Dec 2026 SGT)
+Sources: The Mirror Ch.1 p.9–10 "The Difference Between Ignorance and Rejection" ("Ignorance is not the same as deliberate
+rejection."; "Some people encounter Islam through the honesty and mercy of a good Muslim. Others encounter it through anger,
+injustice or frightening images presented in the media. Some are able to read the Qur'an in a language they understand, while
+others know Islam only through incomplete translations, hostile accounts or the poor conduct of some Muslims. Can we honestly
+say that all these people have received and understood the same message?"; 17:15 in the book's English "We would never punish
+until We had sent a messenger."; "The verse expresses a fundamental principle of divine justice: responsibility follows clear
+communication."; "If God, who fully knows every heart, establishes the truth before holding people to account, how can we—who
+see only the surface—rush to judge them?"); p.8 ("A person cannot deliberately hide a truth that has never reached him");
+Ch.2 p.15 ("Truth does not reach everyone in the same form."); p.11 ("What reached him? How was it presented?").
+17:15 words 15–20 via quran/verse.py (sources agree). No root letters spoken: the book gives none for this word.
+Verse window (no music): lines 3–5 ("God says:" + 17:15) until the page glides at line 6.
+ASR: whisper-ar hears رسول on src.wav 5.8–6.75 s; no re-take.
+
+[thoughtful] Before God holds anyone to account, He does one thing first. The Qur'an's word: رَسُول. A messenger. [serious] God says: "We would never punish until We had sent a messenger." [thoughtful] The Mirror calls this a principle of divine justice: responsibility follows clear communication. A person cannot hide a truth that has never reached him. And truth does not reach everyone in the same form. Some meet Islam through the honesty and mercy of a good Muslim. Others, through anger, injustice, or frightening images in the media. Some read the Qur'an in a language they understand. Others, only through incomplete translations. [lowering their voice] Have they all received the same message? [serious] If God, who fully knows every heart, establishes the truth before holding people to account, how can we, who see only the surface, rush to judge them? [warm] Ignorance is not the same as rejection. Before you judge anyone, ask: what reached them? One Qur'anic word a day. Follow for tomorrow's.

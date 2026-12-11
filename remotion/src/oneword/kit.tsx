@@ -988,3 +988,32 @@ export const Plus: React.FC<{x: number; y: number; s: number; o?: number}> = ({x
     <path d="M -8 -58 L -8 -24 M -58 -8 L -26 -8" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.5} />
   </P>
 );
+
+// =====================================================================================
+// props added for ep24 (rasul, 12 Dec 2026), same style
+// =====================================================================================
+/** a sealed letter (the message a messenger carries; never a person). lit 0→1 adds the halo; smudge 0→1 greys it and lays dark
+ *  blots over it (the message reached someone distorted); tear 0→1 tears its right third away along a jagged edge (incomplete). */
+export const Letter: React.FC<{x: number; y: number; s: number; o?: number; rot?: number; lit?: number; smudge?: number; tear?: number}> =
+  ({x, y, s, o = 1, rot = 0, lit = 0, smudge = 0, tear = 0}) => {
+  const sm = clamp(smudge), tr = outCubic(clamp(tear));
+  const cut = 'M -100 -80 L 26 -80 L 14 -50 L 34 -24 L 16 4 L 32 30 L 12 58 L 24 80 L -100 80 Z';
+  return <P x={x} y={y} s={s} o={o} rot={rot} glow={0.1 + 0.6 * lit * (1 - sm)}>
+    {lit > 0 && <circle cx={0} cy={0} r={98} fill="url(#kHaloW)" opacity={lit * (1 - sm)} />}
+    <defs><clipPath id="kLetterCut"><path d={cut} /></clipPath></defs>
+    {tr > 0 && <g transform={`translate(${30 * tr} ${46 * tr}) rotate(${18 * tr} 40 0)`} opacity={1 - tr}>
+      <path d="M 26 -80 L 14 -50 L 34 -24 L 16 4 L 32 30 L 12 58 L 24 80 L 84 54 L 84 -54 Z" fill="url(#kSand)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+    </g>}
+    <g clipPath={tr > 0 ? 'url(#kLetterCut)' : undefined}>
+      <rect x={-84} y={-56} width={168} height={112} rx={8} fill={sm > 0.5 ? 'url(#kSlate)' : 'url(#kSand)'} stroke={OUT} strokeWidth={5} />
+      <path d="M -82 -52 L 0 12 L 82 -52" stroke={OUT} strokeWidth={4} fill="none" strokeLinejoin="round" />
+      <path d="M -82 54 L -26 -8 M 82 54 L 26 -8" stroke={OUT} strokeWidth={3} fill="none" opacity={0.5} />
+      <path d="M -70 -40 L -20 -2" stroke="#fff8e6" strokeWidth={5} strokeLinecap="round" opacity={0.5 * (1 - sm)} />
+      {sm > 0 && [[-46, -22, 26], [30, 24, 32], [-14, 34, 20], [52, -30, 18]].map(([cx, cy, r], i) =>
+        <ellipse key={i} cx={cx} cy={cy} rx={r * clamp(sm * 4 - i)} ry={r * 0.72 * clamp(sm * 4 - i)} fill="#1b2438" opacity={0.78} />)}
+    </g>
+    {tr > 0 && <path d="M 26 -80 L 14 -50 L 34 -24 L 16 4 L 32 30 L 12 58 L 24 80" stroke={RED} strokeWidth={5} fill="none" strokeLinejoin="round" opacity={tr} />}
+    <circle cx={0} cy={12} r={19} fill={sm > 0.5 ? '#6b5a5a' : 'url(#kRed)'} stroke={OUT} strokeWidth={4} />
+    <path d="M -7 6 L 7 18 M 7 6 L -7 18" stroke="#f3c2b5" strokeWidth={3} strokeLinecap="round" opacity={0.6 * (1 - sm)} />
+  </P>;
+};
