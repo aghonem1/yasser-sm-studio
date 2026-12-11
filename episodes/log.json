@@ -1599,6 +1599,39 @@
    ],
    "test": "growth-sprint-list",
    "note": "Backlog L07 (Marital Repair theme; previous list L06 The Mirror). First list built after the growth sprint: intro builds from blank paper, hook = a promised set, caption ≤500 chars with one share ask, comment invitation in the first comment. Arabic runs 4:1 (5-11), 30:21 (5-9, 13-19), 2:187, 4:21, 4:19 (21-22), 4:35, 25:74 identical in both verse.py sources and through display.py; whole-verse checks fail for 4:1, 30:21 and 4:19 on words not shown; 30:21 مودة itself differs (U+08F0 vs U+0657), so affection has no card. Zoomed crops checked (open tanween on nafsin wahidatin, libasun, ghalizan, islahan, a'yunin). English: 4:1, 2:187, 4:19, 25:74 Saheeh International verbatim; The Language of Marital Repair pp.145 (x2, the book's own comment on 30:21), 141 (on islah in 4:35) and 76 (beside 4:21, shared theme), checked by script; nothing from the book's discussion of 4:34. New symbols: sprout, nest, umbrella, robe, scroll, mended. Loudness -14.4 LUFS, peak -1.4 dBFS. Captions: IG 77.4 PASS / READY, FB 75.5 PASS (only the required link flagged), TT 77.0 READY, YT 85.9 (link + long first line flagged), after 2 rounds. DM: the islah reel + the two-verses-one-movement-towards-repair reflection, buttons Free reflections and the Marital Repair book, 406 chars."
+  },
+  {
+   "track": "B",
+   "id": "b16",
+   "n": 16,
+   "word": "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
+   "slug": "rabbi-ghfir-li-say-along",
+   "date": "2026-12-11",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.8 'Between the Two Prostrations: Need for Forgiveness', p.46–47",
+   "verses": [],
+   "duration_s": 23.9,
+   "hook": "Between your two sujuds, you sit in stillness. And you ask.",
+   "hook_type": "subject-first: the moment in prayer",
+   "hook_score": 58.4,
+   "test": "sprint-say-along",
+   "music": "ambient-v2",
+   "end_question": "Which word from My Prayer's Chapter Eight stays with you: stillness, forgiveness, or nearness? One word below.",
+   "last_line": "The heart never outgrows nearness.",
+   "zernio_post_id": "6b1b91c8fd08dbfd48af3a36",
+   "zernio_post_id_tt_yt": "6b1b91d63dd6ae62b3557547",
+   "dm_automation_ids": [
+    "6b1b91e925a33a60e353e077",
+    "6b1b91e9fbafb5eab6726975"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/where-does-repentance-begin/",
+   "scheduled_for": "2026-12-11T23:15+08:00",
+   "files": [
+    "2026-12-11_my-prayer_phrase-16-rabbi-ghfir-li-say-along_9x16_v1.mp4",
+    "2026-12-11_my-prayer_phrase-16-rabbi-ghfir-li-say-along_9x16_v1_cover.jpg"
+   ],
+   "check": "frame 0 no text, figure moving by 0.3 s, no series label; whisper-ar hears the connected rabbighfir-li on both readings (as B14); music −240 dB in the phrase and silent-beat windows; mix −14.0 LUFS, TP −1.4 dB; parakeet transcribes every English line.",
+   "version": "v1 (kit v2; say-along: one place, one calm camera with a slow push-in, one mood; phrase reading slowed 0.85 with pauses by scripts/episodes/b16_slow.py)"
   }
  ]
 }

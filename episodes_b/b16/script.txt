@@ -1,0 +1,26 @@
+Track B · 16 · رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي (Rabbi-ghfir li ×2) — the first SAY-ALONG (RUNBOOK_B "Say-along variant"; learnings GROWTH SPRINT rule 10). 11 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt). Duration 23.9 s.
+Source: My Prayer, Ch.8 "Between the Two Prostrations: Need for Forgiveness", printed p.46–47 ("You raise your head with the takbir and sit in stillness.
+Among the established words are: Rabbi-ghfir li, Rabbi-ghfir li - My Lord, forgive me; my Lord, forgive me. … it teaches that you never become independent of
+forgiveness, even in the heart of worship. … The heart does not outgrow nearness and the servant does not outgrow another return.")
+The phrase is said exactly as the book writes it, twice; no count, number or reward. Arabic from trackb/phrases.json "jalsa" only. No Qur'an, no hadith.
+Line 3 paraphrases p.46; the last line is the one near-quote (p.47). Not used: other authentic forms, praying for parents and believers (one idea).
+
+Hook (GROWTH SPRINT rule 3; 3 subject-first options in hooks_options.txt): "Between your two sujuds, you sit in stillness. And you ask."
+  (the moment in prayer; 11 words; not a question, command or correction). hookscore 58.4, logged only, not rewritten.
+Script: [thoughtful] Between your two sujuds, you sit in stillness. And you ask. [sincere] رَبِّ اغْفِرْ لِي. [pause] رَبِّ اغْفِرْ لِي. [pause]
+  [warm] Even in the heart of worship, you never stop needing forgiveness. Say it with me in your next prayer.
+  [sincere] The heart never outgrows nearness. One phrase from your prayer, every day.
+Say-along pacing: the voice read the phrase at normal pace with short gaps, so scripts/episodes/b16_slow.py slows ONLY the two readings (rubberband
+  tempo 0.85, pitch and formants kept) and adds 0.8 s / 0.7 s of silence after them, plus a 1.2 s silent beat after "…next prayer." in which the phrase
+  lights word by word on screen for the viewer to say (no voice, no music). Word times remapped (spoken_orig.json → spoken.json).
+Arabic check (whisper-ar): src "رب بغفر لي" / "راب بغفر لي" (the connected rabbighfir-li, as B14, accepted there as not a wrong word); after slowing
+  "راب بغفرلي" / "راب بغفر لي"; final mix "ربيك فرلي" / "راب بيغفر لي". English (parakeet) on the final mix: every line.
+Audio: MUSIC=ambient, one mood (dawn); music hard-zeroed (−240 dB, verified on music.wav) over the two readings with their pauses (4.68–9.64 s) and the
+  silent beat (16.12–17.59 s), whooshes only there. No walk, so no footsteps. Mix −14.0 LUFS, true peak −1.4 dBFS.
+First comment question: "Which word from My Prayer's Chapter Eight stays with you: stillness, forgiveness, or nearness? One word below."
+Captions: humanize → detect, 3 rounds: PASS ig 76.7, fb 77.7, tt 78.0, yt 77.7; first comments 73.2 REVIEW (short lines). caption.py: ig READY; fb/yt
+  WARN on the runbook-required tracked book link; tt/fb/yt WARN "no call to action" (its keyword list does not know "Send this to someone…").
+DM reflection: where-does-repentance-begin (The Evil I): still no approved My Prayer reflection on forgiveness; closest topic (returning after a slip).
+Zernio: IG+FB 6b1b91c8fd08dbfd48af3a36 (trackb-b16), TikTok+YouTube 6b1b91d63dd6ae62b3557547 (trackb-b16-tt-yt), both 11 Dec 23:15 SGT.
+Comment-to-DM: IG 6b1b91e925a33a60e353e077, FB 6b1b91e9fbafb5eab6726975 (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
