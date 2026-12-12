@@ -1713,6 +1713,39 @@
    "test": "growth-sprint opening on the quiz (frame 0 = medallion with no text, hook typed in from 0.1 s, score lands by 0.6 s; series title only on the end card; no in-question progress dots); quiz spec open=sprint",
    "captions": "humanize → detect PASS (ig 78.8, fb 81.4, tt 79.6, yt 80.6) → caption.py READY ig/tt; fb/yt REVIEW only for the runbook-required tracked link; first comment 74.0 REVIEW (bonus + READ, search terms not needed)",
    "loudness": "-14.2 LUFS integrated"
+  },
+  {
+   "track": "B",
+   "id": "b17",
+   "n": 17,
+   "word": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ",
+   "slug": "as-salamu-alaykum",
+   "date": "2026-12-12",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.11 'From the Salam Back into Life - Carry the Light of Prayer' p.52–53 and 'Peace in the Gaze, the Word and the Deed' p.54",
+   "verses": [],
+   "duration_s": 51.7,
+   "hook": "The first thing you carry out of prayer is peace.",
+   "hook_type": "subject-first: what the book says the phrase does",
+   "hook_score": 52.2,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "Chapter 11 of My Prayer names three places the salam goes with you: your look, your words, your hands. Which is hardest? One word below.",
+   "last_line": "Between Allahu Akbar and the salam, you're rebuilt. After it, you're tested.",
+   "zernio_post_id": "6b1ce3dde1efe481769f0edd",
+   "zernio_post_id_tt_yt": "6b1ce3ed0bb0cb8895f5b9de",
+   "dm_automation_ids": [
+    "6b1ce3fc56439ed04cf872b3",
+    "6b1ce3fc0de45a978d73e58e"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-prayer-separate-from-the-rest-of-life/",
+   "scheduled_for": "2026-12-12T23:15+08:00",
+   "files": [
+    "2026-12-12_my-prayer_phrase-17-as-salamu-alaykum_9x16_v1.mp4",
+    "2026-12-12_my-prayer_phrase-17-as-salamu-alaykum_9x16_v1_cover.jpg"
+   ],
+   "check": "frame 0 no text, head lifts by 0.3 s, no series label, phrase enters with the voice at 3.0 s; whisper-ar hears السلام عليكم ورحمة الله / السلام عليكم / الله أكبر in src and mix; no verse, no music mask needed; mix −14.0 LUFS, TP −1.2 dB; parakeet transcribes every English line (line 4 and 8 confirmed on their own windows).",
+   "version": "v1 (kit v2, sprint-built: road with three people met after prayer, two pull-backs at zoom 0.3, push-ins on the phrase and on 'the message hasn't', last line large)"
   }
  ]
 }

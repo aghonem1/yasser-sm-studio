@@ -1,0 +1,18 @@
+Track B · 17 · السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ (As-salamu 'alaykum wa rahmatullah) — sprint-v2 build (GROWTH SPRINT, research/learnings.md). 12 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt). Duration 51.7 s (122 spoken words).
+Source: My Prayer, Ch.11 "From the Salam Back into Life - Carry the Light of Prayer", printed p.52–53, and "Peace in the Gaze, the Word and the Deed", p.54.
+  One short quote (the book's English of the phrase, p.52); the last line is a close paraphrase of p.53; everything else paraphrases p.52–54.
+  Not used: Qur'an 29:45 and "When Prayer Remains Present in Life" (p.55, outside the cited section). No hadith, no verse window.
+Phrase Arabic from trackb/phrases.json "taslim" (and "takbir" for the last line) only.
+Hook (GROWTH SPRINT rule 3; 3 subject-first options in hooks_options.txt): "The first thing you carry out of prayer is peace."
+  (what the book says the phrase does, p.53; 10 words). hookscore 52.2, logged only, not rewritten.
+Last line (sendable, said and shown large): "Between Allahu Akbar and the salam, you're rebuilt. After it, you're tested." (p.53)
+Arabic check (whisper-ar): src and final mix "السلام عليكم ورحمة الله", "السلام عليكم", "بين الله أكبر". No re-take needed.
+English (parakeet) on the final mix: every line (lines 4 and 8 confirmed on their own windows; the full-file pass slurred them under SFX).
+Audio: MUSIC=ambient, moods dawn → gold → night → dawn → dusk → night → gold → dawn; footsteps on the three walks. Mix −14.0 LUFS, true peak −1.2 dBFS.
+First comment question: "Chapter 11 of My Prayer names three places the salam goes with you: your look, your words, your hands. Which is hardest? One word below."
+Captions: humanize → detect, 3 rounds: PASS ig 87.8, fb 90.2, tt 90.4, yt 90.2; first comments 85.0 PASS. caption.py: WARN "hook is concrete"
+  (no number in line 1); fb/yt WARN on the runbook-required tracked book link. IG/TT 489–492 characters; FB/YT 535–536 with the required tracked link.
+DM reflection: is-prayer-separate-from-the-rest-of-life (My Prayer; prayer reaching out into life), no approved reflection on the salam yet.
+Zernio: IG+FB 6b1ce3dde1efe481769f0edd (trackb-b17), TikTok+YouTube 6b1ce3ed0bb0cb8895f5b9de (trackb-b17-tt-yt), both 12 Dec 23:15 SGT.
+Comment-to-DM: IG 6b1ce3fc56439ed04cf872b3, FB 6b1ce3fc0de45a978d73e58e (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
