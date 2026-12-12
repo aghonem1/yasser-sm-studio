@@ -3,43 +3,37 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep24 rasul (the last two lines are the follow line, spoken over the end card)
-    ('Before God holds anyone to account, He does one thing first.', 0, 10),
-    ("The Qur'an's word: rasūl.", 11, 14),
-    ('A messenger.', 15, 16),
-    ('God says:', 17, 18),
-    ('“We would never punish', 19, 22),
-    ('until We had sent a messenger.”', 23, 28),
-    ('The Mirror calls this', 29, 32),
-    ('a principle of divine justice:', 33, 37),
-    ('responsibility follows', 38, 39),
-    ('clear communication.', 40, 41),
-    ('A person cannot hide a truth', 42, 47),
-    ('that has never reached him.', 48, 52),
-    ('And truth does not reach everyone', 53, 58),
-    ('in the same form.', 59, 62),
-    ('Some meet Islam', 63, 65),
-    ('through the honesty and mercy of a good Muslim.', 66, 74),
-    ('Others, through anger, injustice,', 75, 78),
-    ('or frightening images in the media.', 79, 84),
-    ('Some read the Qur’an', 85, 88),
-    ('in a language they understand.', 89, 93),
-    ('Others, only through incomplete translations.', 94, 98),
-    ('Have they all received the same message?', 99, 105),
-    ('If God, who fully knows every heart,', 106, 112),
-    ('establishes the truth before holding people to account,', 113, 120),
-    ('how can we, who see only the surface,', 121, 128),
-    ('rush to judge them?', 129, 132),
-    ('Ignorance is not the same as rejection.', 133, 139),
-    ('Before you judge anyone,', 140, 143),
-    ('ask: what reached them?', 144, 147),
-    ("One Qur'anic word a day.", 148, 152),
-    ("Follow for tomorrow's.", 153, 155),
+LINES = [   # ep25 al-adl (the last two lines are the follow line, spoken over the end card)
+    ("Returning a greeting is justice. The Qur'an commands a second thing.", 0, 10),
+    ('The first is al-‘adl: justice.', 11, 15),
+    ('It gives people what is rightly theirs.', 16, 22),
+    ('God says:', 23, 24),
+    ('“Surely, God commands justice and kindness.”', 25, 30),
+    ('Kindness goes further.', 31, 33),
+    ('It adds generosity, care and grace.', 34, 39),
+    ('We act justly when we return a greeting.', 40, 47),
+    ('We act kindly when we return it with something better.', 48, 57),
+    ('We act justly when we do not harm a neighbour.', 58, 67),
+    ('We act kindly when we ask about him,', 68, 75),
+    ('support him, and stand beside him in difficulty.', 76, 83),
+    ('Justice prevents harm.', 84, 86),
+    ('Kindness actively creates good.', 87, 90),
+    ('Justice is the foundation', 91, 94),
+    ('upon which a good society stands.', 95, 100),
+    ('Kindness is the warmth', 101, 104),
+    ('that makes it worth living in.', 105, 110),
+    ('Islam does not seek only a society', 111, 117),
+    ('whose members avoid wronging one another.', 118, 123),
+    ('It seeks a society in which they help one another.', 124, 133),
+    ('Return the greeting.', 134, 136),
+    ('Then return it with something better.', 137, 142),
+    ("One Qur'anic word a day.", 143, 147),
+    ("Follow for tomorrow's.", 148, 150),
 ]
-VOICE_END_LINE = 29   # ep24: the end card starts with the follow line
+VOICE_END_LINE = 23   # ep25: the end card starts with the follow line
 MERGE = {}
-MAXG, KEEP_LONG = 0.27, {0: 0.35, 2: 0.35, 5: 0.5, 9: 0.4, 11: 0.4, 13: 0.3, 15: 0.3, 17: 0.4, 20: 0.4, 21: 0.5, 23: 0.3, 25: 0.5, 26: 0.4, 28: 1.8}
-PAD = {29: 1.3}   # ep24: hold the sendable line before the end card (KEEP_LONG[28] keeps it)
+MAXG, KEEP_LONG = 0.27, {0: 0.35, 2: 0.35, 4: 0.5, 6: 0.3, 8: 0.4, 11: 0.4, 13: 0.4, 15: 0.3, 17: 0.4, 19: 0.3, 20: 0.5, 21: 0.3, 22: 1.8}
+PAD = {23: 1.3}   # ep25: hold the sendable line before the end card (KEEP_LONG[22] keeps it)
 DROP = []
 LEAD = 0.03
 ENDCARD = 3.2

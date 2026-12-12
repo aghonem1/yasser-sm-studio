@@ -1746,6 +1746,55 @@
    ],
    "check": "frame 0 no text, head lifts by 0.3 s, no series label, phrase enters with the voice at 3.0 s; whisper-ar hears السلام عليكم ورحمة الله / السلام عليكم / الله أكبر in src and mix; no verse, no music mask needed; mix −14.0 LUFS, TP −1.2 dB; parakeet transcribes every English line (line 4 and 8 confirmed on their own windows).",
    "version": "v1 (kit v2, sprint-built: road with three people met after prayer, two pull-backs at zoom 0.3, push-ins on the phrase and on 'the message hasn't', last line large)"
+  },
+  {
+   "track": "A",
+   "n": 25,
+   "word": "العَدْل",
+   "slug": "al-adl",
+   "date": "2026-12-13",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.4 p.35–36 (Beyond Fairness: 'Justice gives people what is rightly theirs. Kindness goes further by adding generosity, care and grace. We act justly when we return a greeting. We act kindly when we return it with something better. We act justly when we do not harm a neighbour. We act kindly when we ask about him, support him and stand beside him in difficulty.'; 16:90 'Surely, God commands justice and kindness.'; 'Justice is the foundation upon which a good society stands. Kindness is the warmth that makes it worth living in. Justice prevents harm. Kindness actively creates good. Islam does not seek only a society whose members avoid wronging one another; it seeks a society in which they help one another.')",
+   "verses": [
+    "16:90"
+   ],
+   "backlog_row": 29,
+   "duration_s": 63.3,
+   "short_cut_s": 20.1,
+   "hook": "Returning a greeting is justice. The Qur'an commands a second thing.",
+   "hook_onscreen": "frame 0: a grey greeting bubble already gliding towards a tilted dim scale, a dim lantern beside it, no text; RETURNING A GREETING / IS JUSTICE / A SECOND THING types in with the voice from 0.1 s; العَدْل at 1.0 s; the bubble lands on the left pan, a gold reply lands on the right pan on 'justice' and the scale levels; the lantern flickers on 'second'",
+   "hook_type": "subject-first: the returned greeting (the backlog's spoken opening with 'Someone greets you.' dropped, 13 → 10 words)",
+   "hook_score": 40.8,
+   "test": "sprint-v1",
+   "end_question": "Which is harder for you: returning a salam with something better, or standing beside a neighbour in difficulty? (first comment; the reel ends on the sendable line 'Return the greeting. Then return it with something better.')",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b1dd274262d9faf9f808f4d",
+    "episode_tt_yt": "6b1dd2818de4aca34f75c6ea",
+    "short_yt": "6b1dd2a28de4aca34f75c787",
+    "short_ig_trial": "6b1dd2a38de4aca34f75c790"
+   },
+   "dm_automation_ids": [
+    "6b1dd28ee0fbb18db2d8ff17",
+    "6b1dd28e23bb92ba10c50181"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/should-we-be-just-to-people-we-dislike/ (The Mirror Ch.2; justice as a balanced scale kept level for everyone; read via the studio's site mirror, mirror/site 12 Dec, the yasserfares-site repo could not be cloned from this scheduled run)",
+   "scheduled_for": {
+    "episode": "2026-12-13T19:00:00+08:00",
+    "short_cut": "2026-12-13T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-13_the-mirror_one-word-25-al-adl_9x16_v1.mp4 / _cover.jpg (frame at 3.0 s: RETURNING A GREETING / IS JUSTICE, العَدْل, the level scale with both bubbles, the dim lantern)",
+    "2026-12-13_the-mirror_one-word-25-al-adl_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 10.3 s: WE ACT KINDLY / SOMETHING BETTER, JUSTLY | KINDLY cards with the gift on the reply)"
+   ],
+   "short_cut": "0.00–4.70 s (hook) + 19.50–25.42 s ('We act justly when we return a greeting. We act kindly when we return it with something better.'; video from 19.82 s with the first frame held 0.32 s and the last held 0.18 s, so no page glide shows) + 53.85–63.29 s (sendable line + end card; video from 54.17 s, first frame held 0.32 s); no verse card; 50–60 ms audio fades at the cuts",
+   "short_ig": "scheduled as an Instagram Trial Reel (trialParams SS_PERFORMANCE); Zernio warned again that Instagram publishes Trial Reels only for accounts with 200+ followers (97 on 12 Dec), so it will likely be refused",
+   "short_tiktok": "not posted (growth sprint rule 6)",
+   "voice": "one HeyGen generation (no re-take); split.py trims gaps only; KEEP_LONG[22] + PAD[23] hold the sendable line before the end card",
+   "check": "whisper-ar hears العدل on src.wav 6.15–7.0 s. Mix -14.0 LUFS, true peak -1.0 dB (short -14.1 / -1.8); music -240 dB in the verse window 9.44–14.45 s (SFX there whooshes only); parakeet transcribes every line of the mix (lines at the 15 s chunk boundaries confirmed on their own slices) and of the short. QA gate (qa_oneword.mjs 5): PASSED (after grouping tags with their props, separating the neighbour props and fitting the callback headline). Frame 0: no text; no header/series line before the end card. Review: stills at every scene peak, full-size zoom of the 16:90 card, 1 fps contact sheet of the episode, 2 fps of the short.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit (no new kit props); through-line: a greeting and its reply as two speech bubbles on a scale (justice = equal weight) beside a lantern (kindness = warmth): dim in the hook, lit under the verse on 'kindness', lights the houses of the society, and at the callback the reply carries a gift while the lantern glows"
   }
  ]
 }
