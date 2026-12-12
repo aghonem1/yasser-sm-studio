@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-Hold Firmly · 11 Dec 2026 ·
+The Evil I · 12 Dec 2026 ·
+### Does Satan make us sin?
+
+The Evil I’s fourth chapter takes away the excuse “Satan made me do it” and shows how much weaker, and how much more persuasive, he is than we imagine.
+Read the reflection · Hold Firmly · 11 Dec 2026 ·
 ### What turns disagreement into conflict?
 
 Hold Firmly’s fourth chapter says the Qur’an does not warn against difference itself, but against what happens when each side starts seeking victory instead of truth.
@@ -71,10 +75,6 @@ Read the reflection · The Mirror · 10 Dec 2026 ·
 ### Should we be just to people we dislike?
 
 The Mirror asks us to deal with people by what they do, and to keep justice level even towards those we dislike.
-Read the reflection · My Prayer · 9 Dec 2026 ·
-### Is al-Fatihah a recitation or a conversation?
-
-Al-Fatihah is not a passage repeated from memory but a conversation, and it opens with the name of the One whose mercy comes first.
 Read the reflection ·
 
 Watch and follow
