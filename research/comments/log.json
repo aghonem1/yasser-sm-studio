@@ -107,6 +107,15 @@
       "comment": "❤️❤️❤️",
       "reply": "So good to see you back. Thank you for watching again 🤍",
       "time": "2026-12-08T13:12:00Z"
+    },
+    {
+      "id": "7718276035733275393",
+      "platform": "tiktok",
+      "post": "7718065445299080469",
+      "author": "nsamee25",
+      "comment": "❤️❤️❤️",
+      "reply": "Always lovely to see your hearts here. May Allah accept your prayers 🤍",
+      "time": "2026-12-12T13:15:00Z"
     }
   ],
   "skipped": [
@@ -136,6 +145,15 @@
       "comment": "Subhan 'Allah'",
       "reason": "duplicate: same author's near-identical comment a minute later was answered",
       "time": "2026-12-07T13:14:00Z"
+    },
+    {
+      "id": "17895576294455641",
+      "platform": "instagram",
+      "post": "18110886170209629",
+      "author": "karkademami",
+      "comment": "READ",
+      "reason": "READ keyword: handled by the comment-to-DM automation on this post (b12), no public reply from this task",
+      "time": "2026-12-12T13:15:00Z"
     }
   ]
 }
