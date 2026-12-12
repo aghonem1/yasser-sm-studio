@@ -397,5 +397,25 @@
   },
   "source": "mirror",
   "note": "Scheduled run, first under the GROWTH SPRINT rules. Reflection not in the mirror at 10:17 SGT; appeared after the second on-demand mirror run (10:36 SGT). Subject-first cover (hookscore logged only). Instagram caption 498 characters, one 'Send this to someone who...' ask, subject hashtags only. Carousel to IG, FB and TikTok photo mode (autoAddMusic; TikTok title = hook, description = full caption); firstComment on IG/FB/YT = the reflection's 'To sit with' question. Slideshow to YouTube Shorts only (not IG/FB, sprint rule 6), music zeroed under the 8:46 quote slide (-91 dB). Direct curl PUT uploads (all 200)."
+ },
+ {
+  "date": "2026-12-12",
+  "slug": "does-satan-make-us-sin",
+  "book": "The Evil I",
+  "slides": 10,
+  "reel_slides": 7,
+  "reel_duration_s": 45.7,
+  "cover_hook": "Satan knocks. He carries no key.",
+  "hook_score": 40.8,
+  "zernio_post_ids": {
+   "carousel": "6b1cb03508d87dab62c41d8b",
+   "slideshow_youtube": "6b1cb040f7c1ecbfb578a7c5"
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-12T12:30:00+08:00",
+   "slideshow_youtube": "2026-12-12T16:30:00+08:00"
+  },
+  "source": "mirror",
+  "note": "Scheduled run under the GROWTH SPRINT rules. Reflection appeared after one on-demand mirror run (10:18 SGT). Subject-first cover (the reflection's closing image; hookscore logged only). Instagram caption 492 characters, one 'Send this to someone who...' ask, subject hashtags only. Carousel to IG, FB and TikTok photo mode; firstComment on IG/FB/YT = the reflection's 'To sit with' question. Slideshow to YouTube Shorts only, music zeroed under the 14:22 quote and the 15:42 slide (-91 dB); 45.7 s, slightly over 45 s. Yesterday's carousel, ep23 and ep23s failed on Instagram with 'account restricted' (code 25, subcode 2207050); B16 published at 15:15 UTC and the account reads healthy today."
  }
 ]
