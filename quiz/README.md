@@ -18,6 +18,7 @@ It sits outside the daily Track A vs Track B comparison (log it with `track: "qu
 ## Make
 1. Write `quiz/qNN.json` (copy q01.json): 5 questions {q ≤ 110 chars, ar (optional), options ×4 ≤ 28 chars, correct index, explain ≤ 90 chars, source}, a bonus {q, answer, source}, end lines. Rotate the correct letter (not always B).
 2. `remotion/src/quiz/QNN.tsx` (copy Q01.tsx, import the spec) and register `qNN` in `remotion/src/Root.tsx`.
+   From q03 (12 Dec 2026) the spec sets `"open": "sprint"`: learnings sprint rule 1 for the quiz (frame 0 = a gold medallion, no text; "CAN YOU SCORE" types in from 0.1 s, "5/5?" lands by 0.6 s = the cover frame; the series title shows only on the end card; no progress dots during questions). Hyphenated names never break across lines. q01/q02 render as aired.
 3. Stills: `COMP=qNN node stills.mjs 0 150 270 300 330 1680 1755` (intro, a question, countdown, reveal, explanation, end card); check text fits.
 4. Render (`npx remotion render src/index.ts qNN out/qNN_silent.mp4 --browser-executable=/usr/bin/google-chrome --codec=h264 --crf=16 --concurrency=2`).
 5. Sound: `python3 scripts/quiz_audio.py quiz/qNN.json /tmp/qNN && ffmpeg -i /tmp/qNN/quiz_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 /tmp/qNN/quiz_mix.wav`; mux; cover = frame at 0.6 s.

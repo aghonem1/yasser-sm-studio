@@ -1,0 +1,83 @@
+{
+  "id": "q03",
+  "date": "2026-12-12",
+  "title": "THE ONE WORD CHALLENGE",
+  "episode": 3,
+  "open": "sprint",
+  "questions": [
+    {
+      "q": "Finish 16:125: \"…and discuss with them in the ___ manner.\"",
+      "ar": "وَجَٰدِلۡهُم",
+      "options": [
+        "Firmest",
+        "Quickest",
+        "Best",
+        "Plainest"
+      ],
+      "correct": 2,
+      "explain": "Win the argument, lose the heart? Dialogue is meant to reveal the truth.",
+      "source": "The Mirror, Ch.2 'The Way of Invitation' p.21-22 (16:125 in the book's English: 'Invite to the way of your Lord with wisdom and good counsel, and discuss with them in the best manner.'); One Word 18 jadilhum (6 Dec); Arabic 16:125 word 7 via quran/verse.py (sources agree) + quran/display.py"
+    },
+    {
+      "q": "Bowing in ruku', you say: Subhana Rabbi al-…",
+      "options": [
+        "A'la (Most High)",
+        "Karim (Generous)",
+        "Rahim (Merciful)",
+        "'Azim (Magnificent)"
+      ],
+      "correct": 3,
+      "explain": "In sujud it becomes al-A'la: Glory be to my Lord, the Most High.",
+      "source": "My Prayer, Ch.7 p.40 (ruku: Subhana Rabbi al-'Azim, 'Glory be to my Lord, the Magnificent') and Ch.8 p.44 (sujud: Subhana Rabbi al-A'la, 'Glory be to my Lord, the Most High'); Track B 11 (6 Dec) and 13 (8 Dec); trackb/phrases.json ruku + sujud. No Arabic on screen (it would show the answer)."
+    },
+    {
+      "q": "\"For you is your religion, and for me is mine.\" (109:6) Which surah ends with these words?",
+      "ar": "لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ",
+      "options": [
+        "Al-Kafirun",
+        "Al-Ikhlas",
+        "Al-Ma'un",
+        "Al-'Asr"
+      ],
+      "correct": 0,
+      "explain": "Clear belief and room for difference. Disagree without despising.",
+      "source": "The Mirror, Ch.3 'Difference Is Not Hostility' p.28 (109:6 in the book's English); One Word 21 din (9 Dec). General knowledge, checked: surah 109 = Al-Kafirun with 6 verses (source B quran-json total_verses 6, transliteration Al-Kafirun; source A KFGQPC Hafs has 109:6 and 109:7 is 404), so 109:6 is its last verse. Arabic 109:6 words 0-3 via quran/verse.py (sources agree) + quran/display.py"
+    },
+    {
+      "q": "55:60 asks: \"Is the reward for goodness anything but…\"",
+      "ar": "هَلۡ جَزَآءُ",
+      "options": [
+        "Paradise",
+        "Goodness",
+        "Patience",
+        "Gratitude"
+      ],
+      "correct": 1,
+      "explain": "Kindness from someone of another faith? Answer it with goodness.",
+      "source": "The Mirror, Ch.3 'People Are Known Through Their Conduct' p.27 (55:60 in the book's English: 'Is the reward for goodness anything but goodness?'; 'Islam does not teach us to receive kindness from people and answer it with coldness because they follow another faith.'); One Word 22 jaza' (10 Dec); Arabic 55:60 words 0-1 via quran/verse.py (sources agree) + quran/display.py"
+    },
+    {
+      "q": "\"Rabbi-ghfir li\", My Lord, forgive me. When does the prayer have you say it?",
+      "ar": "رَبِّ اغْفِرْ لِي",
+      "options": [
+        "At the opening takbir",
+        "Rising from ruku'",
+        "Between the two sujuds",
+        "Before al-Fatihah"
+      ],
+      "correct": 2,
+      "explain": "Even in the heart of worship, you never outgrow forgiveness.",
+      "source": "My Prayer, Ch.8 'Between the Two Prostrations: Need for Forgiveness' p.46-47 ('You raise your head with the takbir and sit in stillness. Among the established words are: Rabbi-ghfir li, Rabbi-ghfir li'; 'you never become independent of forgiveness, even in the heart of worship'); Track B 14 (9 Dec) and 16 say-along (11 Dec); Arabic trackb/phrases.json jalsa"
+    }
+  ],
+  "bonus": {
+    "q": "How many times does Surah Ar-Rahman ask which of your Lord's favours you would deny?",
+    "answer": "31 times (first at 55:13, last at 55:77)",
+    "source": "General knowledge, counted: the refrain فَبِأَيِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ (55:13) occurs as a whole verse 31 times in both sources (A: KFGQPC Hafs, fawazahmed0 quran-api, 55:1-78, 55:79 is 404; B: quran-json/QuranEnc, Ar-Rahman total_verses 78), at 55:13, 16, 18, 21, 23, 25, 28, 30, 32, 34, 36, 38, 40, 42, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77. English paraphrased (no quotation marks). Ties to Q4 (55:60, One Word 22)."
+  },
+  "end": {
+    "score": "COMMENT YOUR SCORE",
+    "share": "Send this to a friend who'd get 5/5",
+    "follow": "Follow for a new word every day"
+  }
+}

@@ -33,6 +33,7 @@ import {Web01, Web01S, TOTAL_FULL, TOTAL_SHORT} from './episodes/Webinar01_Khadi
 import {B01, TOTAL as TB01} from './trackb/B01_AllahuAkbar';
 import {Q01, TOTAL as TQ01} from './quiz/Q01';
 import {Q02, TOTAL as TQ02} from './quiz/Q02';
+import {Q03, TOTAL as TQ03} from './quiz/Q03';
 import {L01, TOTAL as TL01} from './list/L01';
 import {L02, TOTAL as TL02} from './list/L02';
 import {L03, TOTAL as TL03} from './list/L03';
@@ -83,6 +84,7 @@ export const Root: React.FC = () => (<>
   {/* Weekly quiz: The One Word Challenge */}
   <Composition id="q01" component={Q01} durationInFrames={Math.round(TQ01 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="q02" component={Q02} durationInFrames={Math.round(TQ02 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="q03" component={Q03} durationInFrames={Math.round(TQ03 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l01" component={L01} durationInFrames={Math.round(TL01 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l02" component={L02} durationInFrames={Math.round(TL02 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l03" component={L03} durationInFrames={Math.round(TL03 * FPS)} fps={FPS} width={1080} height={1920} />

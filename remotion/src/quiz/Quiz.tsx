@@ -30,6 +30,7 @@ const loadFonts = () => {
 };
 loadFonts();
 
+const nb = (str: string) => str.split(' ').map((w, i) => <React.Fragment key={i}>{i ? ' ' : ''}{w.includes('-') ? <span style={{whiteSpace: 'nowrap'}}>{w}</span> : w}</React.Fragment>);
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const oc = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
 const ob = (x: number) => {x = clamp(x); const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);};
@@ -75,6 +76,7 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
   const qi = Math.floor((t - INTRO) / QLEN); const inQ = t >= INTRO && qi < N; const lt = t - INTRO - qi * QLEN;
   const res = Q.map((_, i) => (t >= INTRO + i * QLEN + 6.5 ? true : null));
   const outroT = t - (INTRO + N * QLEN);
+  const sprint = spec.open === 'sprint';   // growth-sprint opening + no in-reel header/progress (q03 on)
 
   // ---------- intro (frame 1 = the full hook) ----------
   const introO = t < INTRO ? 1 - k(t, INTRO - 0.22, 0.22) : loopIn;
@@ -83,10 +85,11 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
   return (
     <AbsoluteFill style={{background: C.bg1}}>
       <Backdrop t={t} />
-      <div style={{position: 'absolute', top: 176, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 30, letterSpacing: 6, color: C.gold}}>
-        {spec.title} · {String(spec.episode).padStart(2, '0')}</div>
+      {(!sprint || (outroT >= 0 && 1 - loopIn > 0)) && <div style={{position: 'absolute', top: 176, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 30, letterSpacing: 6, color: C.gold,
+        opacity: sprint ? k(outroT, 0.1, 0.45) * (1 - loopIn) : 1}}>
+        {spec.title} · {String(spec.episode).padStart(2, '0')}</div>}
 
-      {introO > 0 && <div style={{position: 'absolute', inset: 0, opacity: introO}}>
+      {introO > 0 && !sprint && <div style={{position: 'absolute', inset: 0, opacity: introO}}>
         <div style={{position: 'absolute', top: 470, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 118, lineHeight: 1.05, color: C.cream}}>CAN YOU<br />SCORE</div>
         <div style={{position: 'absolute', top: 720, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 260, color: C.goldB,
           transform: `scale(${pulse})`, textShadow: '0 0 60px rgba(236,190,96,0.35)'}}>{N}/{N}?</div>
@@ -95,6 +98,40 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
           {N} questions from the words we've posted. Play along.</div>
       </div>}
 
+      {/* growth-sprint opening (learnings rule 1, 10 Dec 2026): frame 0 = one picture (a turning gold medallion), no text;
+          the hook types in from 0.1 s, the score lands by 0.6 s (the cover frame), the play-along line at ~1.0 s. On the loop the
+          whole intro fades back in. */}
+      {introO > 0 && sprint && (() => {
+        const lp = t >= INTRO ? 1 : 0;                       // loop return: everything already in place
+        const tt = lp ? 99 : t;
+        const medal = (r: number, rot: number, o: number) => {
+          const pts: string[] = []; for (let i = 0; i < 16; i++) {const a = rot + (i * Math.PI) / 8; const rr = i % 2 ? r * 0.74 : r; pts.push(`${Math.cos(a) * rr},${Math.sin(a) * rr}`);}
+          return <polygon points={pts.join(' ')} fill="none" stroke={C.goldB} strokeWidth={5} opacity={o} />;
+        };
+        const ms = 0.86 + 0.14 * oc(clamp(tt / 0.5));         // the medallion grows from frame 0 (visible motion by 0.3 s)
+        const words = ['CAN', 'YOU', 'SCORE']; const wAt = [0.1, 0.2, 0.3];
+        const sc = k(tt, 0.36, 0.24, ob);
+        return <div style={{position: 'absolute', inset: 0, opacity: introO}}>
+          <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+            <g transform={`translate(540 880) scale(${ms})`}>
+              <circle r={250} fill="rgba(236,190,96,0.05)" />
+              {medal(290, t * 0.35, 0.55)}
+              {medal(240, -t * 0.25 + 0.2, 0.35)}
+              <circle r={180} fill="none" stroke={C.gold} strokeWidth={3} opacity={0.5} />
+            </g>
+          </svg>
+          <div style={{position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 118, lineHeight: 1.05, color: C.cream}}>
+            {words.map((w, i) => {const p = k(tt, wAt[i], 0.12); return <React.Fragment key={i}><span style={{opacity: p, display: 'inline-block', transform: `translateY(${(1 - p) * 18}px)`,
+              marginRight: i === 0 ? 34 : 0}}>{w}</span>{i === 1 ? <br /> : null}</React.Fragment>;})}
+          </div>
+          <div style={{position: 'absolute', top: 880 - 170, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 260, lineHeight: '340px', color: C.goldB,
+            opacity: clamp(sc * 1.5), transform: `scale(${(0.6 + 0.4 * sc) * (tt > 0.6 ? pulse : 1)})`, textShadow: '0 0 60px rgba(236,190,96,0.35)'}}>{N}/{N}?</div>
+          <div style={{opacity: k(tt, 0.75, 0.3)}}><Dots n={N} cur={-1} res={[]} y={1290} /></div>
+          <div style={{position: 'absolute', top: 1380, left: 120, right: 120, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 44, color: C.cream, opacity: 0.85 * k(tt, 1.0, 0.35)}}>
+            {N} questions from this week's words. Play along.</div>
+        </div>;
+      })()}
+
       {inQ && (() => {
         const q = Q[qi];
         const inP = k(lt, 0, 0.28), outP = k(lt, QLEN - 0.22, 0.22);
@@ -102,10 +139,10 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
         const cd = lt >= 3.5 && lt < 6.5 ? 3 - Math.floor(lt - 3.5) : 0; const cdFrac = (lt - 3.5) % 1;
         const rev = k(lt, 6.5, 0.35);
         return <div style={{position: 'absolute', inset: 0, opacity: o, transform: `translateX(${slide}px)`}}>
-          <Dots n={N} cur={qi} res={res} y={250} />
+          {!sprint && <Dots n={N} cur={qi} res={res} y={250} />}
           <div style={{position: 'absolute', top: 336, left: 80, right: 80, padding: '34px 40px', borderRadius: 28, background: C.card, border: `2px solid ${C.line}`, textAlign: 'center'}}>
             <div style={{fontFamily: 'QPop6', fontSize: 26, letterSpacing: 5, color: C.gold}}>QUESTION {qi + 1} / {N}</div>
-            <div style={{fontFamily: 'QSpectral', fontSize: 50, lineHeight: 1.25, color: C.cream, marginTop: 16}}>{q.q}</div>
+            <div style={{fontFamily: 'QSpectral', fontSize: 50, lineHeight: 1.25, color: C.cream, marginTop: 16}}>{nb(q.q)}</div>
             {q.ar && <div dir="rtl" lang="ar" style={{fontFamily: 'QAmiri', fontSize: 64, lineHeight: 1.7, color: C.goldB, marginTop: 6}}>{q.ar}</div>}
           </div>
           {/* countdown ring */}
@@ -148,7 +185,7 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
           <div style={{position: 'absolute', top: 900, left: 90, right: 90, padding: '30px 36px', borderRadius: 26, border: `2px solid ${C.line}`, background: C.card, textAlign: 'center',
             opacity: p(0.9), transform: `translateY(${(1 - p(0.9)) * 30}px)`}}>
             <div style={{fontFamily: 'QPop6', fontSize: 28, letterSpacing: 5, color: C.gold}}>BONUS · ANSWER IN THE COMMENTS</div>
-            <div style={{fontFamily: 'QSpectral', fontSize: 50, lineHeight: 1.25, color: C.cream, marginTop: 14}}>{spec.bonus.q}</div>
+            <div style={{fontFamily: 'QSpectral', fontSize: 50, lineHeight: 1.25, color: C.cream, marginTop: 14}}>{nb(spec.bonus.q)}</div>
           </div>
           <div style={{position: 'absolute', top: 1220, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 46, color: C.cream, opacity: p(1.6) * 0.9}}>{spec.end.share}</div>
           <div style={{position: 'absolute', top: 1305, left: 0, right: 0, textAlign: 'center', fontFamily: 'QPop6', fontSize: 34, letterSpacing: 3, color: C.goldB, opacity: p(2.0)}}>{spec.end.follow.toUpperCase()}</div>
