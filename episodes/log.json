@@ -1795,6 +1795,39 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit (no new kit props); through-line: a greeting and its reply as two speech bubbles on a scale (justice = equal weight) beside a lantern (kindness = warmth): dim in the hook, lit under the verse on 'kindness', lights the houses of the society, and at the callback the reply carries a gift while the lantern glows"
+  },
+  {
+   "track": "B",
+   "id": "b18",
+   "n": 18,
+   "word": "حَيَّ عَلَى الْفَلَاحِ",
+   "slug": "hayya-ala-al-falah",
+   "date": "2026-12-13",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.1 'Come to Prayer; Come to Flourishing', p.20–21",
+   "verses": [],
+   "duration_s": 51.2,
+   "hook": "The call to prayer never says \"come to comfort.\" It says falah.",
+   "hook_type": "subject-first: what the book says the phrase does",
+   "hook_score": 39.4,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "Chapter 1 of My Prayer names three places your heart can stay while your feet reach the prayer: the office, the market, your phone. Which pulls yours most? One word below.",
+   "last_line": "You don't leave the world because it's evil. You step away to come back better.",
+   "zernio_post_id": "6b1e351fb85c1cdb5207aebd",
+   "zernio_post_id_tt_yt": "6b1e352c69806a5ea6a522c7",
+   "dm_automation_ids": [
+    "6b1e3539f0efa0140f0c94f8",
+    "6b1e35395c4d97db3e131981"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/for-whom-am-i-standing/",
+   "scheduled_for": "2026-12-13T23:15+08:00",
+   "files": [
+    "2026-12-13_my-prayer_phrase-18-hayya-ala-al-falah_9x16_v1.mp4",
+    "2026-12-13_my-prayer_phrase-18-hayya-ala-al-falah_9x16_v1_cover.jpg"
+   ],
+   "check": "frame 0 no text, figure walking from frame 0, no series label, big phrase enters with the voice at 5.8 s; whisper-ar on the callback reading heard هيا/عن, so the first reading was spliced over it; mix: حيا/حيّ على الفلاح on both; no verse, no music mask needed; mix −14.0 LUFS, TP −1.5 dB; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; new kit props Tree, Armchair; Mosque, Door, RoadGlow, Compass, Scale, Desk, Sack, Coins, Phone, Footprints, PraiseWaves reused; loop: the final walk ends exactly at the frame-0 position and leg phase)"
   }
  ]
 }

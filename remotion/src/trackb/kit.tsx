@@ -1024,3 +1024,37 @@ export const Hands: React.FC<{x: number; y: number; s?: number; o?: number; ink?
     <Palm x={34} y={0} rot={22} s={0.9} ink={ink} />
   </g>
 );
+
+
+// =====================================================================================
+// B18 props (13 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// a young tree that grows (flourishing); x = foot of the trunk on the ground; p 0→1 grows it (trunk first, then the crown, then fruit)
+export const Tree: React.FC<{x: number; p: number; s?: number; o?: number; glow?: number; t?: number; ink?: string}> = ({x, p, s = 1, o = 1, glow = 0, t = 0, ink = C.ink}) => {
+  if (o <= 0.001 || p <= 0) return null;
+  const tr = clamp(p / 0.45), h = 300 * tr, sway = 2.5 * Math.sin(t * 1.3);
+  const blobs: [number, number, number, string][] = [[-70, -300, 92, '#6f9a6a'], [70, -310, 88, '#6f9a6a'], [0, -380, 104, '#7fa978'], [-30, -250, 70, '#5f8a5c'], [48, -246, 66, '#5f8a5c']];
+  return (
+    <g transform={`translate(${x} ${GROUND}) scale(${s}) rotate(${sway} 0 0)`} opacity={o}>
+      {glow > 0 && <circle cy={-300} r={260} fill={C.sun} opacity={0.42 * glow} />}
+      <path d={`M-16 0 C -12 ${-h * 0.4}, -10 ${-h * 0.7}, -6 ${-h} L6 ${-h} C 10 ${-h * 0.7}, 12 ${-h * 0.4}, 16 0 Z`} fill="#8a6a4a" stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+      {tr > 0.6 && <path d={`M0 ${-h * 0.62} L${-46 * tr} ${-h * 0.82} M0 ${-h * 0.7} L${42 * tr} ${-h * 0.9}`} stroke={ink} strokeWidth={8} strokeLinecap="round" />}
+      {blobs.map(([bx, by, r], i) => {const q = outBack(clamp((p - 0.4 - i * 0.07) / 0.3)); return q <= 0.001 ? null :
+        <circle key={i} cx={bx} cy={by} r={r * q} fill={blobs[i][3]} stroke={ink} strokeWidth={6} />;})}
+      {[[-60, -300], [40, -360], [76, -270], [-20, -230], [10, -420]].map(([fx, fy], i) => {const q = outBack(clamp((p - 0.82 - i * 0.03) / 0.15));
+        return q <= 0.001 ? null : <circle key={i} cx={fx} cy={fy} r={13 * q} fill={C.acc} stroke={ink} strokeWidth={4} />;})}
+    </g>
+  );
+};
+// a soft armchair (comfort); x = centre on the ground
+export const Armchair: React.FC<{x: number; s?: number; o?: number; rot?: number; ink?: string; c?: string}> = ({x, s = 1, o = 1, rot = 0, ink = C.ink, c = '#c98d5a'}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${GROUND}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-104} y={-26} width={16} height={26} fill={ink} /><rect x={88} y={-26} width={16} height={26} fill={ink} />
+    <path d="M-92 -250 Q -92 -290 -52 -290 L52 -290 Q 92 -290 92 -250 L92 -120 L-92 -120 Z" fill={c} stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+    <rect x={-96} y={-128} width={192} height={72} rx={18} fill="#e6b685" stroke={ink} strokeWidth={7} />
+    <rect x={-126} y={-180} width={50} height={156} rx={22} fill={c} stroke={ink} strokeWidth={7} />
+    <rect x={76} y={-180} width={50} height={156} rx={22} fill={c} stroke={ink} strokeWidth={7} />
+    <rect x={-110} y={-60} width={220} height={36} rx={10} fill={c} stroke={ink} strokeWidth={7} />
+    <path d="M-50 -232 Q 0 -212 50 -232" stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.5} />
+  </g>
+);

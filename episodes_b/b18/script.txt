@@ -1,0 +1,21 @@
+Track B · 18 · حَيَّ عَلَى الْفَلَاحِ (Hayya 'ala al-falah) — sprint-v2 build (GROWTH SPRINT, research/learnings.md). 13 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt). Duration 51.2 s (121 spoken words).
+Source: My Prayer, Ch.1 "Come to Prayer; Come to Flourishing", printed p.20–21.
+  One short quote (the book's English of the phrase, "Come to true flourishing", p.20); everything else paraphrases p.20.
+  Not used: Qur'an 29:45 (p.21) and the clause that paraphrases it; no hadith; no verse window.
+Voice fix: whisper-ar heard the second reading of the phrase (callback, ~37.7 s raw) as "هيا/عن"; the first reading (6.0–7.6 s raw, heard
+  حيّ/حيا على الفلاح, isolated word = فلاح) was spliced over it in src.wav (src_orig.wav kept locally); all later word times moved −0.20 s.
+
+0  The call to prayer never says "come to comfort." It says falah.   | الأذانُ لا يقول: «تعالَوا إلى الراحة». بل يقول: الفلاح.
+1  Hayya 'ala al-falah. (حَيَّ عَلَى الْفَلَاحِ, phrases.json "falah")   | (the phrase, large)
+2  Come to true flourishing.                                           | تعالَوا إلى الفلاحِ الحقيقي.
+3  More than comfort. More than reward.                                | أكثرُ من الراحة. أكثرُ من الأجر.
+4  Falah: a sound life here, and a good end.                           | الفلاح: صلاحٌ في هذه الحياة، وحُسنُ عاقبة.
+5  Prayer turns you back to Allah, sets your heart upright, and guards your direction. | الصلاةُ تُعيدك إلى الله، وتُقيم قلبك، وتحفظ وجهتك.
+6  Then it sends you back with a clearer heart and a fairer scale.     | ثم تُعيدك بقلبٍ أصفى، وميزانٍ أعدل.
+7  But your feet can reach the prayer while your heart stays at the office, the market, or on your phone. | قد تصل قدماك إلى الصلاة، وقلبُك ما زال في المكتب أو السوق أو على هاتفك.
+8  Next prayer, let your heart arrive before your feet.                | في صلاتك القادمة، ليصلْ قلبُك قبل قدميك.
+9  Hayya 'ala al-falah. Come, heart and body, to flourishing.          | حَيَّ عَلَى الْفَلَاحِ: تعالَ بقلبك وجسدك إلى الفلاح.
+10 LAST LINE: You don't leave the world because it's evil. You step away to come back better. | لا تترك الدنيا لأنها شرّ. تبتعد قليلًا لتعود إليها أفضل.
+11 One phrase from your prayer, every day.                             | كلَّ يوم، عبارةٌ من صلاتك.
+firstComment question: Chapter 1 of My Prayer names three places your heart can stay while your feet reach the prayer: the office, the market, your phone. Which pulls yours most? One word below.
