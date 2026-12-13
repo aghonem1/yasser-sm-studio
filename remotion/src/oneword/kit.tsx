@@ -1017,3 +1017,63 @@ export const Letter: React.FC<{x: number; y: number; s: number; o?: number; rot?
     <path d="M -7 6 L 7 18 M 7 6 L -7 18" stroke="#f3c2b5" strokeWidth={3} strokeLinecap="round" opacity={0.6 * (1 - sm)} />
   </P>;
 };
+
+// =====================================================================================
+// props added for ep26 (karramna, 14 Dec 2026), same style
+// =====================================================================================
+/** a human being as a plain pictogram: round head and shoulders, NO face, no features (never a real or AI person).
+ *  tone = gold | slate | sand (people who differ); feet at y + 0.46 s; ghost 0→1 fades the fill to a dashed outline. */
+export const Person: React.FC<{x: number; y: number; s: number; o?: number; tone?: 'gold' | 'slate' | 'sand'; glow?: number; ghost?: number}> =
+  ({x, y, s, o = 1, tone = 'sand', glow = 0, ghost = 0}) => {
+  const fill = tone === 'gold' ? 'url(#kGold)' : tone === 'slate' ? 'url(#kSlate)' : 'url(#kSand)', g = clamp(ghost);
+  return <P x={x} y={y} s={s} o={o} glow={glow * (1 - g)}>
+    <g opacity={1 - g}>
+      <path d="M -64 92 L -64 52 C -64 14 -40 -4 0 -4 C 40 -4 64 14 64 52 L 64 92 Z" fill={fill} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+      <circle cx={0} cy={-46} r={34} fill={fill} stroke={OUT} strokeWidth={5} />
+      <path d="M -22 -62 C -28 -54 -28 -44 -24 -36" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.45} />
+      <path d="M -50 40 C -46 22 -32 12 -14 10" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.35} />
+    </g>
+    {g > 0 && <g opacity={g} fill="none" stroke={SLATE} strokeWidth={4} strokeDasharray="10 9">
+      <path d="M -64 92 L -64 52 C -64 14 -40 -4 0 -4 C 40 -4 64 14 64 52 L 64 92 Z" /><circle cx={0} cy={-46} r={34} />
+    </g>}
+  </P>;
+};
+/** the honour God gave: a gold crown (vb 200; about 150 wide, 100 tall); lit adds the halo */
+export const Crown: React.FC<{x: number; y: number; s: number; o?: number; lit?: number; rot?: number}> = ({x, y, s, o = 1, lit = 0, rot = 0}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot} glow={0.2 + 0.7 * lit}>
+    {lit > 0 && <circle cx={0} cy={0} r={96} fill="url(#kHaloW)" opacity={lit} />}
+    <path d="M -70 30 L -78 -40 L -38 -6 L 0 -58 L 38 -6 L 78 -40 L 70 30 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-74} y={26} width={148} height={26} rx={6} fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
+    {[[-78, -40], [0, -58], [78, -40]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={11} fill={i === 1 ? 'url(#kRed)' : 'url(#kGold)'} stroke={OUT} strokeWidth={4} />)}
+    {[-40, 0, 40].map((cx) => <circle key={cx} cx={cx} cy={39} r={6} fill={OUT} opacity={0.7} />)}
+    <path d="M -56 16 L -60 -18 M -16 12 L 20 12" stroke="#fff6dc" strokeWidth={6} strokeLinecap="round" opacity={0.55} />
+  </P>
+);
+/** a luggage-style label hanging from a short string (a human label: race, nation, religion). Centre (x, y), width w; strike 0→1 draws
+ *  the measured red strike through its text. */
+export const LabelTag: React.FC<{x: number; y: number; w: number; o?: number; text: string; rot?: number; group?: string; size?: number; strike?: number}> = ({x, y, w, o = 1, text, rot = 0, group, size = 30, strike = 0}) => {
+  if (o <= 0) return null; const h = size * 2.2;
+  reg(`label-${text}`, group ?? `label-${text}`, 'stage', x - w / 2 - 6, y - h / 2 - 34, x + w / 2 + 6, y + h / 2 + 6, o);
+  return <div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: clamp(o * 2), transform: `rotate(${rot}deg) scale(${Math.min(1.03, 0.8 + 0.2 * o)})`,
+    transformOrigin: '50% -30px', filter: 'drop-shadow(0 10px 16px rgba(0,0,0,.45))'}}>
+    <svg width={w} height={h + 34} viewBox={`0 -34 ${w} ${h + 34}`} style={{position: 'absolute', left: 0, top: -34, overflow: 'visible'}}><Defs />
+      <path d={`M ${w / 2} -32 L ${w / 2} 14`} stroke={SLATE} strokeWidth={3} />
+      <path d={`M 22 3 L ${w - 22} 3 Q ${w - 3} 3 ${w - 3} 22 L ${w - 3} ${h - 22} Q ${w - 3} ${h - 3} ${w - 22} ${h - 3} L 22 ${h - 3} Q 3 ${h - 3} 3 ${h - 22} L 3 22 Q 3 3 22 3 Z`}
+        fill="url(#kSlate)" stroke={OUT} strokeWidth={4} />
+      <circle cx={w / 2} cy={14} r={6} fill={NAVY} stroke={OUT} strokeWidth={3} />
+    </svg>
+    <div style={{position: 'absolute', left: 0, top: h * 0.36, width: w, textAlign: 'center', fontFamily: F.cinzelB, fontSize: size, lineHeight: `${h * 0.56}px`, color: '#1b2438', whiteSpace: 'nowrap'}}>
+      <span style={{position: 'relative', display: 'inline-block', letterSpacing: '0.1em', marginRight: '-0.1em'}}>{text}
+        {strike > 0 && <span style={{position: 'absolute', left: -8, top: '50%', marginTop: -3, height: 6, borderRadius: 3, width: `calc(${outQuint(strike)} * (100% + 16px))`, background: RED,
+          boxShadow: '0 2px 6px rgba(0,0,0,.4)'}} />}</span></div>
+  </div>;
+};
+/** a pencil eraser (an attempt to rub something out) */
+export const Eraser: React.FC<{x: number; y: number; s: number; o?: number; rot?: number}> = ({x, y, s, o = 1, rot = 0}) => (
+  <P x={x} y={y} s={s} o={o} rot={rot}>
+    <rect x={-70} y={-34} width={84} height={68} rx={10} fill="url(#kRed)" stroke={OUT} strokeWidth={5} />
+    <rect x={10} y={-38} width={66} height={76} rx={6} fill="url(#kSlate)" stroke={OUT} strokeWidth={5} />
+    <path d="M 26 -38 L 26 38 M 44 -38 L 44 38 M 60 -38 L 60 38" stroke={OUT} strokeWidth={3} opacity={0.5} />
+    <path d="M -58 -20 L -8 -20" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.4} />
+  </P>
+);

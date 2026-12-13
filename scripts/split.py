@@ -3,37 +3,33 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep25 al-adl (the last two lines are the follow line, spoken over the end card)
-    ("Returning a greeting is justice. The Qur'an commands a second thing.", 0, 10),
-    ('The first is al-‘adl: justice.', 11, 15),
-    ('It gives people what is rightly theirs.', 16, 22),
-    ('God says:', 23, 24),
-    ('“Surely, God commands justice and kindness.”', 25, 30),
-    ('Kindness goes further.', 31, 33),
-    ('It adds generosity, care and grace.', 34, 39),
-    ('We act justly when we return a greeting.', 40, 47),
-    ('We act kindly when we return it with something better.', 48, 57),
-    ('We act justly when we do not harm a neighbour.', 58, 67),
-    ('We act kindly when we ask about him,', 68, 75),
-    ('support him, and stand beside him in difficulty.', 76, 83),
-    ('Justice prevents harm.', 84, 86),
-    ('Kindness actively creates good.', 87, 90),
-    ('Justice is the foundation', 91, 94),
-    ('upon which a good society stands.', 95, 100),
-    ('Kindness is the warmth', 101, 104),
-    ('that makes it worth living in.', 105, 110),
-    ('Islam does not seek only a society', 111, 117),
-    ('whose members avoid wronging one another.', 118, 123),
-    ('It seeks a society in which they help one another.', 124, 133),
-    ('Return the greeting.', 134, 136),
-    ('Then return it with something better.', 137, 142),
-    ("One Qur'anic word a day.", 143, 147),
-    ("Follow for tomorrow's.", 148, 150),
+LINES = [   # ep26 karramna (the last two lines are the follow line, spoken over the end card)
+    ('Before any label, God honoured every human being.', 0, 7),
+    ('The word is karramnā: We have honoured.', 8, 14),
+    ('God says:', 15, 16),
+    ('“We have certainly honoured the children of Adam.”', 17, 24),
+    ('The verse does not say God honoured only one race.', 25, 34),
+    ('Or one nation.', 35, 37),
+    ('Or one religious community.', 38, 41),
+    ('Human beings possess a God-given dignity,', 42, 48),
+    ('because they are children of Adam.', 49, 54),
+    ("We may disagree with a person's beliefs.", 55, 61),
+    ('But we must not insult his humanity.', 62, 68),
+    ('We may reject an idea.', 69, 73),
+    ('But we may not deny his right', 74, 80),
+    ('to safety, fairness and respectful treatment.', 81, 86),
+    ('An idea may be mistaken.', 87, 91),
+    ('But the person who holds it remains human.', 92, 99),
+    ('Religious difference does not erase', 100, 104),
+    ('the human being standing before us.', 105, 110),
+    ('Human dignity comes before our labels.', 111, 116),
+    ("One Qur'anic word a day.", 117, 121),
+    ("Follow for tomorrow's.", 122, 124),
 ]
-VOICE_END_LINE = 23   # ep25: the end card starts with the follow line
-MERGE = {}
-MAXG, KEEP_LONG = 0.27, {0: 0.35, 2: 0.35, 4: 0.5, 6: 0.3, 8: 0.4, 11: 0.4, 13: 0.4, 15: 0.3, 17: 0.4, 19: 0.3, 20: 0.5, 21: 0.3, 22: 1.8}
-PAD = {23: 1.3}   # ep25: hold the sendable line before the end card (KEEP_LONG[22] keeps it)
+VOICE_END_LINE = 19   # ep26: the end card starts with the follow line
+MERGE = {'God-given': 2}
+MAXG, KEEP_LONG = 0.27, {0: 0.35, 1: 0.35, 3: 0.5, 6: 0.4, 8: 0.35, 10: 0.4, 13: 0.4, 15: 0.4, 17: 0.4, 18: 1.8}
+PAD = {19: 1.3}   # ep26: hold the sendable line before the end card (KEEP_LONG[18] keeps it)
 DROP = []
 LEAD = 0.03
 ENDCARD = 3.2

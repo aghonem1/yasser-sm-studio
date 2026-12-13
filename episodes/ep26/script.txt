@@ -1,0 +1,13 @@
+One Word · 26 · كَرَّمْنَا (karramnā) — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 14 Dec 2026 SGT)
+Sources: The Mirror Ch.3 p.26 "Human Dignity Comes Before Our Labels" (17:70 in the book's English "We have certainly honoured the
+children of Adam."; "The verse does not say that God honoured only one race, nation or religious community. Human beings possess a
+God-given dignity because they are children of Adam. We may disagree with another person's beliefs, but we must not insult his
+humanity. We may reject an idea, but we may not use that disagreement to deny the person's right to safety, fairness and respectful
+treatment. An idea may be mistaken, but the person who holds it remains human."); p.25 "Religious difference does not erase the human
+being standing before us."
+17:70 words 0–3 via quran/verse.py (sources agree). No root letters spoken: the book gives none for this word.
+Verse window (no music): lines 2–3 ("God says:" + 17:70) until the page glides at line 4.
+ASR: whisper-ar heard كرامنا on the first take (5.3–7.2 s); one single-word re-take (language ar, speed 0.85) heard كرمنا and was spliced
+in at 5.53 s (from 0.2 s before its first timestamp; level matched; original kept as src_orig.wav). Mix: كرمنا on 2 of 3 slices.
+
+[thoughtful] Before any label, God honoured every human being. The word is كَرَّمْنَا: We have honoured. [serious] God says: "We have certainly honoured the children of Adam." [thoughtful] The verse does not say God honoured only one race. Or one nation. Or one religious community. Human beings possess a God-given dignity, because they are children of Adam. [lowering their voice] We may disagree with a person's beliefs. But we must not insult his humanity. We may reject an idea. But we may not deny his right to safety, fairness and respectful treatment. [serious] An idea may be mistaken. But the person who holds it remains human. Religious difference does not erase the human being standing before us. [warm] Human dignity comes before our labels. One Qur'anic word a day. Follow for tomorrow's.

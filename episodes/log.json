@@ -1828,6 +1828,55 @@
    ],
    "check": "frame 0 no text, figure walking from frame 0, no series label, big phrase enters with the voice at 5.8 s; whisper-ar on the callback reading heard هيا/عن, so the first reading was spliced over it; mix: حيا/حيّ على الفلاح on both; no verse, no music mask needed; mix −14.0 LUFS, TP −1.5 dB; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; new kit props Tree, Armchair; Mosque, Door, RoadGlow, Compass, Scale, Desk, Sack, Coins, Phone, Footprints, PraiseWaves reused; loop: the final walk ends exactly at the frame-0 position and leg phase)"
+  },
+  {
+   "track": "A",
+   "n": 26,
+   "word": "كَرَّمْنَا",
+   "slug": "karramna",
+   "date": "2026-12-14",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.3 p.26 (Human Dignity Comes Before Our Labels: 17:70 'We have certainly honoured the children of Adam.'; 'The verse does not say that God honoured only one race, nation or religious community. Human beings possess a God-given dignity because they are children of Adam. We may disagree with another person's beliefs, but we must not insult his humanity. We may reject an idea, but we may not use that disagreement to deny the person's right to safety, fairness and respectful treatment. An idea may be mistaken, but the person who holds it remains human.'); p.25 'Religious difference does not erase the human being standing before us.'",
+   "verses": [
+    "17:70"
+   ],
+   "backlog_row": 30,
+   "duration_s": 53.9,
+   "short_cut_s": 23.5,
+   "hook": "Before any label, God honoured every human being.",
+   "hook_onscreen": "frame 0: five plain faceless people of different tones and heights, five gold crowns already falling towards them, no text; BEFORE ANY LABEL / GOD HONOURED / EVERY HUMAN BEING types in with the voice from 0.1 s; كَرَّمْنَا at 1.0 s; the crowns land one by one from 'honoured' to 'being'",
+   "hook_type": "subject-first: God's honour of every human being, before any label (backlog opening rewritten 14 → 8 words; the turn is the book's section title)",
+   "hook_score": 59.6,
+   "test": "sprint-v1",
+   "end_question": "Which is harder for you: disagreeing without insulting, or staying fair to someone whose idea you reject? (first comment; the reel ends on the sendable line 'Human dignity comes before our labels.')",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b1f24acc68ed4990f3fcf5d",
+    "episode_tt_yt": "6b1f24b7feba693a60eaf5c3",
+    "short_yt": "6b1f24cf791443da80080792",
+    "short_ig_trial": "6b1f24d0c3cefc602d9bd98d"
+   },
+   "dm_automation_ids": [
+    "6b1f24c2b5067604b9f0b0aa",
+    "6b1f24c32641dd11a2fffd6c"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/what-does-kufr-really-mean/ (The Mirror Ch.1; a word used as a label; no reflection on human dignity exists yet; read via the studio's site mirror, mirror/site 13 Dec: the yasserfares-site repo could not be added from this scheduled run)",
+   "scheduled_for": {
+    "episode": "2026-12-14T19:00:00+08:00",
+    "short_cut": "2026-12-14T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-14_the-mirror_one-word-26-karramna_9x16_v1.mp4 / _cover.jpg (frame at 3.8 s: BEFORE ANY LABEL / GOD HONOURED / EVERY HUMAN BEING, كَرَّمْنَا, five crowned people)",
+    "2026-12-14_the-mirror_one-word-26-karramna_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 17.9 s: HUMAN DIGNITY / BEFORE OUR LABELS, RACE · NATION · RELIGION tags above the five crowned people)"
+   ],
+   "short_cut": "0.00–3.95 s (hook) + 7.85–18.95 s ('God says:' + 17:70 + 'The verse does not say God honoured only one race. Or one nation. Or one religious community.'; video from 8.28 s with the first frame held 0.43 s so no glide shows; the verse window stays music-free) + 45.40–53.89 s (sendable line + end card; video from 45.88 s, first frame held 0.48 s); payoff is the verse itself; 5–60 ms audio fades at the cuts",
+   "short_ig": "scheduled as an Instagram Trial Reel (trialParams SS_PERFORMANCE); Zernio warned again that Instagram publishes Trial Reels only for accounts with 200+ followers (98 on 13 Dec), so it will likely be refused",
+   "short_tiktok": "not posted (growth sprint rule 6)",
+   "voice": "one HeyGen generation + one single-word re-take of كَرَّمْنَا (language ar, speed 0.85) spliced at 5.53 s; split.py trims gaps only; KEEP_LONG[18] + PAD[19] hold the sendable line before the end card",
+   "check": "whisper-ar heard كرامنا on the first take, كرمنا on the re-take and on the spliced src.wav; mix -14.0 LUFS, true peak -1.4 dB (short -14.0 / -1.8); music -240 dB in the verse window 7.80–12.22 s (SFX there whooshes only); parakeet transcribes every line of the mix (line at the 45 s chunk boundary confirmed) and of the short. QA gate (qa_oneword.mjs 5): PASSED (after the struck tags faded in place instead of falling through the people). Frame 0: no text; no header/series line before the end card. Review: stills at every scene peak, full-size zooms of crowns and tags, 1 fps contact sheet of the episode, 2 fps of the short; no dark frames.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit + 4 new kit props (Person: faceless pictogram; Crown; LabelTag with a measured strike; Eraser). Through-line: the crown (honour) lands on five different people in the hook, stays under the verse, outlasts the struck ONE RACE / ONE NATION / ONE RELIGION tags, sits on the person in disagree / rights / idea / erase, and lands again at the callback before the labels appear"
   }
  ]
 }
