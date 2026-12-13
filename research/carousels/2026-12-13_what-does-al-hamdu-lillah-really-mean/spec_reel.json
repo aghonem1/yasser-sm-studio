@@ -1,0 +1,50 @@
+{
+ "handle": "@yasserfares_",
+ "url": "yasserfares.com/books/my-prayer/",
+ "series": "Reflections · My Prayer",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Al-hamdu lillah is wider than thanks.",
+   "promise": "What al-Fatihah's words of praise carry, from My Prayer, Chapter Five.",
+   "swipe": false
+  },
+  {
+   "type": "text",
+   "head": "Words we say daily",
+   "body": "Al-hamdu lillah: all praise belongs to Allah. In al-Fatihah they follow His name, and many of us say them without stopping on them."
+  },
+  {
+   "type": "text",
+   "head": "Gratitude answers one blessing",
+   "body": "Praise is wider. It's praise of Allah for His perfection, His acts, His wisdom and His gifts."
+  },
+  {
+   "type": "quote",
+   "quote": "You are not in an abandoned universe and not in a life without care.",
+   "source": "My Prayer, Chapter Five"
+  },
+  {
+   "type": "text",
+   "head": "Then mercy is named",
+   "body": "The Entirely Merciful, the Especially Merciful. His lordship isn't bare authority. It's lordship joined to mercy, and that mercy preserves, guides and protects."
+  },
+  {
+   "type": "recap",
+   "head": "What al-hamdu lillah carries",
+   "items": [
+    "Praise is wider than thanks.",
+    "It hands every blessing back to its Source.",
+    "Your Lord owns, sustains and nurtures.",
+    "His lordship is joined to mercy.",
+    "The door of return stays open."
+   ]
+  },
+  {
+   "type": "cta",
+   "head": "Read more in My Prayer",
+   "ask": "Send this to someone who is coming back to prayer after a mistake.",
+   "url_line": "YASSERFARES.COM · MY PRAYER"
+  }
+ ]
+}
