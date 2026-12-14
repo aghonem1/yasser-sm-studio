@@ -3,33 +3,33 @@ import json, os, numpy as np
 D = os.environ["EP_DIR"]
 SP = json.load(open(f"{D}/spoken.json"))
 # (display text, first spoken idx, last spoken idx); tokens consume 1 spoken word unless listed in MERGE
-LINES = [   # ep26 karramna (the last two lines are the follow line, spoken over the end card)
-    ('Before any label, God honoured every human being.', 0, 7),
-    ('The word is karramnā: We have honoured.', 8, 14),
-    ('God says:', 15, 16),
-    ('“We have certainly honoured the children of Adam.”', 17, 24),
-    ('The verse does not say God honoured only one race.', 25, 34),
-    ('Or one nation.', 35, 37),
-    ('Or one religious community.', 38, 41),
-    ('Human beings possess a God-given dignity,', 42, 48),
-    ('because they are children of Adam.', 49, 54),
-    ("We may disagree with a person's beliefs.", 55, 61),
-    ('But we must not insult his humanity.', 62, 68),
-    ('We may reject an idea.', 69, 73),
-    ('But we may not deny his right', 74, 80),
-    ('to safety, fairness and respectful treatment.', 81, 86),
-    ('An idea may be mistaken.', 87, 91),
-    ('But the person who holds it remains human.', 92, 99),
-    ('Religious difference does not erase', 100, 104),
-    ('the human being standing before us.', 105, 110),
-    ('Human dignity comes before our labels.', 111, 116),
-    ("One Qur'anic word a day.", 117, 121),
-    ("Follow for tomorrow's.", 122, 124),
+LINES = [   # ep27 a'lam (the last two lines are the follow line, spoken over the end card)
+    ('A judge needs the facts, both sides and the evidence.', 0, 9),
+    ('Judging a heart needs more.', 10, 14),
+    ('The word is aʿlam: knows best.', 15, 20),
+    ("God's judgement needs knowledge far beyond a judge's:", 21, 28),
+    ('everything spoken and hidden.', 29, 32),
+    ('Every intention.', 33, 34),
+    ('Every opportunity.', 35, 36),
+    ('Every limitation.', 37, 38),
+    ('Only God possesses such knowledge.', 39, 43),
+    ('God says:', 44, 45),
+    ('“Your Lord knows best who has strayed from His way,', 46, 55),
+    ('and He knows best who is rightly guided.”', 56, 63),
+    ('Differences exist in this world.', 64, 68),
+    ('Their final judgement belongs to God in the next.', 69, 77),
+    ('When a person claims that judgement for himself,', 78, 85),
+    ('he risks wronging others.', 86, 89),
+    ('And he steps beyond the limits God has set for him.', 90, 100),
+    ('We see a single moment.', 101, 105),
+    ('God sees the whole journey.', 106, 110),
+    ("One Qur'anic word a day.", 111, 115),
+    ("Follow for tomorrow's.", 116, 118),
 ]
-VOICE_END_LINE = 19   # ep26: the end card starts with the follow line
-MERGE = {'God-given': 2}
-MAXG, KEEP_LONG = 0.27, {0: 0.35, 1: 0.35, 3: 0.5, 6: 0.4, 8: 0.35, 10: 0.4, 13: 0.4, 15: 0.4, 17: 0.4, 18: 1.8}
-PAD = {19: 1.3}   # ep26: hold the sendable line before the end card (KEEP_LONG[18] keeps it)
+VOICE_END_LINE = 19   # ep27: the end card starts with the follow line
+MERGE = {}
+MAXG, KEEP_LONG = 0.27, {0: 0.35, 1: 0.4, 2: 0.35, 7: 0.4, 8: 0.4, 11: 0.5, 13: 0.4, 15: 0.4, 16: 0.45, 17: 0.5, 18: 1.8}
+PAD = {19: 1.3}   # ep27: hold the sendable line before the end card (KEEP_LONG[18] keeps it)
 DROP = []
 LEAD = 0.03
 ENDCARD = 3.2

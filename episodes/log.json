@@ -1941,6 +1941,55 @@
    ],
    "check": "frame 0 no text, figure walking from frame 0, things pop by 0.1 s, no series label, big phrase enters with the voice at 4.3 s; whisper-ar heard the first reading's first word as أشهاد, so the callback's clean أَشْهَدُ was spliced over it at the same length (timing unchanged); mix: أشهد أن لا إله إلا الله on both readings; no verse, no music mask needed; music ~9–14 dB under the voice in pauses; mix −14.0 LUFS, TP −1.3 dB; parakeet transcribes every English line of the mix.",
    "version": "v1 (kit v2; no new kit props: Phone, Trophy, Sack, Crown, Blocks, House, Letter, Cross, Cloth, Chain, Bubble, Lantern, Bulb, Tree, Mosque, PraiseWaves reused; loop: the final walk ends exactly at the frame-0 position at the frame-0 speed)"
+  },
+  {
+   "track": "A",
+   "n": 27,
+   "word": "أَعْلَمُ",
+   "slug": "alam",
+   "date": "2026-12-15",
+   "status": "scheduled via Zernio (daily task, automatic posting)",
+   "book": "Ch.2 pp.20–21 (Final Judgement Requires Complete Knowledge: 'A just judge does not issue a decision without knowing the facts, hearing the parties and examining the evidence. Divine judgement requires knowledge far beyond this: knowledge of everything spoken and hidden, every intention, every opportunity and every limitation. Only God possesses such knowledge.'; 16:125 'Your Lord knows best who has strayed from His way, and He knows best who is rightly guided.'; 'Differences exist in this world. Their final judgement belongs to God in the next. When a human being claims that judgement for himself, he not only risks wronging others but also steps beyond the limits God has set for him.'); Ch.2 p.15 'We see a single moment; God sees the whole journey.'",
+   "verses": [
+    "16:125"
+   ],
+   "backlog_row": 31,
+   "duration_s": 49.5,
+   "short_cut_s": 24.7,
+   "hook": "A judge needs the facts, both sides and the evidence. Judging a heart needs more.",
+   "hook_onscreen": "frame 0: a gavel over its block, already swinging, no text; A JUDGE NEEDS / THE FACTS / BOTH SIDES · EVIDENCE types in with the voice from 0.1 s; أَعْلَمُ at 1.0 s; magnifier, scale, letter ticked on their words; the gavel strikes on 'evidence'; then a heart it cannot reach",
+   "hook_type": "subject-first: what a judge needs, the book's own picture (backlog row's spoken opening, used as written)",
+   "hook_score": 33.8,
+   "test": "sprint-v1",
+   "end_question": "When you judge someone, which is easiest to forget: their intention, their opportunity, or their limitation? Tell me below. (first comment; the reel ends on the sendable line 'We see a single moment. God sees the whole journey.')",
+   "zernio_post_ids": {
+    "episode_ig_fb": "6b2076088324be12f6029eb3",
+    "episode_tt_yt": "6b2076151a745d0185e6a323",
+    "short_yt": "6b2076328324be12f6029fc6",
+    "short_ig_trial": "6b207634643bfd5fa11af775"
+   },
+   "dm_automation_ids": [
+    "6b207622d00a7c43cfd28d28",
+    "6b20762294f63216790af026"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/can-we-judge-another-persons-heart/ (The Mirror Ch.2, published 24 Nov 2026; read via the studio's site mirror, mirror/site 14 Dec: the yasserfares-site repo could not be added from this scheduled run)",
+   "scheduled_for": {
+    "episode": "2026-12-15T19:00:00+08:00",
+    "short_cut": "2026-12-15T21:30:00+08:00"
+   },
+   "files": [
+    "2026-12-15_the-mirror_one-word-27-alam_9x16_v1.mp4 / _cover.jpg (frame at 7.3 s: أَعْلَمُ, 'aʿlam · knows best', the heart over the gavel)",
+    "2026-12-15_the-mirror_one-word-27-alam_short_9x16_v1.mp4 / _short_9x16_v1_cover.jpg (frame at 16.4 s: ONLY GOD / POSSESSES SUCH KNOWLEDGE, the heart and the full set)"
+   ],
+   "short_cut": "0.00–5.00 s (hook) + 7.62–19.15 s (judgement far beyond a judge's: spoken, hidden, intention, opportunity, limitation; only God possesses such knowledge; video from 8.0 s, first frame held 0.38 s so no glide shows) + 40.45–48.65 s (sendable line + end card with the follow line; video from 40.85 s, held 0.40 s); no verse card; 40 ms audio fades at the cuts, 0.3 s fade at the end",
+   "short_ig": "scheduled as an Instagram Trial Reel (trialParams SS_PERFORMANCE); Zernio warned again that Trial Reels need 200+ followers (99 on 14 Dec), so it will likely be refused",
+   "short_tiktok": "not posted (growth sprint rule 6)",
+   "voice": "one HeyGen generation; one single-word re-take of أَعْلَمُ (language ar, speed 0.85) made but not used (whisper-ar heard الم / ألم on both); split.py trims gaps only; KEEP_LONG[18] + PAD[19] hold the sendable line before the end card",
+   "check": "mix -14.0 LUFS, true peak -1.0 dB (short -14.0 / -1.0); music -240 dB in the verse window 19.19–26.74 s (SFX there whooshes only); parakeet transcribes every line of the mix and of the short. QA gate (qa_oneword.mjs 5): PASSED. Frame 0: no text; frame 9: hook typing; no header/series line before the end card. Review: stills at every scene peak, full-size crops; props enlarged after the first stills (read small); verse page brought in earlier after the 1 fps contact sheet showed a ~0.3 s empty glide; 1 fps contact sheets of both videos.",
+   "music": "hijaz-v1",
+   "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
+   "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
+   "visual": "One Word kit + 1 new kit prop (Target: intention). Through-line: the heart (what only God fully knows): beyond the gavel in the hook, at the centre of SPOKEN / HIDDEN / INTENTION / OPPORTUNITY / LIMITATION, calm under the verse between STRAYED and GUIDED, threatened by a banned gavel when a person claims the judgement, and the single framed light on the road at the callback, where the hook's gavel hovers until the whole road lights"
   }
  ]
 }

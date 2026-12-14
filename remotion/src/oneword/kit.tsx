@@ -1077,3 +1077,22 @@ export const Eraser: React.FC<{x: number; y: number; s: number; o?: number; rot?
     <path d="M -58 -20 L -8 -20" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.4} />
   </P>
 );
+// =====================================================================================
+// props added for ep27 (aʿlam, 15 Dec 2026), same style
+// =====================================================================================
+/** an aim: gold target rings with an arrow in the centre (intention); hit 0→1 drives the arrow in from the left */
+export const Target: React.FC<{x: number; y: number; s: number; o?: number; hit?: number}> = ({x, y, s, o = 1, hit = 1}) => {
+  const d = 70 * (1 - outCubic(clamp(hit)));
+  return <P x={x} y={y} s={s} o={o} glow={0.2}>
+    <circle cx={0} cy={0} r={74} fill="url(#kGold)" stroke={OUT} strokeWidth={5} />
+    <circle cx={0} cy={0} r={52} fill={NAVY} stroke={OUT} strokeWidth={4} />
+    <circle cx={0} cy={0} r={34} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+    <circle cx={0} cy={0} r={14} fill={RED} stroke={OUT} strokeWidth={3} />
+    <path d="M -52 -44 C -40 -60 -20 -68 0 -68" stroke="#fff6dc" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.6} />
+    <g transform={`translate(${-d} ${d * 0.55})`}>
+      <path d="M 0 0 L -86 46" stroke={OUT} strokeWidth={12} strokeLinecap="round" />
+      <path d="M 0 0 L -86 46" stroke="url(#kWood)" strokeWidth={7} strokeLinecap="round" />
+      <path d="M -74 39 L -98 30 L -92 52 Z M -84 45 L -106 38 L -100 58 Z" fill={CREAM} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+    </g>
+  </P>;
+};

@@ -24,6 +24,7 @@ import {Ep23, TOTAL as T23} from './oneword/Ep23_Khayr';
 import {Ep24, TOTAL as T24} from './oneword/Ep24_Rasul';
 import {Ep25, TOTAL as T25} from './oneword/Ep25_Adl';
 import {Ep26, TOTAL as T26} from './oneword/Ep26_Karramna';
+import {Ep27, TOTAL as T27} from './oneword/Ep27_Alam';
 import {Web01R, TOTAL_R} from './episodes/Webinar01_Reel';
 import {Web01R1, TOTAL_R as TOTAL_R1} from './episodes/Webinar01_Story_R1';
 import {Web01R2, TOTAL_R as TOTAL_R2} from './episodes/Webinar01_Story_R2';
@@ -89,6 +90,7 @@ export const Root: React.FC = () => (<>
   <Composition id="ep24" component={Ep24} durationInFrames={Math.round(T24 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="ep25" component={Ep25} durationInFrames={Math.round(T25 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="ep26" component={Ep26} durationInFrames={Math.round(T26 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep27" component={Ep27} durationInFrames={Math.round(T27 * FPS)} fps={FPS} width={1080} height={1920} />
   {/* Weekly quiz: The One Word Challenge */}
   <Composition id="q01" component={Q01} durationInFrames={Math.round(TQ01 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="q02" component={Q02} durationInFrames={Math.round(TQ02 * FPS)} fps={FPS} width={1080} height={1920} />

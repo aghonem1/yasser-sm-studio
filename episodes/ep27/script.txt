@@ -1,0 +1,13 @@
+One Word · 27 · أَعْلَمُ (aʿlam, "knows best") — HeyGen script (Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, 15 Dec 2026 SGT)
+Sources: The Mirror Ch.2 pp.20–21 "Final Judgement Requires Complete Knowledge" ("A just judge does not issue a decision without knowing
+the facts, hearing the parties and examining the evidence. Divine judgement requires knowledge far beyond this: knowledge of everything
+spoken and hidden, every intention, every opportunity and every limitation. Only God possesses such knowledge." 16:125 "Your Lord knows
+best who has strayed from His way, and He knows best who is rightly guided." "Differences exist in this world. Their final judgement
+belongs to God in the next. When a human being claims that judgement for himself, he not only risks wronging others but also steps beyond
+the limits God has set for him."); Ch.2 p.15 "We see a single moment; God sees the whole journey."
+16:125 words 11–21 via quran/verse.py, saved as excerpts key 16:125b (sources agree). No root letters spoken: the book gives none.
+Verse window (no music): lines 9–11 ("God says:" + 16:125) until the page glides at line 12.
+ASR: whisper-ar heard الم on the first take; a single-word re-take (language ar, speed 0.85) was also heard as ألم (whisper drops the ʿayn
+on both), so the first take was kept for natural flow (take_alam.wav unused).
+
+[thoughtful] A judge needs the facts, both sides and the evidence. Judging a heart needs more. The word is أَعْلَمُ: knows best. [serious] God's judgement needs knowledge far beyond a judge's: everything spoken and hidden. Every intention. Every opportunity. Every limitation. [lowering their voice] Only God possesses such knowledge. [serious] God says: "Your Lord knows best who has strayed from His way, and He knows best who is rightly guided." [thoughtful] Differences exist in this world. Their final judgement belongs to God in the next. [serious] When a person claims that judgement for himself, he risks wronging others. And he steps beyond the limits God has set for him. [warm] We see a single moment. God sees the whole journey. One Qur'anic word a day. Follow for tomorrow's.
