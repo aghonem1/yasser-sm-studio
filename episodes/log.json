@@ -1877,6 +1877,37 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit + 4 new kit props (Person: faceless pictogram; Crown; LabelTag with a measured strike; Eraser). Through-line: the crown (honour) lands on five different people in the hook, stays under the verse, outlasts the struck ONE RACE / ONE NATION / ONE RELIGION tags, sits on the person in disagree / rights / idea / erase, and lands again at the callback before the labels appear"
+  },
+  {
+   "track": "list",
+   "id": "l08",
+   "date": "2026-12-14",
+   "status": "scheduled",
+   "scheduled_for": "2026-12-14T12:30:00+08:00",
+   "duration_s": 67.0,
+   "title": "The adhan in 7 phrases, and what each one asks",
+   "theme": "my-prayer",
+   "items": [
+    "takbir 74:3",
+    "shahada 3:18",
+    "rasul 48:29+33:21",
+    "salah 62:9",
+    "falah 23:1",
+    "akbar 17:111",
+    "tawhid 47:19"
+   ],
+   "zernio_post_id": "6b1f3de79ead875ea12721dc",
+   "zernio_post_id_tt_yt": "6b1f3df37d12691781a8d789",
+   "dm_automation_ids": [
+    "6b1f3e0d2e74aec14bb29e6f",
+    "6b1f3e0d2e74aec14bb29e70"
+   ],
+   "files": [
+    "2026-12-14_the-list-08_9x16_v1.mp4",
+    "2026-12-14_the-list-08_cover.jpg"
+   ],
+   "test": "growth-sprint-list",
+   "note": "Backlog L08 (My Prayer theme; previous list L07 Marital Repair). Seven cards follow My Prayer Ch.1's own walk through the adhan (pp.15-21); no repetition counts and no Fajr addition shown. Book lines pp.16, 18, 19, 20 (x2), 17, 21 verbatim, checked by script. Headwords: takbir, shahada (first word only: the full phrase ran past the margin), salah, falah from trackb/phrases.json; the second testimony has no phrases.json entry, so card 3 shows Qur'an 48:29 words 1-3 and card 7 shows 47:19 words 3-6 (Amiri Quran). Arabic runs 74:3, 3:18, 48:29, 33:21, 62:9, 23:1, 17:111, 47:19 identical in both verse.py sources and through display.py; zoomed crops checked (open dammatan on muhammadun and hasanatun, iqlab mim on takbiran). Layout fix in List.tsx: intro word rows now alignItems baseline (an Amiri Quran word sat low in a mixed Amiri row); L01 and L02 intro stills pixel-identical before and after. New symbol: minaret (card 1); symbols swapped where marks touched a drawing (lamp->kaaba on card 2, mat->door on 4, path->letter on 3, door->lamp->sunrise on 7). Loudness -15.0 LUFS integrated, peak -1.3 dBFS. Captions after 2-3 rounds: IG 90.7 READY, FB 87.6 (only the required link flagged), TT 90.4 READY, YT 97.1, first comment 91.5. DM: the B01 Allahu Akbar and B18 Hayya 'ala al-falah reels + the 'Allahu Akbar, greater than what?' reflection, buttons Free reflections and My Prayer, 435 chars, 47 keywords."
   }
  ]
 }

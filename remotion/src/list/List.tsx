@@ -144,6 +144,9 @@ const SYMBOLS: Record<string, [string, boolean?][]> = {
     ['M390 282 m-32 0 a32 32 0 1 0 64 0 a32 32 0 1 0 -64 0 Z', true]],
   mended: [['M90 168 H510 Q500 330 300 340 Q100 330 90 168 Z'], ['M90 168 Q300 214 510 168'], ['M230 337 L214 382 H386 L370 337'],
     ['M548 122 l22 -22 M560 170 h30 M512 96 v-30'], ['M332 186 L300 232 L340 268 L302 304 L318 338', true]],
+  minaret: [['M110 373H490'], ['M255 373V156M345 373V156'], ['M228 156H372M244 156L258 178M356 156L342 178'],
+    ['M270 156V78M330 156V78'], ['M260 78H340M264 78Q300 12 336 78'], ['M300 32V8'], ['M284 308V274Q300 250 316 274V308'],
+    ['M392 90Q416 117 392 144M420 72Q456 117 420 162M208 90Q184 117 208 144M180 72Q144 117 180 162', true]],
 };
 
 const Sketch: React.FC<{name: string; p: number; t: number; y: number; s?: number}> = ({name, p, t, y, s = 1}) => {
@@ -199,11 +202,11 @@ export const List: React.FC<{spec: any}> = ({spec}) => {
         <div style={{position: 'absolute', top: 470, left: 70, right: 70, textAlign: 'center', fontFamily: 'LPop7', fontSize: 150, lineHeight: 1.0, color: C.ink, letterSpacing: -3, ...en(0.25)}}>
           {spec.hook.big}</div>
         <div style={{position: 'absolute', top: 800, left: 80, right: 80, textAlign: 'center', fontFamily: 'LCorm', fontSize: 78, lineHeight: 1.1, color: C.ink2, ...en(0.7)}}>{spec.hook.sub}</div>
-        <div style={{position: 'absolute', top: 1010, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, ...en(1.2)}}>
+        <div style={{position: 'absolute', top: 1010, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, alignItems: 'baseline', ...en(1.2)}}>
           {I.map((it, i) => <div key={i} dir="rtl" lang="ar" style={{fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri', fontSize: 50, color: i % 2 ? C.ink : C.acc,
             opacity: 0.35 + 0.65 * clamp(Math.sin(t * 2.2 - i * 0.5) * 0.5 + 0.5)}}>{it.ar_intro || it.ar}</div>).slice(0, Math.ceil(N / 2))}
         </div>
-        <div style={{position: 'absolute', top: 1095, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, ...en(1.3)}}>
+        <div style={{position: 'absolute', top: 1095, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, alignItems: 'baseline', ...en(1.3)}}>
           {I.map((it, i) => <div key={i} dir="rtl" lang="ar" style={{fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri', fontSize: 50, color: i % 2 ? C.ink : C.acc,
             opacity: 0.35 + 0.65 * clamp(Math.sin(t * 2.2 - i * 0.5) * 0.5 + 0.5)}}>{it.ar_intro || it.ar}</div>).slice(Math.ceil(N / 2))}
         </div>
