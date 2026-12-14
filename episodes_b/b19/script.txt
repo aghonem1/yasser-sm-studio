@@ -1,0 +1,25 @@
+Track B · 19 · أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ (Ashhadu an la ilaha illa Allah) — sprint-v2 build (GROWTH SPRINT, research/learnings.md). 14 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt). Duration 53.8 s (126 spoken words).
+Source: My Prayer, Ch.1 "The Two Testimonies: Devotion and Following", printed p.18–19.
+  Paraphrase of p.18–19 (takbir clears / testimony fills; He alone deserves worship; final authority over the conscience, deepest love,
+  ultimate hope; "not cold information"; build your life on it; desire as a hidden god against the command of my Lord; the testimony asks
+  knowledge to become response). Not used: the second testimony and the hadith quoted on p.19. No verse, no verse window.
+Voice fix: whisper-ar heard the first reading's first word as "أشهاد" (in src and in the mix). The clean first word of the callback reading
+  (raw 43.60–44.40 s) was spliced over raw 4.68–5.60 s at the same length (0.12 s of silence first, 25 ms equal-power crossfade into أَنْ),
+  so no timing changed; src_orig.wav kept locally. After: أشهد أن لا إله إلا الله on both readings, in src and in the final mix.
+
+0  The takbir clears the heart. The testimony fills it.                    | التكبيرُ يُخلي القلب، والشهادةُ تملؤه.
+1  Ashhadu an la ilaha illa Allah. (أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ, phrases.json "shahada") | (the phrase, large)
+2  I bear witness: none is worthy of worship but Allah.                    | أشهدُ: لا يستحقُّ العبادةَ إلا الله.
+3  If Allah is greater than everything, He alone deserves worship.         | إن كان اللهُ أكبرَ من كلِّ شيء، فهو وحده يستحقُّ العبادة.
+4  Nothing competes with Him for the last word in your conscience.         | لا شيءَ ينازعه الكلمةَ الأخيرةَ في ضميرك.
+5  Not for your deepest love. Not for your final hope.                     | ولا في أعمقِ حبِّك، ولا في آخرِ رجائك.
+6  "I bear witness" is not cold information.                               | «أشهدُ» ليست معلومةً باردة.
+7  It is a commitment you build your life on.                              | إنها التزامٌ تبني عليه حياتك.
+8  It says: my desire will not become a hidden god, giving orders against my Lord. | تقول: لن يصيرَ هوايَ إلهًا خفيًّا، يأمرني بخلافِ أمرِ ربي.
+9  So when the adhan says it today, don't only know it.                    | فإذا قالها الأذانُ اليوم، فلا تكتفِ بأن تعرفها.
+10 Let it become your answer.                                              | اجعلها جوابَك.
+11 Ashhadu an la ilaha illa Allah.                                         | (the phrase, large)
+12 LAST LINE: When you bear witness, nothing else gets the last word.      | حين تشهد، لا يبقى لغيره الكلمةُ الأخيرة.
+13 One phrase from your prayer, every day.                                 | كلَّ يوم، عبارةٌ من صلاتك.
+firstComment question: Which is hardest to give to Allah alone: your love, your hope, or the last word in your conscience? One word below.

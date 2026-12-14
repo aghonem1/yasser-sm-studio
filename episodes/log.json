@@ -1908,6 +1908,39 @@
    ],
    "test": "growth-sprint-list",
    "note": "Backlog L08 (My Prayer theme; previous list L07 Marital Repair). Seven cards follow My Prayer Ch.1's own walk through the adhan (pp.15-21); no repetition counts and no Fajr addition shown. Book lines pp.16, 18, 19, 20 (x2), 17, 21 verbatim, checked by script. Headwords: takbir, shahada (first word only: the full phrase ran past the margin), salah, falah from trackb/phrases.json; the second testimony has no phrases.json entry, so card 3 shows Qur'an 48:29 words 1-3 and card 7 shows 47:19 words 3-6 (Amiri Quran). Arabic runs 74:3, 3:18, 48:29, 33:21, 62:9, 23:1, 17:111, 47:19 identical in both verse.py sources and through display.py; zoomed crops checked (open dammatan on muhammadun and hasanatun, iqlab mim on takbiran). Layout fix in List.tsx: intro word rows now alignItems baseline (an Amiri Quran word sat low in a mixed Amiri row); L01 and L02 intro stills pixel-identical before and after. New symbol: minaret (card 1); symbols swapped where marks touched a drawing (lamp->kaaba on card 2, mat->door on 4, path->letter on 3, door->lamp->sunrise on 7). Loudness -15.0 LUFS integrated, peak -1.3 dBFS. Captions after 2-3 rounds: IG 90.7 READY, FB 87.6 (only the required link flagged), TT 90.4 READY, YT 97.1, first comment 91.5. DM: the B01 Allahu Akbar and B18 Hayya 'ala al-falah reels + the 'Allahu Akbar, greater than what?' reflection, buttons Free reflections and My Prayer, 435 chars, 47 keywords."
+  },
+  {
+   "track": "B",
+   "id": "b19",
+   "n": 19,
+   "word": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ",
+   "slug": "ashhadu-an-la-ilaha-illa-allah",
+   "date": "2026-12-14",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.1 'The Two Testimonies: Devotion and Following', p.18–19",
+   "verses": [],
+   "duration_s": 53.8,
+   "hook": "The takbir clears the heart. The testimony fills it.",
+   "hook_type": "subject-first: what the book says the phrase does",
+   "hook_score": 39.2,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "Which is hardest to give to Allah alone: your love, your hope, or the last word in your conscience? One word below.",
+   "last_line": "When you bear witness, nothing else gets the last word.",
+   "zernio_post_id": "6b1f86bd35964a13763fe215",
+   "zernio_post_id_tt_yt": "6b1f86cc72638e5bb6f78bf3",
+   "dm_automation_ids": [
+    "6b1f86e1aa9958d09cd9dc1e",
+    "6b1f86e10d9b26a74cc400df"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/allahu-akbar-greater-than-what/",
+   "scheduled_for": "2026-12-14T23:15+08:00",
+   "files": [
+    "2026-12-14_my-prayer_phrase-19-ashhadu-an-la-ilaha-illa-allah_9x16_v1.mp4",
+    "2026-12-14_my-prayer_phrase-19-ashhadu-an-la-ilaha-illa-allah_9x16_v1_cover.jpg"
+   ],
+   "check": "frame 0 no text, figure walking from frame 0, things pop by 0.1 s, no series label, big phrase enters with the voice at 4.3 s; whisper-ar heard the first reading's first word as أشهاد, so the callback's clean أَشْهَدُ was spliced over it at the same length (timing unchanged); mix: أشهد أن لا إله إلا الله on both readings; no verse, no music mask needed; music ~9–14 dB under the voice in pauses; mix −14.0 LUFS, TP −1.3 dB; parakeet transcribes every English line of the mix.",
+   "version": "v1 (kit v2; no new kit props: Phone, Trophy, Sack, Crown, Blocks, House, Letter, Cross, Cloth, Chain, Bubble, Lantern, Bulb, Tree, Mosque, PraiseWaves reused; loop: the final walk ends exactly at the frame-0 position at the frame-0 speed)"
   }
  ]
 }
