@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-My Prayer · 13 Dec 2026 ·
+The Mirror · 14 Dec 2026 ·
+### How should we speak about faith with those who differ?
+
+The Mirror leaves the final verdict on every person to God, and asks us to invite with wisdom and to argue in the best manner.
+Read the reflection · My Prayer · 13 Dec 2026 ·
 ### What does al-hamdu lillah really mean?
 
 Praise is wider than thanks for one blessing, and in al-Fatihah it leads straight to a Lord whose authority is joined to mercy.
@@ -71,10 +75,6 @@ Read the reflection · The Evil I · 12 Dec 2026 ·
 ### Does Satan make us sin?
 
 The Evil I’s fourth chapter takes away the excuse “Satan made me do it” and shows how much weaker, and how much more persuasive, he is than we imagine.
-Read the reflection · Hold Firmly · 11 Dec 2026 ·
-### What turns disagreement into conflict?
-
-Hold Firmly’s fourth chapter says the Qur’an does not warn against difference itself, but against what happens when each side starts seeking victory instead of truth.
 Read the reflection ·
 
 Watch and follow
