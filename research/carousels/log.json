@@ -437,5 +437,25 @@
   },
   "source": "mirror",
   "note": "Scheduled run under the GROWTH SPRINT rules. Reflection already in the mirror (no refresh). Subject-first cover from the reflection's opening claim (hookscore logged only). Instagram caption 497 characters, one 'Send this to someone who...' ask, subject hashtags only. Carousel to IG, FB and TikTok photo mode; firstComment on IG/FB/YT = the reflection's 'To sit with' question. Slideshow to YouTube Shorts only; al-Fatihah's words shown in English on reel slides 2 and 5, music zeroed there (-91 dB)."
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "how-should-we-speak-about-faith-with-those-who-differ",
+  "book": "The Mirror",
+  "slides": 10,
+  "reel_slides": 7,
+  "reel_duration_s": 46.5,
+  "cover_hook": "Truth has no need of humiliation.",
+  "hook_score": 48.0,
+  "zernio_post_ids": {
+   "carousel": "6b1f5333b4b6ad1419355a30",
+   "slideshow_youtube": "6b1f533cfef6f3b7370f25ef"
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-14T12:30:00+08:00",
+   "slideshow_youtube": "2026-12-14T16:30:00+08:00"
+  },
+  "source": "mirror",
+  "note": "Scheduled run under the GROWTH SPRINT rules. Reflection already in the mirror (no refresh). Subject-first cover from the reflection's own line (hookscore logged only). Instagram caption 490 characters, one 'Send this to someone who...' ask, subject hashtags only. Carousel to IG, FB and TikTok photo mode; firstComment on IG/FB/YT = the reflection's 'To sit with' question. Slideshow to YouTube Shorts only; Qur'an 16:125 quote on reel slide 3, music zeroed there (-91 dB)."
  }
 ]

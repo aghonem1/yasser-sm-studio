@@ -1,0 +1,50 @@
+{
+ "handle": "@yasserfares_",
+ "url": "yasserfares.com/books/the-mirror/",
+ "series": "Reflections · The Mirror",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Truth has no need of humiliation.",
+   "promise": "How The Mirror, Chapter Two, asks us to speak about faith with those who differ.",
+   "swipe": false
+  },
+  {
+   "type": "text",
+   "head": "The verdict was never ours",
+   "body": "The Mirror leaves the final verdict on every person to God. What it asks of us instead is how we invite, and how we disagree."
+  },
+  {
+   "type": "quote",
+   "quote": "Invite to the way of your Lord with wisdom and good counsel, and discuss with them in the best manner.",
+   "source": "Qur'an 16:125"
+  },
+  {
+   "type": "text",
+   "head": "Win the argument, lose the person",
+   "body": "It happens. So does proving someone wrong while giving a worse picture of our own faith."
+  },
+  {
+   "type": "text",
+   "head": "Invitation is a bridge",
+   "body": "It should lead towards the truth. Cruelty breaks that bridge, and then no one reaches the other side."
+  },
+  {
+   "type": "recap",
+   "head": "Speaking about faith with those who differ",
+   "items": [
+    "The final verdict belongs to God.",
+    "Only He knows every heart.",
+    "Wisdom is for those who disagree too.",
+    "Truth has no need of humiliation.",
+    "Cruelty breaks the bridge."
+   ]
+  },
+  {
+   "type": "cta",
+   "head": "Read more in The Mirror",
+   "ask": "Send this to someone who talks about faith with people who see it differently.",
+   "url_line": "YASSERFARES.COM · THE MIRROR"
+  }
+ ]
+}
