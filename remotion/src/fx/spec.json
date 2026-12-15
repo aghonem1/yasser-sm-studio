@@ -1,0 +1,886 @@
+{
+"fx1": {
+"total": 158.31,
+"off": 0.0,
+"moods": [
+[
+0,
+"dawn"
+],
+[
+82.16,
+"dawn"
+],
+[
+145.41,
+"gold"
+]
+],
+"voice": [
+[
+0.0,
+0.0,
+16.2
+],
+[
+16.12,
+14.02,
+16.07
+],
+[
+18.17,
+14.02,
+16.07
+],
+[
+27.87,
+14.02,
+16.07
+],
+[
+40.93,
+14.02,
+16.07
+],
+[
+53.99,
+14.02,
+16.07
+],
+[
+67.05,
+14.02,
+16.07
+],
+[
+80.11,
+14.02,
+16.07
+],
+[
+93.17,
+14.02,
+16.07
+],
+[
+106.23,
+14.02,
+16.07
+],
+[
+119.29,
+14.02,
+16.07
+],
+[
+132.35,
+14.02,
+16.07
+],
+[
+145.41,
+14.02,
+16.07
+],
+[
+148.01,
+16.25,
+23.4
+]
+],
+"counts": [
+14.07,
+16.12,
+18.17,
+20.22,
+21.34,
+22.46,
+23.58,
+24.7,
+25.82,
+27.87,
+29.92,
+31.04,
+32.16,
+33.28,
+34.4,
+35.52,
+36.64,
+37.76,
+38.88,
+40.93,
+42.98,
+44.1,
+45.22,
+46.34,
+47.46,
+48.58,
+49.7,
+50.82,
+51.94,
+53.99,
+56.04,
+57.16,
+58.28,
+59.4,
+60.52,
+61.64,
+62.76,
+63.88,
+65.0,
+67.05,
+69.1,
+70.22,
+71.34,
+72.46,
+73.58,
+74.7,
+75.82,
+76.94,
+78.06,
+80.11,
+82.16,
+83.28,
+84.4,
+85.52,
+86.64,
+87.76,
+88.88,
+90.0,
+91.12,
+93.17,
+95.22,
+96.34,
+97.46,
+98.58,
+99.7,
+100.82,
+101.94,
+103.06,
+104.18,
+106.23,
+108.28,
+109.4,
+110.52,
+111.64,
+112.76,
+113.88,
+115.0,
+116.12,
+117.24,
+119.29,
+121.34,
+122.46,
+123.58,
+124.7,
+125.82,
+126.94,
+128.06,
+129.18,
+130.3,
+132.35,
+134.4,
+135.52,
+136.64,
+137.76,
+138.88,
+140.0,
+141.12,
+142.24,
+143.36,
+145.41
+],
+"voiced": [
+1,
+2,
+3,
+10,
+20,
+30,
+40,
+50,
+60,
+70,
+80,
+90,
+100
+],
+"lines": [
+{
+"s": 0.3,
+"e": 1.2,
+"en": "One sentence.",
+"ar": "جملةٌ واحدة.",
+"kind": "line"
+},
+{
+"s": 1.62,
+"e": 7.42,
+"en": "Said a hundred times a day, it wipes away sins, even if they were like the foam of the sea.",
+"ar": "تقولها مئةَ مرّةٍ في اليوم، فتُمحى الخطايا ولو كانت مثلَ زَبَدِ البحر.",
+"kind": "line"
+},
+{
+"s": 8.06,
+"e": 10.24,
+"en": "The Prophet ﷺ taught it:",
+"ar": "علّمها النبيُّ ﷺ:",
+"kind": "line"
+},
+{
+"s": 10.71,
+"e": 12.54,
+"en": "",
+"ar": "",
+"kind": "phrase"
+},
+{
+"s": 13.01,
+"e": 13.7,
+"en": "Say it with me.",
+"ar": "قُلها معي.",
+"kind": "line"
+},
+{
+"s": 148.09,
+"e": 151.8,
+"en": "When dust gathers on the heart, the light has not disappeared.",
+"ar": "حين يتراكمُ الغبارُ على القلب، لا يختفي النور.",
+"kind": "line"
+},
+{
+"s": 152.53,
+"e": 154.54,
+"en": "Remembrance wipes away the dust.",
+"ar": "الذِّكرُ يمسحُ الغبار.",
+"kind": "last"
+}
+],
+"silent": [
+[
+10.6,
+12.7
+],
+[
+13.99,
+16.02
+],
+[
+16.04,
+18.07
+],
+[
+18.09,
+20.12
+],
+[
+27.79,
+29.82
+],
+[
+40.85,
+42.88
+],
+[
+53.91,
+55.94
+],
+[
+66.97,
+69.0
+],
+[
+80.03,
+82.06
+],
+[
+93.09,
+95.12
+],
+[
+106.15,
+108.18
+],
+[
+119.21,
+121.24
+],
+[
+132.27,
+134.3
+],
+[
+145.33,
+147.36
+]
+],
+"book": "The Evil I",
+"src": "Sahih al-Bukhari 6405"
+},
+"fx2": {
+"total": 23.45,
+"off": 0.1,
+"moods": [
+[
+0,
+"dusk"
+],
+[
+18.2,
+"gold"
+]
+],
+"voice": [
+[
+0.1,
+0.0,
+20.75
+]
+],
+"lines": [
+{
+"s": 0.4,
+"e": 3.13,
+"en": "Moses had fled with nothing but his faith.",
+"ar": "فرَّ موسى ولم يكن معه إلا إيمانُه.",
+"kind": "line"
+},
+{
+"s": 3.68,
+"e": 5.859999999999999,
+"en": "Then he stood before his Lord and prayed:",
+"ar": "ثم وقف بين يدي ربِّه ودعا:",
+"kind": "line"
+},
+{
+"s": 6.42,
+"e": 11.28,
+"en": "My Lord, I am truly in need of whatever good You may send down to me.",
+"ar": "رَبِّ إِنِّي لِمَآ أَنزَلۡتَ إِلَيَّ مِنۡ خَيۡرࣲ فَقِيرࣱ",
+"kind": "verse"
+},
+{
+"s": 11.65,
+"e": 15.28,
+"en": "Here, the word “I” became a confession of need.",
+"ar": "هنا صارت كلمةُ «أنا» اعترافًا بالحاجة.",
+"kind": "line"
+},
+{
+"s": 15.92,
+"e": 17.75,
+"en": "Not a declaration of superiority.",
+"ar": "لا إعلانًا للتفوّق.",
+"kind": "line"
+},
+{
+"s": 18.39,
+"e": 20.270000000000003,
+"en": "Keep it for the day you're starting over.",
+"ar": "احفظه ليومٍ تبدأ فيه من جديد.",
+"kind": "last"
+}
+],
+"silent": [
+[
+6.3,
+11.5
+]
+],
+"ref": "Qur'an 28:24",
+"book": "The Evil I"
+},
+"fx3": {
+"total": 38.93,
+"off": 0.1,
+"moods": [
+[
+0,
+"night"
+],
+[
+31.0,
+"night"
+],
+[
+33.0,
+"dawn"
+]
+],
+"voice": [
+[
+0.1,
+0.0,
+36.03
+]
+],
+"lines": [
+{
+"s": 0.44000000000000006,
+"e": 4.96,
+"en": "There's a verse where Allah tells Satan exactly what he can't do.",
+"ar": "آيةٌ يُخبرُ فيها اللهُ الشيطانَ بما لا يستطيعه.",
+"kind": "line"
+},
+{
+"s": 5.4799999999999995,
+"e": 8.93,
+"en": "Indeed, over My servants you shall have no authority, except those who follow you of the deviators.",
+"ar": "إِنَّ عِبَادِي لَيۡسَ لَكَ عَلَيۡهِمۡ سُلۡطَٰنٌ إِلَّا مَنِ ٱتَّبَعَكَ مِنَ ٱلۡغَاوِينَ",
+"kind": "verse"
+},
+{
+"s": 9.53,
+"e": 11.41,
+"en": "Notice what Allah does not say.",
+"ar": "تأمَّلْ ما لم يقُلْه الله.",
+"kind": "line"
+},
+{
+"s": 11.66,
+"e": 14.0,
+"en": "He does not say Satan will never whisper.",
+"ar": "لم يقُل إنّ الشيطانَ لن يوسوسَ أبدًا.",
+"kind": "line"
+},
+{
+"s": 14.56,
+"e": 17.67,
+"en": "What Allah denies is something greater: authority.",
+"ar": "ما نفاه اللهُ أعظم: السُّلطان.",
+"kind": "line"
+},
+{
+"s": 18.270000000000003,
+"e": 20.96,
+"en": "Every day, Satan stands at the door of the heart.",
+"ar": "كلَّ يومٍ يقفُ الشيطانُ على بابِ القلب.",
+"kind": "line"
+},
+{
+"s": 21.6,
+"e": 22.66,
+"en": "He carries no key.",
+"ar": "لا يحملُ مفتاحًا.",
+"kind": "line"
+},
+{
+"s": 23.0,
+"e": 23.94,
+"en": "He simply knocks.",
+"ar": "إنّما يطرُق.",
+"kind": "line"
+},
+{
+"s": 24.5,
+"e": 25.860000000000003,
+"en": "Again. And again.",
+"ar": "مرّةً، ومرّةً أخرى.",
+"kind": "line"
+},
+{
+"s": 26.520000000000003,
+"e": 28.520000000000003,
+"en": "If the heart opens, he enters.",
+"ar": "إن فُتِحَ القلبُ دخل.",
+"kind": "line"
+},
+{
+"s": 28.990000000000002,
+"e": 31.17,
+"en": "If it remains closed, he walks away.",
+"ar": "وإن بقيَ مُغلقًا انصرف.",
+"kind": "line"
+},
+{
+"s": 31.42,
+"e": 35.65,
+"en": "There is a profound difference between hearing a whisper, and obeying it.",
+"ar": "بين سماعِ الوسوسةِ وطاعتِها فرقٌ عظيم.",
+"kind": "last"
+}
+],
+"silent": [
+[
+5.3,
+9.2
+]
+],
+"knocks": [
+23.73,
+24.5,
+25.39
+],
+"ref": "Qur'an 15:42",
+"book": "The Evil I"
+},
+"fx4": {
+"total": 64.93,
+"off": 0.1,
+"moods": [
+[
+0,
+"dawn"
+],
+[
+34.0,
+"dawn"
+],
+[
+45.0,
+"gold"
+]
+],
+"voice": [
+[
+0.1,
+0.0,
+61.23
+]
+],
+"cards": [
+{
+"a0": 5.775,
+"a1": 6.813,
+"en0": 7.097,
+"en1": 11.364,
+"ph": "اللهُ أَكْبَرُ",
+"tr": "Allahu Akbar",
+"en": "Allah is greater than everything seeking to occupy your heart.",
+"ar": "اللهُ أكبرُ من كلِّ ما يزاحمُ قلبَك.",
+"pose": "takbir",
+"page": "p.31"
+},
+{
+"a0": 11.919,
+"a1": 12.895,
+"en0": 13.056,
+"en1": 15.488,
+"ph": "ٱلۡحَمۡدُ لِلَّهِ",
+"tr": "Al-hamdu lillah",
+"en": "Every blessing goes back to its true Source.",
+"ar": "كلُّ نعمةٍ تعودُ إلى مصدرِها الحقيقي.",
+"pose": "stand",
+"page": "p.35"
+},
+{
+"a0": 16.085,
+"a1": 17.735,
+"en0": 18.048,
+"en1": 21.931,
+"ph": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+"tr": "Subhana Rabbi al-'Azim",
+"en": "My Lord is Magnificent, and I am His needy servant.",
+"ar": "ربّي عظيم، وأنا عبدُه الفقير.",
+"pose": "ruku",
+"page": "p.41"
+},
+{
+"a0": 22.443,
+"a1": 24.277,
+"en0": 24.533,
+"en1": 28.032,
+"ph": "سَمِعَ اللهُ لِمَنْ حَمِدَهُ",
+"tr": "Sami'a Allahu liman hamidah",
+"en": "Allah hears the one who praises Him, and answers.",
+"ar": "اللهُ يسمعُ مَن حمِدَه، ويُجيب.",
+"pose": "rise",
+"page": "p.42"
+},
+{
+"a0": 28.638,
+"a1": 30.558,
+"en0": 30.899,
+"en1": 33.886,
+"ph": "رَبَّنَا وَلَكَ الْحَمْدُ",
+"tr": "Rabbana wa lakal-hamd",
+"en": "Praise for what He gave, and for what He withheld.",
+"ar": "حمدٌ على ما أعطى، وعلى ما منع.",
+"pose": "stand",
+"page": "p.43"
+},
+{
+"a0": 34.483,
+"a1": 36.105,
+"en0": 36.403,
+"en1": 39.262,
+"ph": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+"tr": "Subhana Rabbi al-A'la",
+"en": "At your lowest, you call Him the Most High.",
+"ar": "وأنت في أدنى موضع، تُسبِّحُه الأعلى.",
+"pose": "sujud",
+"page": "p.44"
+},
+{
+"a0": 39.774,
+"a1": 41.139,
+"en0": 41.543,
+"en1": 45.212,
+"ph": "رَبِّ اغْفِرْ لِي",
+"tr": "Rabbi-ghfir li",
+"en": "Even in the heart of worship, you never stop needing forgiveness.",
+"ar": "حتى في قلبِ العبادة، لا تستغني عن المغفرة.",
+"pose": "sit",
+"page": "p.46"
+},
+{
+"a0": 45.639,
+"a1": 47.36,
+"en0": 47.815,
+"en1": 51.015,
+"ph": "التَّحِيَّاتُ لِلَّهِ",
+"tr": "At-tahiyyatu lillah",
+"en": "Alone with your Lord, you're brought back to His servants.",
+"ar": "وحدَك مع ربّك، ثم تُعادُ إلى عباده.",
+"pose": "sit",
+"page": "p.50"
+},
+{
+"a0": 51.527,
+"a1": 54.056,
+"en0": 54.336,
+"en1": 60.565,
+"ph": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ",
+"tr": "As-salamu 'alaykum wa rahmatullah",
+"en": "You leave prayer carrying peace and mercy to people.",
+"ar": "تخرجُ من الصلاة حاملًا السلامَ والرحمةَ للناس.",
+"pose": "salam",
+"page": "p.52"
+}
+],
+"lines": [
+{
+"s": 0.4,
+"e": 5.18,
+"en": "Nine sentences carry your whole prayer. Here is what each one means.",
+"ar": "تسعُ جُمَلٍ تحملُ صلاتَك كلَّها. وهذا معنى كلِّ واحدةٍ منها.",
+"kind": "line"
+},
+{
+"s": 58.22,
+"e": 60.57,
+"en": "Save this, and pray slower tonight.",
+"ar": "احفظْ هذا، وصلِّ الليلةَ بتمهُّل.",
+"kind": "last"
+}
+],
+"silent": [],
+"book": "My Prayer"
+},
+"fx5": {
+"total": 31.76,
+"off": 13.0,
+"moods": [
+[
+0,
+"dawn"
+],
+[
+13.0,
+"dusk"
+],
+[
+25.0,
+"gold"
+]
+],
+"voice": [
+[
+13.0,
+0.0,
+16.36
+]
+],
+"lines": [
+{
+"s": 0.2,
+"e": 3.0,
+"en": "Two colleagues. One mistake.",
+"ar": "زميلان. وخطأٌ واحد.",
+"kind": "title"
+},
+{
+"s": 13.3,
+"e": 14.07,
+"en": "Both slipped.",
+"ar": "كلاهما زلّ.",
+"kind": "line"
+},
+{
+"s": 14.66,
+"e": 15.82,
+"en": "One defended himself.",
+"ar": "أحدُهما دافعَ عن نفسه.",
+"kind": "line"
+},
+{
+"s": 16.46,
+"e": 17.44,
+"en": "The other turned back.",
+"ar": "والآخرُ رجع.",
+"kind": "line"
+},
+{
+"s": 18.08,
+"e": 20.42,
+"en": "Satan said: “I am better than him.”",
+"ar": "قَالَ أَنَا۠ خَيۡرࣱ مِّنۡهُ",
+"kind": "verse"
+},
+{
+"s": 20.89,
+"e": 24.09,
+"en": "Adam said: “Our Lord, we have wronged ourselves.”",
+"ar": "قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا",
+"kind": "verse"
+},
+{
+"s": 25.060000000000002,
+"e": 28.48,
+"en": "Repentance begins the moment we stop defending ourselves.",
+"ar": "تبدأُ التوبةُ حين نكُفُّ عن الدفاع عن أنفسنا.",
+"kind": "last"
+}
+],
+"bubbles": [
+[
+2.2,
+4.4,
+"A",
+"Not my fault."
+],
+[
+4.6,
+6.8,
+"A",
+"Who put it there?"
+],
+[
+7.2,
+9.4,
+"B",
+"I got it wrong."
+],
+[
+9.6,
+12.4,
+"B",
+"I'll fix it."
+]
+],
+"silent": [
+[
+18.0,
+24.3
+]
+],
+"refs": "Qur'an 7:12 · 7:23",
+"book": "The Evil I"
+},
+"fx6": {
+"total": 44.94,
+"off": 0.1,
+"moods": [
+[
+0,
+"dawn"
+],
+[
+24.0,
+"dusk"
+],
+[
+26.0,
+"gold"
+]
+],
+"voice": [
+[
+0.1,
+0.0,
+41.44
+]
+],
+"lines": [
+{
+"s": 0.4,
+"e": 3.47,
+"en": "A father searched for his stolen son for years.",
+"ar": "أبٌ ظلَّ يبحثُ سنواتٍ عن ابنِه المخطوف.",
+"kind": "line"
+},
+{
+"s": 4.07,
+"e": 8.549999999999999,
+"en": "When he finally found him in Makkah, he offered any price to take him home.",
+"ar": "ولمّا وجدَه أخيرًا في مكّة، عرضَ أيَّ ثمنٍ ليعودَ به.",
+"kind": "line"
+},
+{
+"s": 9.02,
+"e": 11.75,
+"en": "The man the boy lived with said: let him choose.",
+"ar": "فقال الرجلُ الذي يعيشُ عنده الغلام: خيِّروه.",
+"kind": "line"
+},
+{
+"s": 12.09,
+"e": 15.54,
+"en": "If he chooses you, take him, with no ransom at all.",
+"ar": "إن اختاركم فخذوه بلا فِداء.",
+"kind": "line"
+},
+{
+"s": 16.05,
+"e": 18.060000000000002,
+"en": "The boy was Zayd ibn Harithah.",
+"ar": "كان الغلامُ زيدَ بنَ حارثة.",
+"kind": "line"
+},
+{
+"s": 18.400000000000002,
+"e": 19.51,
+"en": "And he chose to stay.",
+"ar": "فاختار أن يبقى.",
+"kind": "line"
+},
+{
+"s": 19.98,
+"e": 24.03,
+"en": "He said he had seen something in this man that he would never trade for anyone.",
+"ar": "وقال إنّه رأى من هذا الرجل ما لا يختارُ عليه أحدًا.",
+"kind": "line"
+},
+{
+"s": 24.860000000000003,
+"e": 29.21,
+"en": "That man was Muhammad ﷺ, years before the revelation.",
+"ar": "كان ذلك الرجلُ محمّدًا ﷺ، قبل البعثةِ بسنوات.",
+"kind": "line"
+},
+{
+"s": 29.85,
+"e": 32.88,
+"en": "And Zayd would be among the very first to believe.",
+"ar": "وكان زيدٌ من أوائلِ مَن آمن.",
+"kind": "line"
+},
+{
+"s": 33.480000000000004,
+"e": 35.230000000000004,
+"en": "Who believed first, and why?",
+"ar": "مَن آمنَ أوّلًا، ولماذا؟",
+"kind": "last"
+},
+{
+"s": 35.77,
+"e": 40.980000000000004,
+"en": "Yasser Fares tells the story live, on Saturday, the ninth of January.",
+"ar": "يرويها ياسر فارس مباشرةً، يومَ السبت التاسع من يناير.",
+"kind": "invite"
+}
+],
+"silent": [],
+"src": "Ibn Hisham, al-Sirah 1/264 · Ibn Sa'd, al-Tabaqat 1/497"
+}
+}

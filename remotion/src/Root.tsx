@@ -66,6 +66,7 @@ import {B19, TOTAL as TB19} from './trackb/B19_Ashhadu';
 import {B20, TOTAL as TB20} from './trackb/B20_AdhanTakbir';
 // Track B episodes: import {BNN, TOTAL as TBNN} from './trackb/BNN_<slug>';
 // Register each new episode here: import {EpNN, TOTAL as TNN} from './episodes/EpNN_<slug>';
+import {FX1, FX2, FX3, FX4, FX5, FX6, FX_TOTALS} from './fx/FX';
 export const Root: React.FC = () => (<>
   <Composition id="ep03" component={Ep03} durationInFrames={Math.round(T03 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="ep04" component={Ep04} durationInFrames={Math.round(T04 * FPS)} fps={FPS} width={1080} height={1920} />
@@ -121,6 +122,12 @@ export const Root: React.FC = () => (<>
   <Composition id="b14" component={B14} durationInFrames={Math.round(TB14 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="b15" component={B15} durationInFrames={Math.round(TB15 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="b16" component={B16} durationInFrames={Math.round(TB16 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx1" component={FX1} durationInFrames={Math.round(FX_TOTALS.fx1 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx2" component={FX2} durationInFrames={Math.round(FX_TOTALS.fx2 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx3" component={FX3} durationInFrames={Math.round(FX_TOTALS.fx3 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx4" component={FX4} durationInFrames={Math.round(FX_TOTALS.fx4 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx5" component={FX5} durationInFrames={Math.round(FX_TOTALS.fx5 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx6" component={FX6} durationInFrames={Math.round(FX_TOTALS.fx6 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="b17" component={B17} durationInFrames={Math.round(TB17 * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="b18" component={B18} durationInFrames={Math.round(TB18 * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="b19" component={B19} durationInFrames={Math.round(TB19 * FPS)} fps={FPS} width={1080} height={1920} />
