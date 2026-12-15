@@ -1,0 +1,22 @@
+Track B · 20 · اللهُ أَكْبَرُ in the adhan (Allahu Akbar, the call) — sprint-v2 build (GROWTH SPRINT, research/learnings.md). 15 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt). Duration 49.5 s (115 spoken words incl. the phrase).
+Source: My Prayer, Ch.1 "The Adhan - A Call That Puts the World Back in Its Place", printed p.15–17.
+  Paraphrase of p.15–17 (the adhan does not begin by rebuking you for being busy; loosens the grip of whatever is in your hands and turns
+  you towards your Lord; greater than work, money, comfort, fear; repeated four times, knocking on the door of the heart; hears and
+  wakes, remembers, reorders, prepares to answer; not an invitation to despise the world, work and family are a trust; no created thing
+  greater in the heart than the Creator; everything recovers its proper size). Not used: "Greater than what?" (B01) and p.17's takbir
+  through the postures. No verse, no verse window. ASR (whisper-ar): الله أكبر الله أكبر / الله أكبر, both clean; no re-take.
+
+0  The adhan never scolds you for being busy. It starts with this.           | الأذانُ لا يوبِّخك لأنك مشغول. بل يبدأ بهذا.
+1  Allahu Akbar, Allahu Akbar. (اللهُ أَكْبَرُ ×2 as the adhan says it, phrases.json "takbir") | (the phrase, large, two rows)
+2  Allah is greater. Greater than whatever is in your hands.                | اللهُ أكبر. أكبرُ من كلِّ ما في يديك.
+3  Your work, your money, your comfort, your fear.                          | عملُك، مالُك، راحتُك، خوفُك.
+4  Four times, the call knocks on the door of the heart.                    | أربعَ مرات، يطرقُ النداءُ بابَ القلب.
+5  The heart wakes, remembers, reorders, then gets ready to answer.         | فيستيقظُ القلب، ويتذكّر، ويرتّب أولوياته، ثم يتهيّأ للإجابة.
+6  It never asks you to despise your work or your family.                   | لا يطلبُ منك أن تحتقرَ عملَك أو أهلَك.
+7  Only that nothing created grows bigger in you than the Creator.          | بل ألّا يصيرَ في قلبك مخلوقٌ أكبرَ من الخالق.
+8  So when the call rises today, loosen your grip, and turn to your Lord.   | فإذا ارتفع النداءُ اليوم، فأرخِ قبضتَك، وتوجَّه إلى ربك.
+9  Allahu Akbar.                                                            | (the phrase, large)
+10 LAST LINE: The adhan doesn't take your world away. It puts it back in its place. | الأذانُ لا يسلبُك دنياك، بل يُعيدها إلى مكانها.
+11 One phrase from your prayer, every day.                                  | كلَّ يوم، عبارةٌ من صلاتك.
+firstComment question: In Chapter 1 of My Prayer, the adhan meets a heart full of work, money, comfort and fear. When it rises, which is hardest to put down? One word below.

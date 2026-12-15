@@ -1990,6 +1990,39 @@
    "first_comments": "set via platformSpecificData.firstComment on Instagram, Facebook, YouTube (episode), YouTube (short) and the Instagram trial reel; TikTok has no first-comment field",
    "ai_labels": "none set (Ahmed, 26 Nov: no videoMadeWithAi / containsSyntheticMedia without his yes)",
    "visual": "One Word kit + 1 new kit prop (Target: intention). Through-line: the heart (what only God fully knows): beyond the gavel in the hook, at the centre of SPOKEN / HIDDEN / INTENTION / OPPORTUNITY / LIMITATION, calm under the verse between STRAYED and GUIDED, threatened by a banned gavel when a person claims the judgement, and the single framed light on the road at the callback, where the hook's gavel hovers until the whole road lights"
+  },
+  {
+   "track": "B",
+   "id": "b20",
+   "n": 20,
+   "word": "اللهُ أَكْبَرُ",
+   "slug": "allahu-akbar-in-the-adhan",
+   "date": "2026-12-15",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.1 'The Adhan - A Call That Puts the World Back in Its Place', p.15–17",
+   "verses": [],
+   "duration_s": 49.5,
+   "hook": "The adhan never scolds you for being busy. It starts with this.",
+   "hook_type": "subject-first: what the book says the adhan does",
+   "hook_score": 50.8,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "In Chapter 1 of My Prayer, the adhan meets a heart full of work, money, comfort and fear. When it rises, which is hardest to put down? One word below.",
+   "last_line": "The adhan doesn't take your world away. It puts it back in its place.",
+   "zernio_post_id": "6b20d8e151f12973fbe22abd",
+   "zernio_post_id_tt_yt": "6b20d8f051f12973fbe22b0d",
+   "dm_automation_ids": [
+    "6b20d8fe7c30d56fab7403e4",
+    "6b20d8ff377c92b8b10b3dac"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/allahu-akbar-greater-than-what/",
+   "scheduled_for": "2026-12-15T23:15+08:00",
+   "files": [
+    "2026-12-15_my-prayer_phrase-20-allahu-akbar-in-the-adhan_9x16_v1.mp4",
+    "2026-12-15_my-prayer_phrase-20-allahu-akbar-in-the-adhan_9x16_v1_cover.jpg"
+   ],
+   "check": "frame 0 no text, figure walking from frame 0 (legs apart by frame 9), no series label, big phrase enters with the voice at 4.9 s (two rows, as the adhan says it twice); whisper-ar: الله أكبر الله أكبر and الله أكبر, no re-take; no verse, no music mask needed; music ~9 dB under the voice in pauses; mix −14.0 LUFS, TP −1.0 dB; parakeet transcribes every English line of the mix (checked in line slices; full-file pass mishears 'your fear' once from context).",
+   "version": "v1 (kit v2; no new kit props: Door, Desk, Sack, Armchair, Cloud, Rain, Briefcase, Phone, Mosque, PraiseWaves, Mat, Heart, Bubble, Glyph, Cross, House, Tree reused; loop: the final walk is two full strides and ends exactly at the frame-0 position at the frame-0 speed)"
   }
  ]
 }
