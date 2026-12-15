@@ -5,6 +5,9 @@ import {
   FPS, W, H, GROUND, C, FT, k, win, mix, clamp, inOut, outBack, lerpColor, loadFonts,
   Figure, P, Pose, chestAt, Heart, Mat, Footprints, Sack, Tree, Door, House, Key, Cross, Crown, Ripple, Desk, Coins, settle, stroll, lerpPose,
 } from '../trackb/kit';
+import {QAProbe} from '../qa/QAProbe';
+// the tested prayer sitting pose (Track B B14–B19: sitting back on the heels); P.sit is sitting on the floor, legs out — never for prayer
+const JALSA: Pose = {lean: 2, head: 8, aL: [24, 70], aR: [30, 76], lL: [70, -92], lR: [74, -88], seat: 0};   // QA 15 Dec: hips above the heels, thighs sloping to the knees, shins flat behind; seat 0 so the feet never leave the floor mid-move
 
 // =====================================================================================
 // FORMAT TEST REELS (15 Dec 2026). Not for posting. One reel per format of claude/10k-views-recipe.md,
@@ -51,7 +54,7 @@ const Cap: React.FC<{t: number; L: Ln[]; top: number; size?: number; font?: stri
   const next = L.slice(i + 1).find((x) => x.s > c.s); const fo = next ? clamp((next.s - 0.2 - t) / 0.18) : 1;
   const arIn = k(t, c.s + Math.min(0.9, (c.e - c.s) * 0.5), 0.35);
   return (
-    <div style={{position: 'absolute', left: 64, right: 64, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: o * fo, textAlign: 'center'}}>
+    <div data-qa="text:cap" style={{position: 'absolute', left: 64, right: 64, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: o * fo, textAlign: 'center'}}>
       <div><Typed t={t} l={c} size={size} font={font} ink={ink} acc={acc} keys={keys} caps={caps} /></div>
       {c.ar && <div dir="rtl" lang="ar" style={{fontFamily: arFont, fontSize: arSize ?? size * 0.82, lineHeight: 1.55, color: inkAr, opacity: arIn}}>{c.ar}</div>}
     </div>
@@ -64,7 +67,7 @@ const Verse: React.FC<{t: number; l: Ln; o: number; y: number; paper: string; in
   const ws = l.ar.split(' ');
   const p = k(t, l.s - 0.35, 0.5);
   return (
-    <div style={{position: 'absolute', left: (W - w) / 2, width: w, top: y, padding: '46px 54px 40px', background: paper, borderRadius: 18, border: border ?? 'none',
+    <div data-qa="over:verse" style={{position: 'absolute', left: (W - w) / 2, width: w, top: y, padding: '46px 54px 40px', background: paper, borderRadius: 18, border: border ?? 'none',
       boxShadow: '0 30px 80px rgba(0,0,0,0.28)', opacity: o * clamp(p * 1.4), transform: `translateY(${(1 - outBack(p)) * 40}px) scale(${0.96 + 0.04 * p})`, textAlign: 'center'}}>
       <div dir="rtl" lang="ar" style={{fontFamily: FT.quran, fontSize: arSize, lineHeight: 1.9, color: ink}}>
         {ws.map((x, n) => {const lit = k(t, mix(l.s, l.e, n / ws.length), 0.3); return <span key={n} style={{color: lerpColor(lerpColor(ink, paper, 0.55), ink, lit), textShadow: lit > 0.5 && n === Math.floor(clamp((t - l.s) / (l.e - l.s)) * ws.length) ? `0 0 24px ${acc}` : undefined}}>{x}{' '}</span>;})}
@@ -77,14 +80,14 @@ const Verse: React.FC<{t: number; l: Ln; o: number; y: number; paper: string; in
 const Big: React.FC<{t: number; l: Ln | undefined; top: number; ink: string; inkAr: string; acc?: string; keys?: RegExp; font?: string; size?: number; o?: number; caps?: boolean; arFont?: string}> = ({t, l, top, ink, inkAr, acc, keys, font = FT.enB, size = 80, o = 1, caps, arFont = FT.arB}) => {
   if (!l || t < l.s - 0.15 || o <= 0.001) return null;
   return (
-    <div style={{position: 'absolute', left: 70, right: 70, top, textAlign: 'center', opacity: o}}>
+    <div data-qa="text:big" style={{position: 'absolute', left: 70, right: 70, top, textAlign: 'center', opacity: o}}>
       <div><Typed t={t} l={l} size={size} font={font} ink={ink} acc={acc} keys={keys} lh={1.12} caps={caps} /></div>
       <div dir="rtl" lang="ar" style={{marginTop: 22, fontFamily: arFont, fontSize: size * 0.66, lineHeight: 1.5, color: inkAr, opacity: k(t, l.s + 0.8, 0.4)}}>{l.ar}</div>
     </div>
   );
 };
 const Tagline: React.FC<{t: number; at: number; text: React.ReactNode; ink: string; top?: number; font?: string}> = ({t, at, text, ink, top = 1640, font = FT.enM}) =>
-  t < at ? null : <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', fontFamily: font, fontSize: 30, letterSpacing: 2, color: ink, opacity: 0.8 * k(t, at, 0.5)}}>{text}</div>;
+  t < at ? null : <div data-qa="text:tag" style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', fontFamily: font, fontSize: 30, letterSpacing: 2, color: ink, opacity: 0.8 * k(t, at, 0.5)}}>{text}</div>;
 const rnd = (n: number) => {const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x);};
 const Stars: React.FC<{t: number; o?: number; n?: number; h?: number}> = ({t, o = 1, n = 90, h = 1300}) => (
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: o}}>
@@ -106,7 +109,7 @@ export const FX1: React.FC = () => {
   const dust = 1 - clamp(n / 100) * 0.97;
   const done = k(t, last + 0.2, 1.2);
   const counting = t >= CT[0] - 0.3;
-  const cx = 540, cy = 760, r = 300;
+  const cx = 540, cy = 830, r = 300;
   const nod = 4 * pulse + 1.5 * Math.sin(t * 1.6);
   const pose: Pose = {...P.sit, aL: [30, 100], aR: [44, 112], head: -6 + nod, lean: P.sit.lean + 0.6 * Math.sin(t * 1.6)};
   const sky = lerpColor('#0d1424', '#2a2140', done);
@@ -115,13 +118,14 @@ export const FX1: React.FC = () => {
   const lo = loopIn(t, TOT);
   return (
     <AbsoluteFill style={{background: `radial-gradient(120% 80% at 50% 38%, ${lerpColor(sky, '#3a2e22', 0.3)} 0%, ${sky} 70%)`}}>
+      <QAProbe />
       <Stars t={t} o={0.8} />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <defs>{glowF('g1', 10)}
           <radialGradient id="mir" cx="50%" cy="45%" r="60%"><stop offset="0" stopColor={lerpColor('#2b3550', '#fff1cf', done)} /><stop offset="1" stopColor={lerpColor('#151c2e', '#e8c27a', done)} /></radialGradient></defs>
         {/* the heart as a mirror: dust clears as the count rises */}
         <circle cx={cx} cy={cy} r={r + 40 + 18 * done} fill="#f3cf98" opacity={0.06 + 0.25 * done} filter="url(#g1)" />
-        <circle cx={cx} cy={cy} r={r} fill="url(#mir)" stroke="#d8b06a" strokeWidth={6} />
+        <circle data-qa="fig:mirror" cx={cx} cy={cy} r={r + 44} fill="none" stroke="none" /><circle cx={cx} cy={cy} r={r} fill="url(#mir)" stroke="#d8b06a" strokeWidth={6} />
         <path d={`M${cx - r * 0.55} ${cy - r * 0.6} Q ${cx - r * 0.2} ${cy - r * 0.85} ${cx + r * 0.2} ${cy - r * 0.78}`} stroke="#ffffff" strokeWidth={10} fill="none" opacity={0.12 + 0.4 * (1 - dust)} strokeLinecap="round" />
         {Array.from({length: 260}).map((_, i) => {const a = rnd(i) * Math.PI * 2, d = Math.sqrt(rnd(i + 50)) * (r - 14); const show = rnd(i + 9) < dust;
           return show ? <circle key={i} cx={cx + Math.cos(a) * d} cy={cy + Math.sin(a) * d} r={3 + rnd(i + 4) * 7} fill="#8b8172" opacity={0.55} /> : null;})}
@@ -131,21 +135,21 @@ export const FX1: React.FC = () => {
         {Array.from({length: 26}).map((_, i) => {const ph = (t * (0.05 + rnd(i) * 0.06) + rnd(i + 2)) % 1; return <circle key={i} cx={80 + rnd(i + 8) * 920 + 30 * Math.sin(t * 0.7 + i)} cy={mix(1700, 300, ph)} r={2 + rnd(i + 1) * 3} fill="#f3cf98" opacity={0.5 * Math.sin(Math.PI * ph)} />;})}
       </svg>
       {/* counter inside the mirror */}
-      {counting && <div style={{position: 'absolute', left: 0, right: 0, top: cy - 150, textAlign: 'center', fontFamily: FXF.cin, fontSize: 190, color: lerpColor('#f3cf98', '#4a3317', done),
+      {counting && <div data-qa="over:counter" style={{position: 'absolute', left: 0, right: 0, top: cy - 150, textAlign: 'center', fontFamily: FXF.cin, fontSize: 190, color: lerpColor('#f3cf98', '#4a3317', done),
         transform: `scale(${1 + 0.08 * pulse})`, textShadow: `0 0 ${30 + 30 * pulse}px rgba(243,207,152,0.6)`}}>{n}</div>}
       {counting && <div style={{position: 'absolute', left: 0, right: 0, top: cy + 80, textAlign: 'center', fontFamily: FT.enM, fontSize: 30, letterSpacing: 6, color: lerpColor('#c9b99a', '#4a3317', done)}}>OF 100</div>}
       {/* the phrase: Arabic + transliteration + meaning; words light with each count */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center', opacity: phraseO * (1 - lo)}}>
+      <div data-qa="text:phrase" style={{position: 'absolute', left: 0, right: 0, top: 1192, textAlign: 'center', opacity: phraseO * (1 - lo)}}>
         <div dir="rtl" lang="ar" style={{display: 'flex', justifyContent: 'center', gap: 30}}>
-          {PH1.map((w, i) => {const l = litW(i); return <span key={i} style={{fontFamily: FXF.amiri, fontSize: 108, lineHeight: 1.5, color: lerpColor('#9d8e74', '#f7d9a0', l), textShadow: `0 0 ${36 * l}px rgba(247,217,160,${0.8 * l})`}}>{w}</span>;})}
+          {PH1.map((w, i) => {const l = litW(i); return <span key={i} style={{fontFamily: FXF.amiri, fontSize: 92, lineHeight: 1.5, color: lerpColor('#9d8e74', '#f7d9a0', l), textShadow: `0 0 ${36 * l}px rgba(247,217,160,${0.8 * l})`}}>{w}</span>;})}
         </div>
         <div style={{fontFamily: FT.enB, fontSize: 40, color: '#e9dcc3', marginTop: -6}}>Subhan Allahi wa bihamdihi</div>
         <div style={{fontFamily: FXF.cormIt, fontSize: 40, color: '#c9b99a', marginTop: 6}}>Glory be to Allah, and praise be to Him</div>
       </div>
-      <Cap t={t} L={L} top={170} size={50} ink="#f4ead8" inkAr="#d9cdb8" acc="#f3cf98" keys={/hundred|foam|sea|Prophet|Say|me/i} o={(1 - lo) * (t < CT[2] + 1.6 ? 1 : t > last + 1.5 ? 1 : 0) * (t < CT[2] + 1.6 ? clamp((CT[2] + 1.6 - t) / 0.4) : 1)} />
+      <Cap t={t} L={L} top={130} size={46} arSize={36} ink="#f4ead8" inkAr="#d9cdb8" acc="#f3cf98" keys={/hundred|foam|sea|Prophet|Say|me/i} o={(1 - lo) * (t < CT[2] + 1.6 ? 1 : t > last + 1.5 ? 1 : 0) * (t < CT[2] + 1.6 ? clamp((CT[2] + 1.6 - t) / 0.4) : 1)} />
       <Big t={t} l={L[6]} top={150} ink="#fff4e0" inkAr="#f2dcb8" acc="#f3cf98" keys={/Remembrance|dust/i} size={64} />
-      {counting && t < last + 1 && <div style={{position: 'absolute', left: 0, right: 0, top: 1520, textAlign: 'center', fontFamily: FT.enM, fontSize: 26, letterSpacing: 3, color: '#8f8470'}}>SAHIH AL-BUKHARI 6405</div>}
-      <Tagline t={t} at={L[6].s + 0.5} ink="#f2dcb8" top={1560} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
+      {counting && t < last + 1 && <div data-qa="text:src" style={{position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: FT.enM, fontSize: 26, letterSpacing: 3, color: '#8f8470'}}>SAHIH AL-BUKHARI 6405</div>}
+      <Tagline t={t} at={L[6].s + 0.5} ink="#f2dcb8" top={1500} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
     </AbsoluteFill>
   );
 };
@@ -169,6 +173,7 @@ export const FX2: React.FC = () => {
   const panX = mix(0, -60, clamp(t / TOT));
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${lerpColor(NAVY, '#24345c', dawn)} 0%, ${lerpColor('#13224a', '#b77a45', dawn * 0.8)} 100%)`}}>
+      <QAProbe />
       <Stars t={t} o={0.7 * (1 - dawn)} n={70} />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <defs>{glowF('g2', 6)}</defs>
@@ -185,13 +190,13 @@ export const FX2: React.FC = () => {
           <GoldLine d="M930 1400 L930 1180 M930 1250 C 860 1200 820 1140 830 1100 M930 1220 C 990 1170 1030 1120 1020 1080" p={k(t, 1.4, 1.4)} w={6} />
           <GoldLine d="M930 1120 m-150 0 a150 110 0 1 0 300 0 a150 110 0 1 0 -300 0" p={k(t, 2.2, 1.6)} w={4} o={0.8} />
           {/* the bag: drops at frame 0 */}
-          <g transform={`translate(560 ${1420 + bagY})`}><path d="M-46 0 Q-56 -70 -20 -84 L20 -84 Q56 -70 46 0 Z" fill="none" stroke={GOLD} strokeWidth={5} filter="url(#g2)" /><path d="M-22 -84 Q0 -104 22 -84" stroke={GOLD} strokeWidth={5} fill="none" /></g>
+          <g data-qa="fig:bag" transform={`translate(560 ${1420 + bagY})`}><path d="M-46 0 Q-56 -70 -20 -84 L20 -84 Q56 -70 46 0 Z" fill="none" stroke={GOLD} strokeWidth={5} filter="url(#g2)" /><path d="M-22 -84 Q0 -104 22 -84" stroke={GOLD} strokeWidth={5} fill="none" /></g>
           {/* the viewer (not Moses): walks in at the end and picks the bag up */}
-          {t > L[5].s - 0.3 && <Figure x={walker.x} y={1440} pose={wp} s={1.05} c={GOLD} flip={walker.flip} />}
+          {t > L[5].s - 0.3 && <g data-qa="fig:walker"><Figure x={walker.x} y={1440} pose={wp} s={1.05} c={GOLD} flip={walker.flip} /></g>}
         </g>
       </svg>
       {/* the word "I": stands tall, then bows */}
-      {iO > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', opacity: iO}}>
+      {iO > 0 && <div data-qa="text:I" style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', opacity: iO}}>
         <div style={{display: 'inline-block', fontFamily: FXF.cin, fontSize: 330, color: GOLD, textShadow: '0 0 40px rgba(242,196,107,0.7)', transformOrigin: '50% 90%',
           transform: `rotate(${bow * 18}deg) scale(${1 - 0.4 * bow}) translateY(${bow * 160}px)`, opacity: 1 - 0.45 * bow}}>I</div>
         <div dir="rtl" lang="ar" style={{fontFamily: FXF.amiri, fontSize: 70, color: '#f6e6c4', marginTop: -30}}>«أنا»</div>
@@ -199,7 +204,7 @@ export const FX2: React.FC = () => {
       <Verse t={t} l={L[2]} o={verseO} y={520} paper="rgba(9,18,42,0.92)" ink="#f6e6c4" acc={GOLD} refTxt="QUR'AN 28:24" border={`2px solid ${GOLD}`} />
       <Cap t={t} L={L} top={210} size={52} ink="#f6e6c4" inkAr="#d9c9a6" acc={GOLD} keys={/nothing|faith|prayed|need|superiority/i} o={1 - lo} />
       <Big t={t} l={L[5]} top={300} ink="#fff4dc" inkAr="#f2dcb0" acc={GOLD} keys={/starting|over/i} size={78} o={1 - lo} />
-      <Tagline t={t} at={L[5].e + 0.3} ink="#fff1d6" top={1650} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
+      <Tagline t={t} at={L[5].e + 0.3} ink="#fff1d6" top={1500} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
     </AbsoluteFill>
   );
 };
@@ -222,6 +227,7 @@ export const FX3: React.FC = () => {
   const curls = win(t, L[2].s, L[5].s, 0.5, 0.5);
   return (
     <AbsoluteFill style={{background: lerpColor('#120d08', PARCH, dawn)}}>
+      <QAProbe />
       {/* parchment grain */}
       <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: 0.25 + 0.5 * dawn}}>
         {Array.from({length: 160}).map((_, i) => <circle key={i} cx={rnd(i + 3) * W} cy={rnd(i + 31) * H} r={1 + rnd(i) * 3} fill="#7a5a33" opacity={0.25} />)}
@@ -229,7 +235,7 @@ export const FX3: React.FC = () => {
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <defs>{glowF('g3', 9)}</defs>
         {/* the door of the heart, light under it */}
-        <g transform={`translate(${shake} 0) translate(540 1440) scale(1.3) translate(-540 -1440)`}>
+        <g data-qa="fig:door" transform={`translate(${shake} 0) translate(540 1440) scale(1.08) translate(-540 -1440)`}>
           <rect x={380} y={880} width={320} height={560} rx={8} fill={lerpColor('#2a1d12', '#d8c3a0', dawn)} stroke={lerpColor('#6b4c2a', SEPIA, dawn)} strokeWidth={8} />
           <g style={{transformOrigin: '380px 1160px'}} transform={`translate(380 0) scale(${1 - open} 1) translate(-380 0)`}>
             <rect x={392} y={892} width={296} height={536} fill={lerpColor('#3a2716', '#b89466', dawn)} stroke={lerpColor('#6b4c2a', SEPIA, dawn)} strokeWidth={5} />
@@ -243,7 +249,7 @@ export const FX3: React.FC = () => {
           {dark > 0.01 && <rect x={392} y={892} width={296 * Math.max(open, 0.3)} height={536} fill="#050302" opacity={0.85 * dark} />}
         </g>
         {/* knocks */}
-        {KN.map((kt, i) => {const p = clamp((t - kt) / 0.7); return p > 0 && p < 1 ? <circle key={i} cx={540} cy={1080} r={240 + 300 * p} fill="none" stroke="#ffd98a" strokeWidth={6 * (1 - p)} opacity={0.8 * (1 - p)} /> : null;})}
+        {KN.map((kt, i) => {const p = clamp((t - kt) / 0.7); return p > 0 && p < 1 ? <circle key={i} cx={540} cy={1130} r={220 + 280 * p} fill="none" stroke="#ffd98a" strokeWidth={6 * (1 - p)} opacity={0.8 * (1 - p)} /> : null;})}
         {/* whispers drifting at the door */}
         {curls > 0 && Array.from({length: 7}).map((_, i) => {const ph = (t * 0.25 + i / 7) % 1; const x = mix(80 + rnd(i) * 200, 360, ph); const y = 1000 + rnd(i + 5) * 380 + Math.sin(t * 2 + i) * 20;
           return <path key={i} d={`M${x} ${y} q 20 -24 40 0 t 40 0`} stroke="#b98d55" strokeWidth={4} fill="none" opacity={curls * Math.sin(Math.PI * ph) * 0.8} />;})}
@@ -251,18 +257,18 @@ export const FX3: React.FC = () => {
         {away > 0 && away < 1 && Array.from({length: 7}).map((_, i) => <ellipse key={i} cx={330 - i * 60} cy={1470 + (i % 2) * 16} rx={13} ry={6} fill="#b98d55" opacity={k(away, i / 7, 0.15) * (1 - away)} />)}
       </svg>
       {keyO > 0 && <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: keyO}}>
-        <Key x={540} y={640} s={2.2} rot={-20} glow={0.4} />
-        <Cross x={540} y={640} r={150} p={k(t, L[6].s + 0.35, 0.4)} c={RED} />
+        <g data-qa="fig:key"><Key x={540} y={670} s={1.9} rot={-20} glow={0.4} /></g>
+        <Cross x={540} y={670} r={130} p={k(t, L[6].s + 0.35, 0.4)} c={RED} />
       </svg>}
       {crownO > 0 && <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: crownO}}>
-        <Crown x={540} y={640} s={2.4} glow={0.3} /><Cross x={540} y={630} r={160} p={k(t, L[4].s + 1.3, 0.4)} c={RED} />
+        <g data-qa="fig:crown"><Crown x={540} y={770} s={1.5} glow={0} /></g><Cross x={540} y={690} r={115} p={k(t, L[4].s + 1.3, 0.4)} c={RED} />
       </svg>}
       <Verse t={t} l={L[1]} o={verseO} y={470} paper={PARCH} ink={SEPIA} acc={RED} refTxt="QUR'AN 15:42" border={`3px solid ${SEPIA}`} />
       <Cap t={t} L={L} top={200} size={70} font={FXF.corm} arFont={FXF.amiri} ink={lerpColor('#f3e5c8', SEPIA, dawn)} inkAr={lerpColor('#d8c39e', '#5a4128', dawn)} acc={lerpColor('#e8b765', RED, dawn)}
         keys={/can't|not|never|authority|key|knocks|Again|opens|closed/i} arSize={50} o={1 - lo} />
       <Big t={t} l={L[11]} top={250} font={FXF.corm} arFont={FXF.amiri} ink={SEPIA} inkAr="#5a4128" acc={RED} keys={/hearing|obeying/i} size={76} o={1 - lo} />
-      <Tagline t={t} at={L[11].e + 0.3} top={1560} font={FXF.cormIt} ink={SEPIA} text={<span style={{fontSize: 44}}>Read it again. Slowly.</span>} />
-      <Tagline t={t} at={L[11].e + 0.9} ink="#6b4c2a" top={1660} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
+      <Tagline t={t} at={L[11].e + 0.3} top={1462} font={FXF.cormIt} ink={SEPIA} text={<span style={{fontSize: 44}}>Read it again. Slowly.</span>} />
+      <Tagline t={t} at={L[11].e + 0.9} ink="#6b4c2a" top={1520} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
     </AbsoluteFill>
   );
 };
@@ -271,34 +277,40 @@ export const FX3: React.FC = () => {
 // fx4 · COMPLETE SET · the nine sentences of prayer (My Prayer Ch.4–11) · islaminsketches look: cream graph paper, sketch
 // =====================================================================================
 const CREAM = '#f4ecd8', BROWN = '#5a3b1e', INK4 = '#2b2118';
-const POSE4: Record<string, Pose> = {takbir: P.takbir, stand: P.folded, ruku: P.ruku, rise: {...P.stand, head: -10}, sujud: P.sujud, sit: P.sit, salam: {...P.sit, head: -30}};
+const POSE4: Record<string, Pose> = {takbir: P.takbir, stand: P.folded, ruku: P.ruku, rise: {...P.stand, head: -10}, sujud: P.sujud, sit: JALSA, salam: {...JALSA, head: -8}};
+const moveTo = (a: Pose, b: Pose, t: number, t0: number) => {   // big changes ease with no overshoot; standing → sujud goes down through the heels
+  const standing = a.seat === 0 && a.lean < 40;
+  if (b === P.sujud && standing) {const p = clamp((t - t0) / 1.0); return p < 0.5 ? lerpPose(a, JALSA, inOut(p * 2)) : lerpPose(JALSA, b, inOut(p * 2 - 1));}
+  return lerpPose(a, b, inOut(clamp((t - t0) / 0.7)));
+};
 export const FX4: React.FC = () => {
   const t = useT(); const R = S.fx4; const L: Ln[] = R.lines; const CD: any[] = R.cards; const TOT = R.total; const lo = loopIn(t, TOT);
   let ci = -1; CD.forEach((c, i) => {if (t >= c.a0 - 0.25) ci = i;});
   const grid = k(t, L[1].s - 0.5, 0.8);
   const walk = stroll(t, 0.0, 2.6, 160, 540, P.stand, 1.2);
   let pose: Pose = walk.pose;
-  if (ci >= 0) {const prev = ci > 0 ? POSE4[CD[ci - 1].pose] : P.stand; pose = settle(prev, POSE4[CD[ci].pose], t, CD[ci].a0 - 0.2, 0.6);}
+  if (ci >= 0) {const prev = ci > 0 ? POSE4[CD[ci - 1].pose] : P.stand; pose = moveTo(prev, POSE4[CD[ci].pose], t, CD[ci].a0 - 0.45);}
   const c = ci >= 0 ? CD[ci] : null;
   const cardO = c ? win(t, c.a0 - 0.25, (ci < 8 ? CD[ci + 1].a0 : L[1].s) - 0.2, 0.3, 0.25) : 0;
   return (
     <AbsoluteFill style={{background: CREAM}}>
+      <QAProbe />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         {Array.from({length: 40}).map((_, i) => <line key={'v' + i} x1={i * 30} y1={0} x2={i * 30} y2={H} stroke="#b9c7c2" strokeWidth={i % 5 ? 1 : 2} opacity={0.45} />)}
         {Array.from({length: 66}).map((_, i) => <line key={'h' + i} x1={0} y1={i * 30} x2={W} y2={i * 30} stroke="#b9c7c2" strokeWidth={i % 5 ? 1 : 2} opacity={0.45} />)}
         {grid < 1 && <>
           <Mat x={560} w={380} p={k(t, 0.05, 0.7)} />
-          <g transform={`translate(0 ${-40})`}><Figure x={walk.x} y={1480} pose={pose} s={1.25} c={INK4} flip={walk.flip} o={1 - grid} /></g>
+          <g data-qa="fig:hero" transform={`translate(0 ${-40})`}><Figure x={walk.x} y={1480} pose={pose} s={1.25} c={INK4} flip={walk.flip} o={1 - grid} /></g>
         </>}
         {/* end: all nine on one sheet */}
-        {grid > 0 && CD.map((cc, i) => {const gx = 200 + (i % 3) * 340, gy = 760 + Math.floor(i / 3) * 360; const p = k(t, L[1].s - 0.4 + i * 0.07, 0.35);
+        {grid > 0 && CD.map((cc, i) => {const gx = 200 + (i % 3) * 340, gy = 700 + Math.floor(i / 3) * 360; const p = k(t, L[1].s - 0.4 + i * 0.07, 0.35);
           return <g key={i} opacity={p}><rect x={gx - 150} y={gy - 250} width={300} height={330} rx={14} fill="#fbf6ea" stroke={BROWN} strokeWidth={3} />
-            <Figure x={gx} y={gy - 30} pose={POSE4[cc.pose]} s={0.62} c={INK4} /><text x={gx - 130} y={gy - 212} fontFamily={FXF.cin} fontSize={30} fill={BROWN}>{i + 1}</text></g>;})}
+            <g data-qa={`fig:grid${i}`}><Figure x={gx} y={gy - 30} pose={POSE4[cc.pose]} s={0.62} c={INK4} /></g><text x={gx - 130} y={gy - 212} fontFamily={FXF.cin} fontSize={30} fill={BROWN}>{i + 1}</text></g>;})}
       </svg>
-      {grid > 0 && CD.map((cc, i) => {const gx = 200 + (i % 3) * 340, gy = 760 + Math.floor(i / 3) * 360; const p = k(t, L[1].s - 0.3 + i * 0.07, 0.35);
-        return <div key={i} dir="rtl" lang="ar" style={{position: 'absolute', left: gx - 150, width: 300, top: gy + 6, textAlign: 'center', fontFamily: FXF.amiri, fontSize: i === 8 ? 26 : 32, color: BROWN, opacity: p}}>{cc.ph}</div>;})}
+      {grid > 0 && CD.map((cc, i) => {const gx = 200 + (i % 3) * 340, gy = 700 + Math.floor(i / 3) * 360; const p = k(t, L[1].s - 0.3 + i * 0.07, 0.35);
+        return <div key={i} data-qa={`over:grid${i}`} dir="rtl" lang="ar" style={{position: 'absolute', left: gx - 150, width: 300, top: gy + 6, textAlign: 'center', fontFamily: FXF.amiri, fontSize: i === 8 ? 26 : 32, color: BROWN, opacity: p}}>{cc.ph}</div>;})}
       {/* the card: number, phrase, transliteration, the book's line */}
-      {c && cardO > 0 && <div style={{position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', opacity: cardO}}>
+      {c && cardO > 0 && <div data-qa="text:card" style={{position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', opacity: cardO}}>
         <div style={{fontFamily: FXF.cin, fontSize: 40, letterSpacing: 6, color: BROWN}}>{ci + 1} <span style={{opacity: 0.5}}>/ 9</span></div>
         <div dir="rtl" lang="ar" style={{fontFamily: FXF.amiri, fontSize: 112, lineHeight: 1.5, color: INK4, transform: `scale(${0.92 + 0.08 * outBack(k(t, c.a0 - 0.2, 0.4))})`}}>{c.ph}</div>
         <div style={{fontFamily: FT.enB, fontSize: 38, color: BROWN, marginTop: -8}}>{c.tr}</div>
@@ -307,8 +319,8 @@ export const FX4: React.FC = () => {
         <div style={{fontFamily: FT.enM, fontSize: 24, letterSpacing: 3, color: '#8a7358', marginTop: 12, opacity: k(t, c.en0 + 1.2, 0.4)}}>MY PRAYER · {c.page.toUpperCase()}</div>
       </div>}
       <Cap t={t} L={L} top={300} size={60} font={FXF.spec} ink={INK4} inkAr="#5a4630" acc="#a0461d" keys={/Nine|whole|each/i} kinds={['line']} o={(1 - lo) * clamp((CD[0].a0 - 0.3 - t) / 0.25)} />
-      <Big t={t} l={L[1]} top={250} font={FXF.spec} ink={INK4} inkAr="#5a4630" acc="#a0461d" keys={/Save|slower/i} size={64} o={1 - lo} />
-      <Tagline t={t} at={L[1].e + 0.2} ink={BROWN} top={1700} text={<>The whole prayer, line by line: <b>My Prayer</b> · Yasser Fares</>} />
+      <Big t={t} l={L[1]} top={190} font={FXF.spec} ink={INK4} inkAr="#5a4630" acc="#a0461d" keys={/Save|slower/i} size={56} o={1 - lo} />
+      <Tagline t={t} at={L[1].e + 0.2} ink={BROWN} top={1520} text={<>From the book <b>My Prayer</b> · Yasser Fares</>} />
     </AbsoluteFill>
   );
 };
@@ -329,6 +341,7 @@ export const FX5: React.FC = () => {
   const wall = lerpColor('#e9e1d2', '#2d3446', clamp(dimA * 0.0));
   return (
     <AbsoluteFill style={{background: '#000'}}>
+      <QAProbe />
       <AbsoluteFill style={{opacity: lights, background: `linear-gradient(180deg, ${wall} 0%, #d9cdb6 74%, #b99f7c 74%, #a88c68 100%)`}}>
         <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
           <defs>{glowF('g5', 10)}</defs>
@@ -344,13 +357,13 @@ export const FX5: React.FC = () => {
             <ellipse cx={540} cy={1224} rx={20 + 70 * spill} ry={6 + 8 * spill} fill="#6b4226" opacity={0.85 * spill} />
             <g transform={`translate(600 1214) rotate(${-cupRot})`}><path d="M-18 0 L-14 -44 L14 -44 L18 0 Z" fill="#c94f3a" stroke="#2b2118" strokeWidth={4} /><path d="M14 -34 q16 4 4 22" stroke="#2b2118" strokeWidth={4} fill="none" /></g>
           </g>
-          <g opacity={1 - dimA}><Figure x={250} y={1440} pose={A} s={1.15} c="#3a4a6b" /></g>
-          <Figure x={830} y={1440} pose={B} s={1.15} c="#2f6b5a" flip />
+          <g data-qa="fig:A" opacity={1 - dimA}><Figure x={250} y={1440} pose={A} s={1.15} c="#3a4a6b" /></g>
+          <g data-qa="fig:B"><Figure x={830} y={1440} pose={B} s={1.15} c="#2f6b5a" flip /></g>
           {glowB > 0.01 && <Heart x={chestAt(830, B, 1.15, 1440, true)[0]} y={chestAt(830, B, 1.15, 1440, true)[1]} r={18} o={glowB} glow={0.9} />}
           </g>
         </svg>
         {BB.map(([s, e, who, txt]: any, i: number) => {const o = win(t, s, e, 0.2, 0.2); const x = who === 'A' ? 270 : 810;
-          return o > 0 ? <div key={i} style={{position: 'absolute', left: x - 210, width: 420, top: 820, opacity: o, transform: `scale(${0.85 + 0.15 * outBack(clamp((t - s) / 0.3))})`}}>
+          return o > 0 ? <div key={i} data-qa="text:bubble" style={{position: 'absolute', left: x - 210, width: 420, top: 640, opacity: o, transform: `scale(${0.85 + 0.15 * outBack(clamp((t - s) / 0.3))})`}}>
             <div style={{background: '#fff', border: '5px solid #2b2118', borderRadius: 40, padding: '22px 26px', textAlign: 'center', fontFamily: FT.enB, fontSize: 44, color: '#2b2118'}}>{txt}</div>
             <div style={{width: 0, height: 0, margin: '0 auto', borderLeft: '18px solid transparent', borderRight: '18px solid transparent', borderTop: '28px solid #2b2118'}} /></div> : null;})}
       </AbsoluteFill>
@@ -359,7 +372,7 @@ export const FX5: React.FC = () => {
       <Verse t={t} l={L[5]} o={v2} y={520} paper="#fbf6ea" ink="#2b2118" acc="#2f6b5a" refTxt="QUR'AN 7:23" enFont={FT.en} />
       <Cap t={t} L={L} top={200} size={62} ink="#2b2118" inkAr="#4a3a2a" acc="#c94f3a" keys={/One|mistake|defended|turned|back/i} o={(1 - lo) * lights * (t < R.off ? 1 - k(t, 5.0, 0.6) : 1)} />
       <Big t={t} l={L[6]} top={240} ink="#2b2118" inkAr="#4a3a2a" acc="#2f6b5a" keys={/Repentance|defending/i} size={70} o={1 - lo} />
-      <Tagline t={t} at={L[6].e + 0.3} ink="#2b2118" top={1580} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
+      <Tagline t={t} at={L[6].e + 0.3} ink="#2b2118" top={1500} text={<>From the book <b>The Evil I</b> · Yasser Fares</>} />
     </AbsoluteFill>
   );
 };
@@ -382,11 +395,12 @@ export const FX6: React.FC = () => {
   const heart = win(t, ln(6).s, TOT, 0.4, 0.4);
   const coins = win(t, ln(1).s + 2.0, ln(4).s, 0.3, 0.4);
   const fatherPose: Pose = t > ln(5).s + 0.4 ? settle(P.stand, P.small, t, ln(5).s + 0.4, 0.8) : fa.pose;
-  const inviteO = k(t, ln(10).s - 0.2, 0.5);
-  const sceneO = 1 - 0.75 * inviteO;
+  const inviteO = k(t, ln(10).s - 0.1, 0.5);
+  const sceneO = 1 - 0.88 * inviteO;
   const sky1 = lerpColor('#2a1840', '#3b1d3c', reveal), sky2 = lerpColor('#c8642c', '#f3b45c', reveal);
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${sky1} 0%, #6a2f4a 45%, ${sky2} 78%, #1a1020 78%)`}}>
+      <QAProbe />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: sceneO}}>
         <defs>{glowF('g6', 12)}</defs>
         <circle cx={760} cy={1380} r={230 + 40 * reveal} fill="#ffd28a" opacity={0.45 + 0.3 * reveal} filter="url(#g6)" />
@@ -403,26 +417,26 @@ export const FX6: React.FC = () => {
           </g>
           {/* footprints of years of searching */}
           {Array.from({length: 22}).map((_, i) => {const x = -560 + i * 64; return x < fa.x - 40 ? <ellipse key={i} cx={x} cy={1452 + (i % 2) * 14} rx={12} ry={5} fill={AMB} opacity={0.5} /> : null;})}
-          <Figure x={fa.x} y={1440} pose={fatherPose} s={1.05} c="#0d0812" />
+          <g data-qa="fig:father"><Figure x={fa.x} y={1440} pose={fatherPose} s={1.05} c="#0d0812" /></g>
           {coins > 0 && <g opacity={coins}><Sack x={fa.x + 90} y={1440} s={0.9} glow={0.6} ink="#0d0812" /></g>}
-          {boyIn > 0 && <g opacity={boyIn}><Figure x={boy.x} y={1440} pose={boy.pose} s={0.72} c="#0d0812" flip={boy.flip} /></g>}
+          {boyIn > 0 && <g data-qa="fig:boy" opacity={boyIn}><Figure x={boy.x} y={1440} pose={boy.pose} s={0.72} c="#0d0812" flip={boy.flip} /></g>}
           {heart > 0.01 && <Heart x={chestAt(boy.x, boy.pose, 0.72, 1440)[0]} y={chestAt(boy.x, boy.pose, 0.72, 1440)[1]} r={14} o={heart} glow={1} c={AMB} />}
         </g>
       </svg>
       {/* the name, cinematic */}
-      {t > ln(4).s - 0.2 && t < ln(6).s && <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', opacity: win(t, ln(4).s - 0.2, ln(6).s - 0.2, 0.5, 0.4)}}>
+      {t > ln(4).s - 0.2 && t < ln(6).s && <div data-qa="text:name" style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', opacity: win(t, ln(4).s - 0.2, ln(6).s - 0.2, 0.5, 0.4)}}>
         <div style={{fontFamily: FXF.cin, fontSize: 92, letterSpacing: 4, color: '#ffe7c0', textShadow: '0 0 30px rgba(240,162,74,0.8)'}}>ZAYD</div>
         <div style={{fontFamily: FXF.cin, fontSize: 44, letterSpacing: 8, color: '#f2c98e'}}>IBN HARITHAH</div>
         <div dir="rtl" lang="ar" style={{fontFamily: FXF.amiri, fontSize: 64, color: '#ffe7c0', marginTop: 10}}>زيد بن حارثة</div>
       </div>}
       <Cap t={t} L={L} top={210} size={54} ink="#fff0da" inkAr="#f0d6b0" acc={AMB} keys={/stolen|years|any|price|choose|ransom|stay|never|Muhammad|first/i} o={(1 - lo) * (1 - inviteO)} />
-      <Big t={t} l={ln(9)} top={300} ink="#fff4e4" inkAr="#f3d9b5" acc={AMB} keys={/first|why/i} size={86} font={FXF.cin} o={win(t, ln(9).s - 0.2, ln(10).s + 0.6, 0.2, 0.5)} />
+      <Big t={t} l={ln(9)} top={300} ink="#fff4e4" inkAr="#f3d9b5" acc={AMB} keys={/first|why/i} size={86} font={FXF.cin} o={win(t, ln(9).s - 0.2, ln(10).s - 0.25, 0.2, 0.3)} />
       {/* the invitation: plain, no buttons (Ahmed 25 Nov: "happy to teach you something") */}
-      {inviteO > 0 && <div style={{position: 'absolute', left: 90, right: 90, top: 560, textAlign: 'center', opacity: inviteO * (1 - lo)}}>
+      {inviteO > 0 && <div data-qa="text:invite" style={{position: 'absolute', left: 110, right: 150, top: 520, textAlign: 'center', opacity: inviteO * (1 - lo)}}>
         <div style={{fontFamily: FT.enM, fontSize: 30, letterSpacing: 6, color: '#f2c98e'}}>A FREE LIVE HOUR WITH YASSER FARES</div>
         <div style={{fontFamily: FXF.cin, fontSize: 78, lineHeight: 1.15, color: '#fff4e4', margin: '26px 0'}}>What Did Khadijah Know?</div>
         <div dir="rtl" lang="ar" style={{fontFamily: FXF.amiri, fontSize: 56, color: '#f3d9b5'}}>ماذا كانت تعرف خديجة؟</div>
-        <div style={{fontFamily: FT.enB, fontSize: 44, color: '#fff0da', marginTop: 40}}>Saturday 9 January · 9 PM Singapore</div>
+        <div style={{fontFamily: FT.enB, fontSize: 40, color: '#fff0da', marginTop: 40}}>Saturday 9 January<br />9 PM Singapore time</div>
         <div style={{fontFamily: FT.en, fontSize: 40, color: '#f2c98e', marginTop: 16}}>yasserfares.com/khadijah</div>
       </div>}
     </AbsoluteFill>
