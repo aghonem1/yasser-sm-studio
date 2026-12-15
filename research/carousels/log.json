@@ -457,5 +457,25 @@
   },
   "source": "mirror",
   "note": "Scheduled run under the GROWTH SPRINT rules. Reflection already in the mirror (no refresh). Subject-first cover from the reflection's own line (hookscore logged only). Instagram caption 490 characters, one 'Send this to someone who...' ask, subject hashtags only. Carousel to IG, FB and TikTok photo mode; firstComment on IG/FB/YT = the reflection's 'To sit with' question. Slideshow to YouTube Shorts only; Qur'an 16:125 quote on reel slide 3, music zeroed there (-91 dB)."
+ },
+ {
+  "date": "2026-12-15",
+  "slug": "what-happens-when-desire-guides-religion",
+  "book": "Hold Firmly",
+  "slides": 10,
+  "reel_slides": 7,
+  "reel_duration_s": 48.0,
+  "cover_hook": "Division begins in the heart.",
+  "hook_score": 30.0,
+  "zernio_post_ids": {
+   "carousel": "6b20a49ea34455d94d1985ac",
+   "slideshow_youtube": "6b20a4b2331d93a4d99c1cf3"
+  },
+  "scheduled_for": {
+   "carousel": "2026-12-15T12:30:00+08:00",
+   "slideshow_youtube": "2026-12-15T16:30:00+08:00"
+  },
+  "source": "mirror",
+  "note": "Scheduled run under the GROWTH SPRINT rules. Reflection not in the mirror at 10:17 SGT; mirror-site.yml dispatched, succeeded, then present. Subject-first cover from the reflection's opening claim (hookscore logged only). Instagram caption 481 characters, caption.py READY, one 'Send this to someone who...' ask, subject hashtags only. Carousel to IG, FB and TikTok photo mode; firstComment on IG/FB/YT = the reflection's 'To sit with' question. Slideshow to YouTube Shorts only, 48.0 s (3 s over the 35-45 s guide at the reading-pace formula), -13.9 LUFS; no Qur'an text on any slide. Note: the 14 Dec carousel post (6b1f5333b4b6ad1419355a30) ended 'partial': Instagram failed (HTTP 500 creating the media container) and Facebook failed (Meta transient error), retries exhausted."
  }
 ]
