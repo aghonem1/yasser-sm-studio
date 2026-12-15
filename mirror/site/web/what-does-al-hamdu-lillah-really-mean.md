@@ -63,7 +63,11 @@ Keep reading
 
 ## More reflections
 
-The Mirror · 14 Dec 2026 ·
+Hold Firmly · 15 Dec 2026 ·
+### What happens when desire guides religion?
+
+Hold Firmly’s fifth chapter says division begins not with different minds but with hearts that let personal desire become the guide.
+Read the reflection · The Mirror · 14 Dec 2026 ·
 ### How should we speak about faith with those who differ?
 
 The Mirror leaves the final verdict on every person to God, and asks us to invite with wisdom and to argue in the best manner.
@@ -71,10 +75,6 @@ Read the reflection · The Evil I · 12 Dec 2026 ·
 ### Does Satan make us sin?
 
 The Evil I’s fourth chapter takes away the excuse “Satan made me do it” and shows how much weaker, and how much more persuasive, he is than we imagine.
-Read the reflection · Hold Firmly · 11 Dec 2026 ·
-### What turns disagreement into conflict?
-
-Hold Firmly’s fourth chapter says the Qur’an does not warn against difference itself, but against what happens when each side starts seeking victory instead of truth.
 Read the reflection ·
 
 Watch and follow
