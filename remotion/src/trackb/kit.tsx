@@ -79,7 +79,12 @@ export const Backdrop: React.FC<{t: number; sun?: number; sunX?: number; dusk?: 
 // Angles are absolute degrees from straight DOWN; positive turns toward +x (the figure's front when facing right).
 // arms/legs = [upper, lower]. torso lean: 0 upright, + leans forward (+x). head: extra tilt on top of lean.
 export type Pose = {lean: number; head: number; aL: [number, number]; aR: [number, number]; lL: [number, number]; lR: [number, number]; seat: number};
+// Prayer poses, checked on the qa-poses sheet (QA.md, 15 Dec 2026). P.sit is a chair/ground sit with the legs forward: it is NOT
+// the prayer sitting (jalsa, tashahhud). Use P.jalsa for any sitting inside salah, move between standing and sujud through
+// P.jalsa, and ease big pose changes with inOut (no outBack overshoot: it bends the figure backwards).
+export const JALSA: Pose = {lean: 2, head: 8, aL: [24, 70], aR: [30, 76], lL: [70, -92], lR: [74, -88], seat: 0};
 export const P: Record<string, Pose> = {
+  jalsa: JALSA,
   stand: {lean: 0, head: 0, aL: [-9, -4], aR: [9, 4], lL: [-5, -3], lR: [5, 3], seat: 0},
   takbir: {lean: 0, head: -4, aL: [-118, -172], aR: [118, 172], lL: [-5, -3], lR: [5, 3], seat: 0},
   folded: {lean: 0, head: 8, aL: [8, 128], aR: [16, 122], lL: [-5, -3], lR: [5, 3], seat: 0},
@@ -139,7 +144,7 @@ export const Figure: React.FC<{x: number; y?: number; pose: Pose; s?: number; c?
   const P2 = (p: number[]) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
     const sw = 13;
   return (
-    <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * s} ${s}) translate(0 ${j.hipY})`} opacity={o}>
+    <g data-qa="fig:figure" transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * s} ${s}) translate(0 ${j.hipY})`} opacity={o}>
       <g stroke={c} strokeLinecap="round" strokeLinejoin="round" fill="none">
         <path d={`M0 0 L${P2(j.L.knee)}`} strokeWidth={sw} /><path d={`M${P2(j.L.knee)} L${P2(j.L.foot)}`} strokeWidth={sw * 0.8} />
         <path d={`M0 0 L${P2(j.R.knee)}`} strokeWidth={sw} /><path d={`M${P2(j.R.knee)} L${P2(j.R.foot)}`} strokeWidth={sw * 0.8} />
@@ -228,7 +233,7 @@ export const Glyph: React.FC<{kind: 'clock' | 'phone' | 'bill' | 'chat' | 'check
 };
 // a label in small caps on an object
 export const Tag: React.FC<{x: number; y: number; text: string; o?: number; c?: string; size?: number}> = ({x, y, text, o = 1, c = C.white, size = 30}) =>
-  o <= 0.001 ? null : <text x={x} y={y} textAnchor="middle" fontFamily={FT.enB} fontSize={size} letterSpacing={4} fill={c} opacity={o}>{text}</text>;
+  o <= 0.001 ? null : <text data-qa="text:tag" x={x} y={y} textAnchor="middle" fontFamily={FT.enB} fontSize={size} letterSpacing={4} fill={c} opacity={o}>{text}</text>;
 
 // ---------- bilingual captions ----------
 // English appears word by word as it is spoken (line 0 is fully visible from frame 1: the hook),
@@ -256,7 +261,7 @@ export const Captions: React.FC<{t: number; L: Line[]; ar: string[]; keyEn: stri
       parts.push({s: kw, key: true}); rest = rest.slice(best + kw.length);
     }}
   return (
-    <div style={{position: 'absolute', left: 70, right: 70, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: fadeOut}}>
+    <div data-qa="text:cap" style={{position: 'absolute', left: 70, right: 70, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: fadeOut}}>
       <div style={{fontFamily: FT.en, fontSize: size, lineHeight: 1.22, color: ink, textAlign: 'center', letterSpacing: -0.5}}>
         {line.words.map(([w, s], n) => {
           const p = force !== undefined ? 1 : k(t, Math.max(0.05, s - 0.08), 0.16);
@@ -274,7 +279,7 @@ export const Captions: React.FC<{t: number; L: Line[]; ar: string[]; keyEn: stri
 // big Arabic phrase (the episode's phrase), e.g. اللهُ أَكْبَرُ — typed from trackb/phrases.json only
 export const BigArabic: React.FC<{text: string; x: number; y: number; size: number; o?: number; c?: string; glow?: number; scale?: number}> = ({text, x, y, size, o = 1, c = C.acc, glow = 0, scale = 1}) =>
   o <= 0.001 ? null : (
-    <div dir="rtl" lang="ar" style={{position: 'absolute', left: x - 500, width: 1000, top: y - size * 0.8, textAlign: 'center', fontFamily: FT.arB, fontSize: size, lineHeight: 1.6,
+    <div data-qa="text:big" dir="rtl" lang="ar" style={{position: 'absolute', left: x - 500, width: 1000, top: y - size * 0.8, textAlign: 'center', fontFamily: FT.arB, fontSize: size, lineHeight: 1.6,
       color: c, opacity: o, transform: `scale(${scale})`, transformOrigin: `500px ${size * 0.8}px`, textShadow: glow ? `0 0 ${40 * glow}px rgba(243,170,90,${0.7 * glow})` : undefined}}>{text}</div>
   );
 
@@ -408,7 +413,7 @@ export const Dome: React.FC<{x: number; r: number; p: number; c?: string; o?: nu
 );
 // the phrase, word by word (RTL). enter[i] = time each word arrives; words drop in with a small overshoot
 export const PhraseWords: React.FC<{words: string[]; enter: number[]; t: number; y: number; size: number; o?: number; scale?: number; glow?: number; c?: string; out?: number; font?: string; swell?: number[]; stroke?: number}> = ({words, enter, t, y, size, o = 1, scale = 1, glow = 0, c = C.acc, out = 0, font = FT.arB, swell, stroke = 0}) => o <= 0.001 ? null : (
-  <div dir="rtl" lang="ar" style={{position: 'absolute', left: 0, right: 0, top: y - size * 0.8, display: 'flex', justifyContent: 'center', gap: size * 0.28, opacity: o,
+  <div data-qa="text:phrase" dir="rtl" lang="ar" style={{position: 'absolute', left: 0, right: 0, top: y - size * 0.8, display: 'flex', justifyContent: 'center', gap: size * 0.28, opacity: o,
     transform: `scale(${scale})`, transformOrigin: `540px ${size * 0.8}px`}}>
     {words.map((w, i) => {const p = clamp((t - enter[i]) / 0.42); const e = outBack(p); const q = clamp(out * Math.max(1.6, 1 + 0.3 * words.length) - i * 0.3);
       return <span key={i} style={{display: 'inline-block', fontFamily: font, fontSize: size, lineHeight: 1.6, color: c, opacity: clamp(p * 2.5) * (1 - q),

@@ -59,7 +59,7 @@ const Backdrop: React.FC<{t: number}> = ({t}) => {
 };
 
 const Dots: React.FC<{n: number; cur: number; res: (boolean | null)[]; y: number; o?: number}> = ({n, cur, res, y, o = 1}) => (
-  <div style={{position: 'absolute', top: y, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 18, opacity: o}}>
+  <div data-qa="text:q62" style={{position: 'absolute', top: y, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 18, opacity: o}}>
     {Array.from({length: n}).map((_, i) => {
       const done = res[i] !== null && res[i] !== undefined; const active = i === cur;
       return <div key={i} style={{width: 46, height: 46, borderRadius: 23, border: `3px solid ${active || done ? C.goldB : C.line}`, background: done ? C.goldB : 'transparent',
@@ -85,16 +85,16 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
   return (
     <AbsoluteFill style={{background: C.bg1}}>
       <Backdrop t={t} />
-      {(!sprint || (outroT >= 0 && 1 - loopIn > 0)) && <div style={{position: 'absolute', top: 176, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 30, letterSpacing: 6, color: C.gold,
+      {(!sprint || (outroT >= 0 && 1 - loopIn > 0)) && <div data-qa="text:q88" style={{position: 'absolute', top: 176, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 30, letterSpacing: 6, color: C.gold,
         opacity: sprint ? k(outroT, 0.1, 0.45) * (1 - loopIn) : 1}}>
         {spec.title} · {String(spec.episode).padStart(2, '0')}</div>}
 
-      {introO > 0 && !sprint && <div style={{position: 'absolute', inset: 0, opacity: introO}}>
-        <div style={{position: 'absolute', top: 470, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 118, lineHeight: 1.05, color: C.cream}}>CAN YOU<br />SCORE</div>
-        <div style={{position: 'absolute', top: 720, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 260, color: C.goldB,
+      {introO > 0 && !sprint && <div data-qa="text:q92" style={{position: 'absolute', inset: 0, opacity: introO}}>
+        <div data-qa="text:q93" style={{position: 'absolute', top: 470, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 118, lineHeight: 1.05, color: C.cream}}>CAN YOU<br />SCORE</div>
+        <div data-qa="text:q94" style={{position: 'absolute', top: 720, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 260, color: C.goldB,
           transform: `scale(${pulse})`, textShadow: '0 0 60px rgba(236,190,96,0.35)'}}>{N}/{N}?</div>
         <Dots n={N} cur={-1} res={[]} y={1060} />
-        <div style={{position: 'absolute', top: 1150, left: 120, right: 120, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 44, color: C.cream, opacity: 0.85}}>
+        <div data-qa="text:q97" style={{position: 'absolute', top: 1150, left: 120, right: 120, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 44, color: C.cream, opacity: 0.85}}>
           {N} questions from the words we've posted. Play along.</div>
       </div>}
 
@@ -111,7 +111,7 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
         const ms = 0.86 + 0.14 * oc(clamp(tt / 0.5));         // the medallion grows from frame 0 (visible motion by 0.3 s)
         const words = ['CAN', 'YOU', 'SCORE']; const wAt = [0.1, 0.2, 0.3];
         const sc = k(tt, 0.36, 0.24, ob);
-        return <div style={{position: 'absolute', inset: 0, opacity: introO}}>
+        return <div data-qa="text:q114" style={{position: 'absolute', inset: 0, opacity: introO}}>
           <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
             <g transform={`translate(540 880) scale(${ms})`}>
               <circle r={250} fill="rgba(236,190,96,0.05)" />
@@ -120,14 +120,14 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
               <circle r={180} fill="none" stroke={C.gold} strokeWidth={3} opacity={0.5} />
             </g>
           </svg>
-          <div style={{position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 118, lineHeight: 1.05, color: C.cream}}>
+          <div data-qa="text:q123" style={{position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 118, lineHeight: 1.05, color: C.cream}}>
             {words.map((w, i) => {const p = k(tt, wAt[i], 0.12); return <React.Fragment key={i}><span style={{opacity: p, display: 'inline-block', transform: `translateY(${(1 - p) * 18}px)`,
               marginRight: i === 0 ? 34 : 0}}>{w}</span>{i === 1 ? <br /> : null}</React.Fragment>;})}
           </div>
-          <div style={{position: 'absolute', top: 880 - 170, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 260, lineHeight: '340px', color: C.goldB,
+          <div data-qa="text:q127" style={{position: 'absolute', top: 880 - 170, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 260, lineHeight: '340px', color: C.goldB,
             opacity: clamp(sc * 1.5), transform: `scale(${(0.6 + 0.4 * sc) * (tt > 0.6 ? pulse : 1)})`, textShadow: '0 0 60px rgba(236,190,96,0.35)'}}>{N}/{N}?</div>
           <div style={{opacity: k(tt, 0.75, 0.3)}}><Dots n={N} cur={-1} res={[]} y={1290} /></div>
-          <div style={{position: 'absolute', top: 1380, left: 120, right: 120, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 44, color: C.cream, opacity: 0.85 * k(tt, 1.0, 0.35)}}>
+          <div data-qa="text:q130" style={{position: 'absolute', top: 1380, left: 120, right: 120, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 44, color: C.cream, opacity: 0.85 * k(tt, 1.0, 0.35)}}>
             {N} questions from this week's words. Play along.</div>
         </div>;
       })()}
@@ -138,9 +138,9 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
         const slide = (1 - inP) * 60 - outP * 60; const o = inP * (1 - outP);
         const cd = lt >= 3.5 && lt < 6.5 ? 3 - Math.floor(lt - 3.5) : 0; const cdFrac = (lt - 3.5) % 1;
         const rev = k(lt, 6.5, 0.35);
-        return <div style={{position: 'absolute', inset: 0, opacity: o, transform: `translateX(${slide}px)`}}>
+        return <div data-qa="text:q141" style={{position: 'absolute', inset: 0, opacity: o, transform: `translateX(${slide}px)`}}>
           {!sprint && <Dots n={N} cur={qi} res={res} y={250} />}
-          <div style={{position: 'absolute', top: 336, left: 80, right: 80, padding: '34px 40px', borderRadius: 28, background: C.card, border: `2px solid ${C.line}`, textAlign: 'center'}}>
+          <div data-qa="text:q143" style={{position: 'absolute', top: 336, left: 80, right: 80, padding: '34px 40px', borderRadius: 28, background: C.card, border: `2px solid ${C.line}`, textAlign: 'center'}}>
             <div style={{fontFamily: 'QPop6', fontSize: 26, letterSpacing: 5, color: C.gold}}>QUESTION {qi + 1} / {N}</div>
             <div style={{fontFamily: 'QSpectral', fontSize: 50, lineHeight: 1.25, color: C.cream, marginTop: 16}}>{nb(q.q)}</div>
             {q.ar && <div dir="rtl" lang="ar" style={{fontFamily: 'QAmiri', fontSize: 64, lineHeight: 1.7, color: C.goldB, marginTop: 6}}>{q.ar}</div>}
@@ -153,7 +153,7 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
                 transform="rotate(-90)" />
             </g>}
           </svg>
-          {cd > 0 && <div style={{position: 'absolute', top: 870 - 50, left: 0, right: 0, textAlign: 'center', fontFamily: 'QPop7', fontSize: 64, lineHeight: '100px', color: C.goldB,
+          {cd > 0 && <div data-qa="text:q156" style={{position: 'absolute', top: 870 - 50, left: 0, right: 0, textAlign: 'center', fontFamily: 'QPop7', fontSize: 64, lineHeight: '100px', color: C.goldB,
             transform: `scale(${1 + 0.25 * (1 - clamp(cdFrac / 0.25))})`}}>{cd}</div>}
           {/* options */}
           {(q.options as string[]).map((op, i) => {
@@ -161,7 +161,7 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
             const bg = rev > 0 ? (isC ? C.green : 'rgba(240,234,219,0.04)') : C.card;
             const dim = rev > 0 && !isC ? 1 - 0.55 * rev : 1;
             const top = 960 + i * 112;
-            return <div key={i} style={{position: 'absolute', top, left: 100, right: 100, height: 94, borderRadius: 22, background: bg, border: `2px solid ${rev > 0 && isC ? C.greenB : C.line}`,
+            return <div data-qa="text:q164" key={i} style={{position: 'absolute', top, left: 120, right: 150, height: 94, borderRadius: 22, background: bg, border: `2px solid ${rev > 0 && isC ? C.greenB : C.line}`,
               display: 'flex', alignItems: 'center', gap: 26, padding: '0 28px', opacity: p * dim, transform: `translateY(${(1 - p) * 30}px) scale(${1 + (isC ? 0.04 * win(lt, 6.5, 7.4, 0.15, 0.6) : 0)})`}}>
               <div style={{width: 58, height: 58, borderRadius: 29, border: `3px solid ${rev > 0 && isC ? C.cream : C.goldB}`, color: rev > 0 && isC ? C.cream : C.goldB,
                 fontFamily: 'QPop7', fontSize: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto'}}>{'ABCD'[i]}</div>
@@ -170,25 +170,25 @@ export const Quiz: React.FC<{spec: any}> = ({spec}) => {
             </div>;
           })}
           {/* the why */}
-          {rev > 0 && <div style={{position: 'absolute', top: 1418, left: 110, right: 110, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 40, lineHeight: 1.25, color: C.cream,
+          {rev > 0 && <div data-qa="text:q173" style={{position: 'absolute', top: 1418, left: 150, right: 150, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 40, lineHeight: 1.25, color: C.cream,
             opacity: k(lt, 6.8, 0.4), transform: `translateY(${(1 - k(lt, 6.8, 0.4)) * 16}px)`}}>{q.explain}</div>}
         </div>;
       })()}
 
       {outroT >= 0 && (() => {
         const p = (d: number) => k(outroT, d, 0.45, ob); const o = 1 - loopIn;
-        return <div style={{position: 'absolute', inset: 0, opacity: o}}>
-          <div style={{position: 'absolute', top: 360, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 84, lineHeight: 1.1, color: C.cream,
+        return <div data-qa="text:q180" style={{position: 'absolute', inset: 0, opacity: o}}>
+          <div data-qa="text:q181" style={{position: 'absolute', top: 360, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 84, lineHeight: 1.1, color: C.cream,
             opacity: p(0.1), transform: `scale(${0.8 + 0.2 * p(0.1)})`}}>{spec.end.score}</div>
-          <div style={{position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 230, color: C.goldB,
+          <div data-qa="text:q183" style={{position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCinzelB', fontSize: 230, color: C.goldB,
             opacity: p(0.3), transform: `scale(${0.7 + 0.3 * p(0.3)})`, textShadow: '0 0 60px rgba(236,190,96,0.35)'}}>?/{N}</div>
-          <div style={{position: 'absolute', top: 900, left: 90, right: 90, padding: '30px 36px', borderRadius: 26, border: `2px solid ${C.line}`, background: C.card, textAlign: 'center',
+          <div data-qa="text:q185" style={{position: 'absolute', top: 900, left: 90, right: 90, padding: '30px 36px', borderRadius: 26, border: `2px solid ${C.line}`, background: C.card, textAlign: 'center',
             opacity: p(0.9), transform: `translateY(${(1 - p(0.9)) * 30}px)`}}>
             <div style={{fontFamily: 'QPop6', fontSize: 28, letterSpacing: 5, color: C.gold}}>BONUS · ANSWER IN THE COMMENTS</div>
             <div style={{fontFamily: 'QSpectral', fontSize: 50, lineHeight: 1.25, color: C.cream, marginTop: 14}}>{nb(spec.bonus.q)}</div>
           </div>
-          <div style={{position: 'absolute', top: 1220, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 46, color: C.cream, opacity: p(1.6) * 0.9}}>{spec.end.share}</div>
-          <div style={{position: 'absolute', top: 1305, left: 0, right: 0, textAlign: 'center', fontFamily: 'QPop6', fontSize: 34, letterSpacing: 3, color: C.goldB, opacity: p(2.0)}}>{spec.end.follow.toUpperCase()}</div>
+          <div data-qa="text:q190" style={{position: 'absolute', top: 1220, left: 0, right: 0, textAlign: 'center', fontFamily: 'QCormIt', fontSize: 46, color: C.cream, opacity: p(1.6) * 0.9}}>{spec.end.share}</div>
+          <div data-qa="text:q191" style={{position: 'absolute', top: 1305, left: 0, right: 0, textAlign: 'center', fontFamily: 'QPop6', fontSize: 34, letterSpacing: 3, color: C.goldB, opacity: p(2.0)}}>{spec.end.follow.toUpperCase()}</div>
         </div>;
       })()}
     </AbsoluteFill>

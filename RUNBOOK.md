@@ -255,3 +255,8 @@ every Qur'anic line before rendering.
 Tatweel (5 Dec 2026, ep17): verse.py drops U+0640 for the two-source comparison; in words like شَنَـَٔانُ (5:8) the hamza sits on a tatweel
 and without it Amiri Quran seats the hamza on the alif. display.py now keeps source A's tatweel where source A has one (same letters
 and marks); re-save a verse with verse.py to get it.
+
+## Quality gate (15 Dec 2026, Ahmed: "how do we ensure the quality of output?")
+No reel is published until it passes `QA.md`: poses only from the checked library (prayer sitting = `P.jalsa`, never `P.sit`; no outBack overshoot on big pose changes), `cd remotion && node qa_layout.mjs <comp> 0.5` prints PASS, full-size stills of every pose change are looked at, and the sound checks pass. If the check fails and cannot be fixed in the run, do not post: report it instead.
+
+One Word also needs `COMP=epNN node qa_oneword.mjs 5` → QA PASSED.

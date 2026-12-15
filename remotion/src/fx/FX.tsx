@@ -5,7 +5,6 @@ import {
   FPS, W, H, GROUND, C, FT, k, win, mix, clamp, inOut, outBack, lerpColor, loadFonts,
   Figure, P, Pose, chestAt, Heart, Mat, Footprints, Sack, Tree, Door, House, Key, Cross, Crown, Ripple, Desk, Coins, settle, stroll, lerpPose,
 } from '../trackb/kit';
-import {QAProbe} from '../qa/QAProbe';
 // the tested prayer sitting pose (Track B B14–B19: sitting back on the heels); P.sit is sitting on the floor, legs out — never for prayer
 const JALSA: Pose = {lean: 2, head: 8, aL: [24, 70], aR: [30, 76], lL: [70, -92], lR: [74, -88], seat: 0};   // QA 15 Dec: hips above the heels, thighs sloping to the knees, shins flat behind; seat 0 so the feet never leave the floor mid-move
 
@@ -118,7 +117,6 @@ export const FX1: React.FC = () => {
   const lo = loopIn(t, TOT);
   return (
     <AbsoluteFill style={{background: `radial-gradient(120% 80% at 50% 38%, ${lerpColor(sky, '#3a2e22', 0.3)} 0%, ${sky} 70%)`}}>
-      <QAProbe />
       <Stars t={t} o={0.8} />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <defs>{glowF('g1', 10)}
@@ -173,7 +171,6 @@ export const FX2: React.FC = () => {
   const panX = mix(0, -60, clamp(t / TOT));
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${lerpColor(NAVY, '#24345c', dawn)} 0%, ${lerpColor('#13224a', '#b77a45', dawn * 0.8)} 100%)`}}>
-      <QAProbe />
       <Stars t={t} o={0.7 * (1 - dawn)} n={70} />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <defs>{glowF('g2', 6)}</defs>
@@ -227,7 +224,6 @@ export const FX3: React.FC = () => {
   const curls = win(t, L[2].s, L[5].s, 0.5, 0.5);
   return (
     <AbsoluteFill style={{background: lerpColor('#120d08', PARCH, dawn)}}>
-      <QAProbe />
       {/* parchment grain */}
       <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: 0.25 + 0.5 * dawn}}>
         {Array.from({length: 160}).map((_, i) => <circle key={i} cx={rnd(i + 3) * W} cy={rnd(i + 31) * H} r={1 + rnd(i) * 3} fill="#7a5a33" opacity={0.25} />)}
@@ -294,7 +290,6 @@ export const FX4: React.FC = () => {
   const cardO = c ? win(t, c.a0 - 0.25, (ci < 8 ? CD[ci + 1].a0 : L[1].s) - 0.2, 0.3, 0.25) : 0;
   return (
     <AbsoluteFill style={{background: CREAM}}>
-      <QAProbe />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         {Array.from({length: 40}).map((_, i) => <line key={'v' + i} x1={i * 30} y1={0} x2={i * 30} y2={H} stroke="#b9c7c2" strokeWidth={i % 5 ? 1 : 2} opacity={0.45} />)}
         {Array.from({length: 66}).map((_, i) => <line key={'h' + i} x1={0} y1={i * 30} x2={W} y2={i * 30} stroke="#b9c7c2" strokeWidth={i % 5 ? 1 : 2} opacity={0.45} />)}
@@ -341,7 +336,6 @@ export const FX5: React.FC = () => {
   const wall = lerpColor('#e9e1d2', '#2d3446', clamp(dimA * 0.0));
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <QAProbe />
       <AbsoluteFill style={{opacity: lights, background: `linear-gradient(180deg, ${wall} 0%, #d9cdb6 74%, #b99f7c 74%, #a88c68 100%)`}}>
         <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
           <defs>{glowF('g5', 10)}</defs>
@@ -400,7 +394,6 @@ export const FX6: React.FC = () => {
   const sky1 = lerpColor('#2a1840', '#3b1d3c', reveal), sky2 = lerpColor('#c8642c', '#f3b45c', reveal);
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${sky1} 0%, #6a2f4a 45%, ${sky2} 78%, #1a1020 78%)`}}>
-      <QAProbe />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: sceneO}}>
         <defs>{glowF('g6', 12)}</defs>
         <circle cx={760} cy={1380} r={230 + 40 * reveal} fill="#ffd28a" opacity={0.45 + 0.3 * reveal} filter="url(#g6)" />

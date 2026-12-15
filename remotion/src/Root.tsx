@@ -1,3 +1,4 @@
+import {withQA} from './qa/QAProbe';
 import React from 'react';
 import {Composition} from 'remotion';
 import {Ep03, TOTAL as T03, FPS} from './episodes/Ep03_Taaruf';
@@ -69,79 +70,79 @@ import {B20, TOTAL as TB20} from './trackb/B20_AdhanTakbir';
 import {FX1, FX2, FX3, FX4, FX5, FX6, FX_TOTALS} from './fx/FX';
 import {PoseSheet} from './qa/PoseSheet';
 export const Root: React.FC = () => (<>
-  <Composition id="ep03" component={Ep03} durationInFrames={Math.round(T03 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep04" component={Ep04} durationInFrames={Math.round(T04 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep05" component={Ep05} durationInFrames={Math.round(T05 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep06" component={Ep06} durationInFrames={Math.round(T06 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep07" component={Ep07} durationInFrames={Math.round(T07 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep08" component={Ep08} durationInFrames={Math.round(T08 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep09" component={Ep09} durationInFrames={Math.round(T09 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep10" component={Ep10} durationInFrames={Math.round(T10 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep11" component={Ep11} durationInFrames={Math.round(T11 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep12" component={Ep12} durationInFrames={Math.round(T12 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep13" component={Ep13} durationInFrames={Math.round(T13 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep14" component={Ep14} durationInFrames={Math.round(T14 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep15" component={Ep15} durationInFrames={Math.round(T15 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep16" component={Ep16} durationInFrames={Math.round(T16 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep17" component={Ep17} durationInFrames={Math.round(T17 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep18" component={Ep18} durationInFrames={Math.round(T18 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep19" component={Ep19} durationInFrames={Math.round(T19 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep20" component={Ep20} durationInFrames={Math.round(T20 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep21" component={Ep21} durationInFrames={Math.round(T21 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep22" component={Ep22} durationInFrames={Math.round(T22 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep23" component={Ep23} durationInFrames={Math.round(T23 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep24" component={Ep24} durationInFrames={Math.round(T24 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep25" component={Ep25} durationInFrames={Math.round(T25 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep26" component={Ep26} durationInFrames={Math.round(T26 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="ep27" component={Ep27} durationInFrames={Math.round(T27 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep03" component={withQA(Ep03)} durationInFrames={Math.round(T03 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep04" component={withQA(Ep04)} durationInFrames={Math.round(T04 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep05" component={withQA(Ep05)} durationInFrames={Math.round(T05 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep06" component={withQA(Ep06)} durationInFrames={Math.round(T06 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep07" component={withQA(Ep07)} durationInFrames={Math.round(T07 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep08" component={withQA(Ep08)} durationInFrames={Math.round(T08 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep09" component={withQA(Ep09)} durationInFrames={Math.round(T09 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep10" component={withQA(Ep10)} durationInFrames={Math.round(T10 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep11" component={withQA(Ep11)} durationInFrames={Math.round(T11 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep12" component={withQA(Ep12)} durationInFrames={Math.round(T12 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep13" component={withQA(Ep13)} durationInFrames={Math.round(T13 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep14" component={withQA(Ep14)} durationInFrames={Math.round(T14 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep15" component={withQA(Ep15)} durationInFrames={Math.round(T15 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep16" component={withQA(Ep16)} durationInFrames={Math.round(T16 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep17" component={withQA(Ep17)} durationInFrames={Math.round(T17 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep18" component={withQA(Ep18)} durationInFrames={Math.round(T18 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep19" component={withQA(Ep19)} durationInFrames={Math.round(T19 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep20" component={withQA(Ep20)} durationInFrames={Math.round(T20 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep21" component={withQA(Ep21)} durationInFrames={Math.round(T21 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep22" component={withQA(Ep22)} durationInFrames={Math.round(T22 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep23" component={withQA(Ep23)} durationInFrames={Math.round(T23 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep24" component={withQA(Ep24)} durationInFrames={Math.round(T24 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep25" component={withQA(Ep25)} durationInFrames={Math.round(T25 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep26" component={withQA(Ep26)} durationInFrames={Math.round(T26 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="ep27" component={withQA(Ep27)} durationInFrames={Math.round(T27 * FPS)} fps={FPS} width={1080} height={1920} />
   {/* Weekly quiz: The One Word Challenge */}
-  <Composition id="q01" component={Q01} durationInFrames={Math.round(TQ01 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="q02" component={Q02} durationInFrames={Math.round(TQ02 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="q03" component={Q03} durationInFrames={Math.round(TQ03 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l01" component={L01} durationInFrames={Math.round(TL01 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l02" component={L02} durationInFrames={Math.round(TL02 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l03" component={L03} durationInFrames={Math.round(TL03 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l04" component={L04} durationInFrames={Math.round(TL04 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l05" component={L05} durationInFrames={Math.round(TL05 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l06" component={L06} durationInFrames={Math.round(TL06 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l07" component={L07} durationInFrames={Math.round(TL07 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="l08" component={L08} durationInFrames={Math.round(TL08 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="q01" component={withQA(Q01)} durationInFrames={Math.round(TQ01 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="q02" component={withQA(Q02)} durationInFrames={Math.round(TQ02 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="q03" component={withQA(Q03)} durationInFrames={Math.round(TQ03 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l01" component={withQA(L01)} durationInFrames={Math.round(TL01 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l02" component={withQA(L02)} durationInFrames={Math.round(TL02 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l03" component={withQA(L03)} durationInFrames={Math.round(TL03 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l04" component={withQA(L04)} durationInFrames={Math.round(TL04 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l05" component={withQA(L05)} durationInFrames={Math.round(TL05 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l06" component={withQA(L06)} durationInFrames={Math.round(TL06 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l07" component={withQA(L07)} durationInFrames={Math.round(TL07 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="l08" component={withQA(L08)} durationInFrames={Math.round(TL08 * FPS)} fps={FPS} width={1080} height={1920} />
   {/* Track B ("a phrase you say every day", light stick-figure style) */}
-  <Composition id="b01" component={B01} durationInFrames={Math.round(TB01 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b02" component={B02} durationInFrames={Math.round(TB02 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b03" component={B03} durationInFrames={Math.round(TB03 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b04" component={B04} durationInFrames={Math.round(TB04 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b05" component={B05} durationInFrames={Math.round(TB05 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b06" component={B06} durationInFrames={Math.round(TB06 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b07" component={B07} durationInFrames={Math.round(TB07 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b08" component={B08} durationInFrames={Math.round(TB08 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b09" component={B09} durationInFrames={Math.round(TB09 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b10" component={B10} durationInFrames={Math.round(TB10 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b11" component={B11} durationInFrames={Math.round(TB11 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b12" component={B12} durationInFrames={Math.round(TB12 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b13" component={B13} durationInFrames={Math.round(TB13 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b14" component={B14} durationInFrames={Math.round(TB14 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b15" component={B15} durationInFrames={Math.round(TB15 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b16" component={B16} durationInFrames={Math.round(TB16 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="qa-poses" component={PoseSheet} durationInFrames={1} fps={FPS} width={1080} height={1920} />
-  <Composition id="fx1" component={FX1} durationInFrames={Math.round(FX_TOTALS.fx1 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="fx2" component={FX2} durationInFrames={Math.round(FX_TOTALS.fx2 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="fx3" component={FX3} durationInFrames={Math.round(FX_TOTALS.fx3 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="fx4" component={FX4} durationInFrames={Math.round(FX_TOTALS.fx4 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="fx5" component={FX5} durationInFrames={Math.round(FX_TOTALS.fx5 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="fx6" component={FX6} durationInFrames={Math.round(FX_TOTALS.fx6 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="b17" component={B17} durationInFrames={Math.round(TB17 * FPS)} fps={FPS} width={1080} height={1920} />
-      <Composition id="b18" component={B18} durationInFrames={Math.round(TB18 * FPS)} fps={FPS} width={1080} height={1920} />
-      <Composition id="b19" component={B19} durationInFrames={Math.round(TB19 * FPS)} fps={FPS} width={1080} height={1920} />
-      <Composition id="b20" component={B20} durationInFrames={Math.round(TB20 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b01" component={withQA(B01)} durationInFrames={Math.round(TB01 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b02" component={withQA(B02)} durationInFrames={Math.round(TB02 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b03" component={withQA(B03)} durationInFrames={Math.round(TB03 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b04" component={withQA(B04)} durationInFrames={Math.round(TB04 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b05" component={withQA(B05)} durationInFrames={Math.round(TB05 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b06" component={withQA(B06)} durationInFrames={Math.round(TB06 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b07" component={withQA(B07)} durationInFrames={Math.round(TB07 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b08" component={withQA(B08)} durationInFrames={Math.round(TB08 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b09" component={withQA(B09)} durationInFrames={Math.round(TB09 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b10" component={withQA(B10)} durationInFrames={Math.round(TB10 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b11" component={withQA(B11)} durationInFrames={Math.round(TB11 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b12" component={withQA(B12)} durationInFrames={Math.round(TB12 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b13" component={withQA(B13)} durationInFrames={Math.round(TB13 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b14" component={withQA(B14)} durationInFrames={Math.round(TB14 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b15" component={withQA(B15)} durationInFrames={Math.round(TB15 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b16" component={withQA(B16)} durationInFrames={Math.round(TB16 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="qa-poses" component={withQA(PoseSheet)} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx1" component={withQA(FX1)} durationInFrames={Math.round(FX_TOTALS.fx1 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx2" component={withQA(FX2)} durationInFrames={Math.round(FX_TOTALS.fx2 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx3" component={withQA(FX3)} durationInFrames={Math.round(FX_TOTALS.fx3 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx4" component={withQA(FX4)} durationInFrames={Math.round(FX_TOTALS.fx4 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx5" component={withQA(FX5)} durationInFrames={Math.round(FX_TOTALS.fx5 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx6" component={withQA(FX6)} durationInFrames={Math.round(FX_TOTALS.fx6 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="b17" component={withQA(B17)} durationInFrames={Math.round(TB17 * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="b18" component={withQA(B18)} durationInFrames={Math.round(TB18 * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="b19" component={withQA(B19)} durationInFrames={Math.round(TB19 * FPS)} fps={FPS} width={1080} height={1920} />
+      <Composition id="b20" component={withQA(B20)} durationInFrames={Math.round(TB20 * FPS)} fps={FPS} width={1080} height={1920} />
   {/* webinar teaser: full 16:9 explainer and the 9:16 short cut */}
-  <Composition id="web01" component={Web01} durationInFrames={Math.round(TOTAL_FULL * FPS)} fps={FPS} width={1920} height={1080} />
-  <Composition id="web01s" component={Web01S} durationInFrames={Math.round(TOTAL_SHORT * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="collage" component={CollageFrames} durationInFrames={4} fps={FPS} width={1920} height={1080} />
-  <Composition id="web01r" component={Web01R} durationInFrames={Math.round(TOTAL_R * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="web01r1" component={Web01R1} durationInFrames={Math.round(TOTAL_R1 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="web01r2" component={Web01R2} durationInFrames={Math.round(TOTAL_R2 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="web01r3" component={Web01R3} durationInFrames={Math.round(TOTAL_R3 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="web01r4" component={Web01R4} durationInFrames={Math.round(TOTAL_R4 * FPS)} fps={FPS} width={1080} height={1920} />
-  <Composition id="web01v" component={Web01V} durationInFrames={Math.round(TOTAL_V * FPS)} fps={FPS} width={1920} height={1080} />
+  <Composition id="web01" component={withQA(Web01)} durationInFrames={Math.round(TOTAL_FULL * FPS)} fps={FPS} width={1920} height={1080} />
+  <Composition id="web01s" component={withQA(Web01S)} durationInFrames={Math.round(TOTAL_SHORT * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="collage" component={withQA(CollageFrames)} durationInFrames={4} fps={FPS} width={1920} height={1080} />
+  <Composition id="web01r" component={withQA(Web01R)} durationInFrames={Math.round(TOTAL_R * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="web01r1" component={withQA(Web01R1)} durationInFrames={Math.round(TOTAL_R1 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="web01r2" component={withQA(Web01R2)} durationInFrames={Math.round(TOTAL_R2 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="web01r3" component={withQA(Web01R3)} durationInFrames={Math.round(TOTAL_R3 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="web01r4" component={withQA(Web01R4)} durationInFrames={Math.round(TOTAL_R4 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="web01v" component={withQA(Web01V)} durationInFrames={Math.round(TOTAL_V * FPS)} fps={FPS} width={1920} height={1080} />
 </>);

@@ -26,3 +26,6 @@ It sits outside the daily Track A vs Track B comparison (log it with `track: "qu
 6. Captions (humanize → detect → caption.py): "Can you score 5/5?" first, the bonus question, share ask; "Comment READ…" goes in the first comment (IG/FB, growth sprint rule 8), ≤5 hashtags (#QuranQuiz #IslamicQuiz …).
    firstComment = the bonus question. The NEXT quiz's caption reveals last week's bonus answer in one line.
 7. Post as RUNBOOK "Posting through Zernio" (IG+FB post, TikTok+YouTube post; YouTube title "Can you score 5/5? … #Shorts"), external_id `quiz-qNN`; then the READ comment-to-DM automations (RUNBOOK "Comments" §3).
+
+## Quality gate (15 Dec 2026, Ahmed: "how do we ensure the quality of output?")
+No reel is published until it passes `QA.md`: poses only from the checked library (prayer sitting = `P.jalsa`, never `P.sit`; no outBack overshoot on big pose changes), `cd remotion && node qa_layout.mjs <comp> 0.5` prints PASS, full-size stills of every pose change are looked at, and the sound checks pass. If the check fails and cannot be fixed in the run, do not post: report it instead.

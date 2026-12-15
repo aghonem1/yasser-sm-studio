@@ -88,7 +88,7 @@ export const QAReport: React.FC<{t: number; skip?: boolean}> = ({t, skip}) => {
     if (ox > 8 && oy > 8) bad.push(`OVERLAP ${a.id} × ${b.id}`);
   }
   if (bad.length) console.warn(`QA t=${t.toFixed(2)} ${bad.join(' | ')}`);
-  return <AbsoluteFill style={{pointerEvents: 'none'}}>{B.map((b, i) => <div key={i} style={{position: 'absolute', left: b.x0, top: b.y0, width: b.x1 - b.x0, height: b.y1 - b.y0,
+  return <AbsoluteFill style={{pointerEvents: 'none'}}>{B.map((b, i) => <div data-qa="text:o91" key={i} style={{position: 'absolute', left: b.x0, top: b.y0, width: b.x1 - b.x0, height: b.y1 - b.y0,
     outline: `2px dashed ${bad.some((s) => s.includes(b.id)) ? '#ff3b3b' : 'rgba(120,255,160,.5)'}`}} />)}</AbsoluteFill>;
 };
 
@@ -117,9 +117,9 @@ export const goldText: React.CSSProperties = {background: 'linear-gradient(180de
 
 export const Background: React.FC<{t: number; dim?: number}> = ({t, dim = 0}) => (
   <AbsoluteFill style={{background: `linear-gradient(180deg, ${INK} 0%, ${NAVY} 46%, ${INK} 100%)`}}>
-    <div style={{position: 'absolute', left: -240, top: 420, width: 1560, height: 1100,
+    <div data-qa="text:o120" style={{position: 'absolute', left: -240, top: 420, width: 1560, height: 1100,
       background: 'radial-gradient(closest-side, rgba(40,62,104,.55) 0%, rgba(40,62,104,0) 100%)', opacity: 1 - 0.5 * dim}} />
-    <div style={{position: 'absolute', left: -560, top: 1180, width: 2200, height: 1200,
+    <div data-qa="text:o122" style={{position: 'absolute', left: -560, top: 1180, width: 2200, height: 1200,
       background: 'radial-gradient(closest-side, rgba(222,166,82,.30) 0%, rgba(222,166,82,.10) 45%, rgba(222,166,82,0) 100%)', opacity: (1 - 0.75 * dim) * (0.9 + 0.1 * Math.sin(t * 0.6))}} />
     <Svg><rect width={W} height={H} filter="url(#kGrain)" opacity={0.045} /></Svg>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 48%, rgba(7,12,23,0) 52%, rgba(4,7,14,.78) 100%)'}} />
@@ -129,21 +129,21 @@ export const Background: React.FC<{t: number; dim?: number}> = ({t, dim = 0}) =>
 // brand label, 1 of 24 winners and 0 of 8 controls do). The brand stays on the end card only (EndCard passes brand).
 export const Chrome: React.FC<{n: number; t: number; vend: number; bar?: boolean; brand?: boolean}> = ({n, t, vend, bar = true, brand = false}) => !brand ? null : (
   <AbsoluteFill>
-    <div style={{position: 'absolute', top: 236, width: W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24}}>
+    <div data-qa="text:o132" style={{position: 'absolute', top: 236, width: W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24}}>
       <div style={{width: 170, height: 1.5, background: `linear-gradient(90deg, ${GOLD}00, ${GOLD})`}} />
       <div style={{fontFamily: F.cinzelB, fontSize: 32, letterSpacing: 11, color: GOLD}}>YASSER FARES</div>
       <div style={{width: 170, height: 1.5, background: `linear-gradient(90deg, ${GOLD}, ${GOLD}00)`}} />
     </div>
-    <div style={{position: 'absolute', top: 290, width: W, textAlign: 'center', fontFamily: F.cinzel, fontSize: 23, letterSpacing: 7, color: CREAM, opacity: 0.72}}>
+    <div data-qa="text:o137" style={{position: 'absolute', top: 290, width: W, textAlign: 'center', fontFamily: F.cinzel, fontSize: 23, letterSpacing: 7, color: CREAM, opacity: 0.72}}>
       ONE WORD &nbsp;·&nbsp; {String(n).padStart(2, '0')} &nbsp;·&nbsp; FROM THE MIRROR</div>
-    {bar && <div style={{position: 'absolute', top: 1512, left: 160, width: W - 320, height: 2, background: 'rgba(201,164,87,.18)', borderRadius: 2}}>
+    {bar && <div data-qa="text:o139" style={{position: 'absolute', top: 1512, left: 160, width: W - 320, height: 2, background: 'rgba(201,164,87,.18)', borderRadius: 2}}>
       <div style={{width: `${clamp(t / vend) * 100}%`, height: 2, background: GOLDL, borderRadius: 2}} /></div>}
   </AbsoluteFill>
 );
 
 const rowsOf = (ws: Word[], key: string): Word[][] => {
   const L = (w: string) => (w === key ? 1.4 : 1) * w.length + 1; const tot = ws.reduce((s, w) => s + L(w[0]), 0);
-  if (tot <= 25) return [ws];
+  if (tot <= 21) return [ws];   // 15 Dec: one row only when short, so a line never reaches the Instagram button column (x > 945)
   let best = 1, bd = 1e9, acc = 0;
   for (let j = 1; j < ws.length; j++) {acc += L(ws[j - 1][0]); const d = Math.abs(acc - (tot - acc)); if (d < bd) {bd = d; best = j;}}
   return [ws.slice(0, best), ws.slice(best)];
@@ -156,31 +156,34 @@ export const Captions: React.FC<{t: number; LINES: Line[]; vend: number; keys: R
     const nxt = i + 1 < LINES.length ? ST[i + 1] - 0.1 : vend - 0.05;
     const a = win(t, ST[i] - 0.12, nxt, 0.12, 0.16); if (a <= 0) return null;
     reg(`cap${i}`, 'cap', 'caption', 70, 1292, W - 70, 1492, a);
-    return <div key={i} style={{position: 'absolute', top: 1290, left: 60, width: W - 120, height: 200, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: a}}>
-      {rowsOf(ln.words, keys[i]).map((r, ri) => <div key={ri} style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', columnGap: 15, height: 86}}>
+    return <div data-qa="text:o159" key={i} style={{position: 'absolute', top: 1290, left: 60, width: W - 120, height: 200, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: a}}>
+      {rowsOf(ln.words, keys[i]).map((r, ri) => {
+        // 15 Dec: shrink a long row so it stays inside x 135-945 (clear of Instagram's button column); estimate in Cormorant em widths
+        const est = r.reduce((a, [w]) => a + w.length * (w === keys[i] ? 88 * 0.56 : 62 * 0.53), 0) + 15 * (r.length - 1); const fz = Math.min(1, 800 / est);
+        return <div key={ri} style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', columnGap: 15 * fz, height: 86}}>
         {r.map(([w, s], j) => {const p = k(t, s - 0.08, 0.28); const key = w === keys[i];
-          return <span key={j} style={{fontFamily: key ? F.it : F.body, fontSize: key ? 88 : 62, lineHeight: '86px', fontStyle: key ? 'italic' : 'normal', fontWeight: key ? 600 : 400,
+          return <span key={j} style={{fontFamily: key ? F.it : F.body, fontSize: (key ? 88 : 62) * fz, lineHeight: '86px', fontStyle: key ? 'italic' : 'normal', fontWeight: key ? 600 : 400,
             display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 16}px)`, ...(key ? {padding: '0.16em 0.22em 0.04em 0.08em', margin: '-0.16em -0.14em -0.04em -0.08em'} : {}),
             ...(key ? goldText : {color: CREAM}), filter: 'drop-shadow(0 3px 6px rgba(0,0,0,.6))'}}>{w}</span>;})}
-      </div>)}
+      </div>;})}
     </div>;})}</>;
 };
 
 export const EndCard: React.FC<{t: number; vend: number; followAt: number; n: number}> = ({t, vend, followAt, n}) => {
   const te = t - vend; if (te < -0.25) return null;
   const a = clamp((te + 0.25) / 0.35), q = k(t, vend - 0.1, 0.8, outExpo), q2 = k(t, vend + 0.2, 0.7, outExpo), q3 = k(t, followAt - 0.1, 0.6, outExpo);
-  const rv = (p: number, top: number, child: React.ReactNode) => <div style={{position: 'absolute', left: 0, top, width: W, textAlign: 'center', overflow: 'hidden', paddingBottom: 10}}>
+  const rv = (p: number, top: number, child: React.ReactNode) => <div data-qa="text:o172" style={{position: 'absolute', left: 0, top, width: W, textAlign: 'center', overflow: 'hidden', paddingBottom: 10}}>
     <div style={{transform: `translateY(${(1 - p) * 105}%)`, opacity: clamp(p * 1.6)}}>{child}</div></div>;
   return (
     <AbsoluteFill style={{opacity: a}}>
       <Background t={t} />
       <Chrome n={n} t={t} vend={vend} bar={false} brand />
-      <div style={{position: 'absolute', left: CX - 420, top: 340, width: 840, height: 840, borderRadius: '50%', opacity: q, background: 'radial-gradient(circle, rgba(241,208,138,.22) 0%, rgba(241,208,138,0) 62%)'}} />
+      <div data-qa="text:o178" style={{position: 'absolute', left: CX - 420, top: 340, width: 840, height: 840, borderRadius: '50%', opacity: q, background: 'radial-gradient(circle, rgba(241,208,138,.22) 0%, rgba(241,208,138,0) 62%)'}} />
       <Img src={staticFile('img/the-mirror.jpg')} style={{position: 'absolute', height: 580, left: '50%', top: 380, borderRadius: 4,
         transform: `translateX(-50%) translateY(${(1 - q) * 30}px)`, opacity: q, boxShadow: '0 30px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(241,208,138,.35)'}} />
       {rv(q2, 1000, <div style={{fontFamily: F.cinzelB, fontSize: 50, letterSpacing: '0.08em', ...goldText}}>ONE QUR'ANIC WORD A DAY</div>)}
       {rv(q3, 1084, <div style={{fontFamily: F.it, fontStyle: 'italic', fontWeight: 600, fontSize: 56, color: CREAM}}>Follow for tomorrow's.</div>)}
-      <div style={{position: 'absolute', top: 1200, width: W, textAlign: 'center', fontFamily: F.plex, fontSize: 36, letterSpacing: 1, color: CREAM, opacity: 0.8 * q2}}>yasserfares.com</div>
+      <div data-qa="text:o183" style={{position: 'absolute', top: 1200, width: W, textAlign: 'center', fontFamily: F.plex, fontSize: 36, letterSpacing: 1, color: CREAM, opacity: 0.8 * q2}}>yasserfares.com</div>
     </AbsoluteFill>
   );
 };
@@ -213,8 +216,8 @@ export const Head: React.FC<{t: number; id: string; lines: HeadLine[]; tin: numb
   const out = gone(t, tout); let yy = y;
   const rows = lines.map((l, i) => {const size = fitSize(l.text, l.big ? 98 : 60, l.italic); const top = yy; yy += size * (l.italic ? 1.3 : 1.25); return {l, i, size, top, at: l.at ?? tin + 0.12 * i};});
   reg(`head-${id}`, `head-${id}`, zone, 80, y - 6, W - 80, yy, 1 - out);
-  return <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - out, transform: `translateY(${-36 * out}px)`}}>
-    {rows.map(({l, i, size, top, at}) => t < at - 0.05 ? null : <div key={i} style={{position: 'absolute', left: 0, top, width: W, textAlign: 'center', filter: 'drop-shadow(0 6px 18px rgba(0,0,0,.55))'}}>
+  return <div data-qa="text:o216" style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: 1 - out, transform: `translateY(${-36 * out}px)`}}>
+    {rows.map(({l, i, size, top, at}) => t < at - 0.05 ? null : <div data-qa="text:o217" key={i} style={{position: 'absolute', left: 0, top, width: W, textAlign: 'center', filter: 'drop-shadow(0 6px 18px rgba(0,0,0,.55))'}}>
       {l.italic
         ? <span style={{fontFamily: F.it, fontStyle: 'italic', fontWeight: 600, fontSize: size, color: CREAM, opacity: outQuint((t - at) / 0.45), display: 'inline-block',
             transform: `translateY(${(1 - outQuint((t - at) / 0.45)) * 18}px)`}}>{l.text}</span>
@@ -228,7 +231,7 @@ export const Stamp: React.FC<{x: number; y: number; t: number; t0: number; text:
   const p = pop(t, t0); if (p <= 0 || o <= 0) return null;
   const w = text.length * size * 0.82 + 80, h = size * 1.6;
   reg(`stamp-${text}`, `stamp-${text}`, 'stage', x - w / 2, y - h / 2, x + w / 2, y + h / 2, o);
-  return <div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(p * 3) * o,
+  return <div data-qa="text:o231" style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(p * 3) * o,
     transform: `rotate(${rot}deg) scale(${1.45 - 0.45 * Math.min(1.04, p)})`}}>
     <div style={{padding: '8px 30px', border: `7px solid ${gold ? GOLDL : RED}`, borderRadius: 16, fontFamily: F.cinzelB, fontSize: size, letterSpacing: '0.08em',
       color: RED, background: gold ? 'rgba(30,26,14,.75)' : 'rgba(40,14,14,.75)', boxShadow: '0 12px 30px rgba(0,0,0,.5)'}}><span style={gold ? {...goldText, padding: '0 0.1em'} : {}}>{text}</span></div>
@@ -238,7 +241,7 @@ export const Stamp: React.FC<{x: number; y: number; t: number; t0: number; text:
 export const Tag: React.FC<{x: number; y: number; o: number; text: string; c?: string; size?: number; group?: string; zone?: 'stage' | 'free'}> = ({x, y, o, text, c = GOLDL, size = 30, group, zone = 'stage'}) => {
   if (o <= 0) return null; const w = text.length * size * 0.95 + 20;
   reg(`tag-${text}`, group ?? `tag-${text}`, zone, x - w / 2, y, x + w / 2, y + size * 1.3, o);
-  return <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, textAlign: 'center', fontFamily: F.cinzelB, fontSize: size, letterSpacing: '0.18em', color: c,
+  return <div data-qa="text:o241" style={{position: 'absolute', left: x - w / 2, top: y, width: w, textAlign: 'center', fontFamily: F.cinzelB, fontSize: size, letterSpacing: '0.18em', color: c,
     opacity: clamp(o), transform: `translateY(${(1 - clamp(o)) * 12}px)`, whiteSpace: 'nowrap'}}>{text}</div>;
 };
 /** the episode's Arabic word, large, with its glow */
@@ -246,9 +249,9 @@ export const ArabicWord: React.FC<{word: string; y: number; size: number; o?: nu
   if (o <= 0) return null;
   reg('arabic', 'arabic', 'free', CX - size * 1.6, y + size * 0.15, CX + size * 1.6, y + size * 1.4, o);
   return <div style={{opacity: o}}>
-    <div style={{position: 'absolute', left: CX - size * 1.6, top: y + size * 0.75 - size * 1.6, width: size * 3.2, height: size * 3.2, borderRadius: '50%',
+    <div data-qa="text:o249" style={{position: 'absolute', left: CX - size * 1.6, top: y + size * 0.75 - size * 1.6, width: size * 3.2, height: size * 3.2, borderRadius: '50%',
       background: 'radial-gradient(closest-side, rgba(241,208,138,.30), rgba(241,208,138,.08) 55%, rgba(241,208,138,0))'}} />
-    <div dir="rtl" lang="ar" style={{position: 'absolute', left: 0, top: y, width: W, height: size * 1.5, textAlign: 'center', fontFamily: F.arw, fontSize: size, lineHeight: `${size * 1.5}px`,
+    <div data-qa="text:o251" dir="rtl" lang="ar" style={{position: 'absolute', left: 0, top: y, width: W, height: size * 1.5, textAlign: 'center', fontFamily: F.arw, fontSize: size, lineHeight: `${size * 1.5}px`,
       color: '#efc874', transform: `scale(${1 + 0.1 * zoom})`, transformOrigin: '50% 60%', textShadow: `0 10px 30px rgba(0,0,0,.55), 0 0 ${60 + 40 * zoom}px rgba(241,208,138,.4)`}}>{word}</div>
   </div>;
 };
@@ -282,7 +285,7 @@ export const stripMoving = (t: number, bounds: number[]) => stripAt(t, bounds).m
 // =====================================================================================
 /** a glass card (fixed look) */
 export const Card: React.FC<{x: number; y: number; w: number; h: number; o: number; lit?: number; dim?: number; children?: React.ReactNode}> = ({x, y, w, h, o, lit = 0, dim = 0, children}) => o <= 0 ? null : (
-  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, opacity: clamp(o * 2) * (1 - 0.45 * dim), transform: `scale(${Math.min(1.03, 0.85 + 0.15 * o) + 0.02 * lit})`, borderRadius: 28,
+  <div data-qa="text:o285" style={{position: 'absolute', left: x, top: y, width: w, height: h, opacity: clamp(o * 2) * (1 - 0.45 * dim), transform: `scale(${Math.min(1.03, 0.85 + 0.15 * o) + 0.02 * lit})`, borderRadius: 28,
     background: `linear-gradient(160deg, rgba(36,52,86,${0.55 + 0.2 * lit}), rgba(10,17,32,.78))`,
     boxShadow: `inset 0 0 0 2px rgba(241,208,138,${0.25 + 0.55 * lit}), 0 24px 50px rgba(0,0,0,.45), 0 0 ${50 * lit}px rgba(241,208,138,${0.18 * lit})`}}>
     {children}
@@ -297,9 +300,9 @@ export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: numbe
     reg(`card-${id}`, `card-${id}`, 'stage', x, y, x + 420, y + h, p);
     return <React.Fragment key={id}>
       <Card x={x} y={y} w={420} h={h} o={p} lit={lit} dim={c.dimAfterMark && c.mark !== 'check' ? mk : 0}>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 420, height: h - 110, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <div data-qa="text:o300" style={{position: 'absolute', left: 0, top: 0, width: 420, height: h - 110, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
           <div style={{position: 'relative', width: 0, height: 0}}>{c.prop(SIZE.M, lit)}</div></div>
-        <div style={{position: 'absolute', top: h - 92, width: 420, textAlign: 'center', fontFamily: F.cinzelB, fontSize: c.label.length > 12 ? 30 : 36, letterSpacing: '0.08em', color: lit > 0.5 ? GOLDL : CREAM}}>{c.label}</div>
+        <div data-qa="text:o302" style={{position: 'absolute', top: h - 92, width: 420, textAlign: 'center', fontFamily: F.cinzelB, fontSize: c.label.length > 12 ? 30 : 36, letterSpacing: '0.08em', color: lit > 0.5 ? GOLDL : CREAM}}>{c.label}</div>
       </Card>
       {c.mark && <Mark kind={c.mark} x={x + 360} y={y + 60} size={c.mark === 'check' ? 72 : 80} p={mk} sw={12} />}
       {c.mark && c.mark !== 'check' && mk > 0 && <Mark kind={c.mark} x={x + 210} y={y + (h - 110) / 2} size={SIZE.M * 1.05} p={mk} sw={14} />}
@@ -308,7 +311,7 @@ export const TwoCards: React.FC<{t: number; a: CardSpec; b: CardSpec; or?: numbe
   const orP = or !== undefined ? outQuint((t - or) / 0.3) : 0;
   return <>
     {one(a, 70, 'a')}{one(b, 590, 'b')}
-    {orP > 0 && <div style={{position: 'absolute', left: CX - 40, top: y + h / 2 - 40, width: 80, height: 80, borderRadius: '50%', opacity: orP, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    {orP > 0 && <div data-qa="text:o311" style={{position: 'absolute', left: CX - 40, top: y + h / 2 - 40, width: 80, height: 80, borderRadius: '50%', opacity: orP, display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: NAVY, boxShadow: `inset 0 0 0 3px ${GOLD}`, fontFamily: F.cinzelB, fontSize: 30, color: GOLDL}}>{orText === '≠'
       ? <svg width={44} height={44} viewBox="-22 -22 44 44"><path d="M -14 -6 L 14 -6 M -14 6 L 14 6 M 8 -16 L -8 16" stroke={RED} strokeWidth={5} strokeLinecap="round" /></svg>
       : orText === '→' ? <svg width={46} height={40} viewBox="-23 -20 46 40"><path d="M -16 0 L 10 0 M 2 -11 L 15 0 L 2 11" stroke={GOLDL} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg> : orText}</div>}
@@ -322,8 +325,8 @@ export const Ladder: React.FC<{t: number; rows: RowSpec[]; y0?: number}> = ({t, 
     const cell = (x: number, p: number, lit: number, dim: number, prop: React.ReactNode, label: React.ReactNode, id: string) => {
       if (p <= 0) return null; reg(`row${j}${id}`, `row${j}${id}`, 'stage', x, y, x + 440, y + 220, p);
       return <Card x={x} y={y} w={440} h={220} o={p} lit={lit} dim={dim}>
-        <div style={{position: 'absolute', left: 92, top: 110, width: 0, height: 0}}>{prop}</div>
-        <div style={{position: 'absolute', left: 178, top: 0, height: 220, display: 'flex', alignItems: 'center', fontFamily: F.cinzelB, fontSize: r.fs ?? 40, letterSpacing: '0.06em', color: lit > 0.5 ? GOLDL : CREAM}}>{label}</div>
+        <div data-qa="text:o325" style={{position: 'absolute', left: 92, top: 110, width: 0, height: 0}}>{prop}</div>
+        <div data-qa="text:o326" style={{position: 'absolute', left: 178, top: 0, height: 220, display: 'flex', alignItems: 'center', fontFamily: F.cinzelB, fontSize: r.fs ?? 40, letterSpacing: '0.06em', color: lit > 0.5 ? GOLDL : CREAM}}>{label}</div>
       </Card>;
     };
     return <React.Fragment key={j}>
@@ -339,7 +342,7 @@ export const VerseCard: React.FC<{t: number; t0: number; t1: number; refTxt: str
   const a = win(t, t0, t1, 0.15, 0.2); if (a <= 0) return null;
   const s = k(t, t0, 0.45, outExpo); const words = ar.split(' ');
   reg('verse', 'verse', 'card', 96, 384, 984, 384 + 300, a);
-  return <div style={{position: 'absolute', top: 384, left: 96, width: 888, opacity: a, transform: `translateY(${(1 - s) * 20}px)`,
+  return <div data-qa="text:o342" style={{position: 'absolute', top: 384, left: 96, width: 888, opacity: a, transform: `translateY(${(1 - s) * 20}px)`,
     background: 'linear-gradient(180deg,#f6eedc,#ece0c4)', borderRadius: 14, padding: '20px 34px 22px', textAlign: 'center',
     boxShadow: `inset 0 0 0 1.5px ${GOLD}, inset 0 0 0 7px #f3e9d3, inset 0 0 0 8px ${GOLD}77, 0 26px 60px rgba(0,0,0,.55)`}}>
     <div style={{fontFamily: F.cinzelB, fontSize: 22, letterSpacing: 6, color: BROWN}}>{refTxt}</div>
@@ -369,9 +372,9 @@ const P: React.FC<{x: number; y: number; s: number; o?: number; rot?: number; gl
 export const Orb: React.FC<{x: number; y: number; r?: number; o?: number; warm?: boolean; id?: string}> = ({x, y, r = 22, o = 1, warm = true, id}) => {
   if (o <= 0) return null; if (id) reg(id, id, 'stage', x - r * 1.6, y - r * 1.6, x + r * 1.6, y + r * 1.6, o);
   return <>
-    <div style={{position: 'absolute', left: x - r * 6, top: y - r * 6, width: r * 12, height: r * 12, borderRadius: '50%', opacity: o,
+    <div data-qa="text:o372" style={{position: 'absolute', left: x - r * 6, top: y - r * 6, width: r * 12, height: r * 12, borderRadius: '50%', opacity: o,
       background: `radial-gradient(closest-side, ${warm ? 'rgba(241,208,138,.45)' : 'rgba(159,178,208,.42)'}, rgba(241,208,138,0))`}} />
-    <div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', opacity: o,
+    <div data-qa="text:o374" style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', opacity: o,
       background: warm ? 'radial-gradient(circle at 35% 35%, #fff, #f6e2b0 45%, #e0b562 100%)' : 'radial-gradient(circle at 35% 35%, #fff, #c9d6ea 50%, #8ea3c4 100%)',
       boxShadow: warm ? '0 0 18px rgba(241,208,138,.8)' : '0 0 16px rgba(159,178,208,.7)'}} />
   </>;
@@ -571,12 +574,12 @@ export const Wall: React.FC<{x: number; base: number; w?: number; h?: number; p:
 /** the covenant: a parchment that unrolls sideways from its centre (p), with a short label */
 export const Scroll: React.FC<{x: number; y: number; w: number; p: number; o?: number; label?: string; glow?: number}> = ({x, y, w, p, o = 1, label = 'COVENANT', glow = 0}) => {
   if (p <= 0 || o <= 0) return null; const ww = Math.max(40, w * outCubic(p)), h = 96;
-  return <div style={{position: 'absolute', left: x - ww / 2 - 30, top: y - h / 2 - 10, width: ww + 60, height: h + 20, opacity: o,
+  return <div data-qa="text:o574" style={{position: 'absolute', left: x - ww / 2 - 30, top: y - h / 2 - 10, width: ww + 60, height: h + 20, opacity: o,
     filter: `drop-shadow(0 12px 18px rgba(0,0,0,.5))${glow > 0 ? ` drop-shadow(0 0 ${20 * glow}px rgba(241,208,138,${0.6 * glow}))` : ''}`}}>
-    <div style={{position: 'absolute', left: 30, top: 14, width: ww, height: h - 8, background: 'linear-gradient(180deg,#f6eedc,#e6d6b2)', boxShadow: `inset 0 0 0 3px ${GOLD}`}}>
-      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', fontFamily: F.cinzelB, fontSize: 40, letterSpacing: '0.16em', color: BROWN,
+    <div data-qa="text:o576" style={{position: 'absolute', left: 30, top: 14, width: ww, height: h - 8, background: 'linear-gradient(180deg,#f6eedc,#e6d6b2)', boxShadow: `inset 0 0 0 3px ${GOLD}`}}>
+      <div data-qa="text:o577" style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', fontFamily: F.cinzelB, fontSize: 40, letterSpacing: '0.16em', color: BROWN,
         opacity: clamp((p - 0.5) * 3), whiteSpace: 'nowrap'}}>{label}</div></div>
-    {[0, ww + 30].map((lx, i) => <div key={i} style={{position: 'absolute', left: lx, top: 0, width: 30, height: h + 20, borderRadius: 14,
+    {[0, ww + 30].map((lx, i) => <div data-qa="text:o579" key={i} style={{position: 'absolute', left: lx, top: 0, width: 30, height: h + 20, borderRadius: 14,
       background: 'linear-gradient(90deg,#a87a2c,#f8e4ad 45%,#c99a45)', boxShadow: `inset 0 0 0 3px ${OUT}`}} />)}
   </div>;
 };
@@ -732,7 +735,7 @@ export const Gavel: React.FC<{x: number; y: number; s: number; o?: number; strik
 /** a plinth that rises from the ground line (p) with a label on its face; centre x, ground y, width w, full height h */
 export const Plinth: React.FC<{x: number; y: number; w: number; h: number; p: number; o?: number; label?: string}> = ({x, y, w, h, p, o = 1, label}) => {
   if (p <= 0 || o <= 0) return null; const hh = h * outCubic(clamp(p));
-  return <div style={{position: 'absolute', left: x - w / 2, top: y - hh, width: w, height: hh, opacity: o, borderRadius: '8px 8px 2px 2px',
+  return <div data-qa="text:o735" style={{position: 'absolute', left: x - w / 2, top: y - hh, width: w, height: hh, opacity: o, borderRadius: '8px 8px 2px 2px',
     background: 'linear-gradient(180deg,#f8e4ad,#dcae57 55%,#a87a2c)', boxShadow: `inset 0 0 0 4px ${OUT}, 0 14px 24px rgba(0,0,0,.5)`,
     display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'}}>
     {label && <span style={{fontFamily: F.cinzelB, fontSize: 34, letterSpacing: '0.14em', marginRight: '-0.14em', color: OUT, opacity: clamp((p - 0.6) * 3)}}>{label}</span>}
@@ -1054,7 +1057,7 @@ export const Crown: React.FC<{x: number; y: number; s: number; o?: number; lit?:
 export const LabelTag: React.FC<{x: number; y: number; w: number; o?: number; text: string; rot?: number; group?: string; size?: number; strike?: number}> = ({x, y, w, o = 1, text, rot = 0, group, size = 30, strike = 0}) => {
   if (o <= 0) return null; const h = size * 2.2;
   reg(`label-${text}`, group ?? `label-${text}`, 'stage', x - w / 2 - 6, y - h / 2 - 34, x + w / 2 + 6, y + h / 2 + 6, o);
-  return <div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: clamp(o * 2), transform: `rotate(${rot}deg) scale(${Math.min(1.03, 0.8 + 0.2 * o)})`,
+  return <div data-qa="text:o1057" style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: clamp(o * 2), transform: `rotate(${rot}deg) scale(${Math.min(1.03, 0.8 + 0.2 * o)})`,
     transformOrigin: '50% -30px', filter: 'drop-shadow(0 10px 16px rgba(0,0,0,.45))'}}>
     <svg width={w} height={h + 34} viewBox={`0 -34 ${w} ${h + 34}`} style={{position: 'absolute', left: 0, top: -34, overflow: 'visible'}}><Defs />
       <path d={`M ${w / 2} -32 L ${w / 2} 14`} stroke={SLATE} strokeWidth={3} />
@@ -1062,7 +1065,7 @@ export const LabelTag: React.FC<{x: number; y: number; w: number; o?: number; te
         fill="url(#kSlate)" stroke={OUT} strokeWidth={4} />
       <circle cx={w / 2} cy={14} r={6} fill={NAVY} stroke={OUT} strokeWidth={3} />
     </svg>
-    <div style={{position: 'absolute', left: 0, top: h * 0.36, width: w, textAlign: 'center', fontFamily: F.cinzelB, fontSize: size, lineHeight: `${h * 0.56}px`, color: '#1b2438', whiteSpace: 'nowrap'}}>
+    <div data-qa="text:o1065" style={{position: 'absolute', left: 0, top: h * 0.36, width: w, textAlign: 'center', fontFamily: F.cinzelB, fontSize: size, lineHeight: `${h * 0.56}px`, color: '#1b2438', whiteSpace: 'nowrap'}}>
       <span style={{position: 'relative', display: 'inline-block', letterSpacing: '0.1em', marginRight: '-0.1em'}}>{text}
         {strike > 0 && <span style={{position: 'absolute', left: -8, top: '50%', marginTop: -3, height: 6, borderRadius: 3, width: `calc(${outQuint(strike)} * (100% + 16px))`, background: RED,
           boxShadow: '0 2px 6px rgba(0,0,0,.4)'}} />}</span></div>

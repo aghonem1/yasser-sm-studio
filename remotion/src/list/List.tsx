@@ -153,7 +153,7 @@ const Sketch: React.FC<{name: string; p: number; t: number; y: number; s?: numbe
   const P = SYMBOLS[name] || []; const n = P.length;
   const wob = Math.sin(t * 1.3) * 1.2;
   return (
-    <svg width={W} height={460 * s} viewBox="0 0 600 420" style={{position: 'absolute', left: (W - 600 * s * 1.1) / 2, top: y, width: 600 * s * 1.1, transform: `rotate(${wob * 0.4}deg)`}}>
+    <svg data-qa="fig:sketch" width={W} height={460 * s} viewBox="0 0 600 420" style={{position: 'absolute', left: (W - 600 * s * 1.1) / 2, top: y, width: 600 * s * 1.1, transform: `rotate(${wob * 0.4}deg)`}}>
       {P.map(([d, acc], i) => {
         const q = clamp(p * (n + 1.2) - i * 0.9);
         return <path key={i} d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - q} fill={acc && d.includes('Z') ? 'rgba(216,105,45,' + 0.85 * clamp(q * 2 - 1) + ')' : 'none'}
@@ -164,7 +164,7 @@ const Sketch: React.FC<{name: string; p: number; t: number; y: number; s?: numbe
 };
 
 const Badge: React.FC<{n: number; of: number; p: number; x?: number; y: number}> = ({n, of, p, x = 540, y}) => (
-  <div style={{position: 'absolute', left: x - 78, top: y, width: 156, height: 156, borderRadius: 78, background: C.acc, color: '#fffaf2', display: 'flex', flexDirection: 'column',
+  <div data-qa="text:l167" style={{position: 'absolute', left: x - 78, top: y, width: 156, height: 156, borderRadius: 78, background: C.acc, color: '#fffaf2', display: 'flex', flexDirection: 'column',
     alignItems: 'center', justifyContent: 'center', transform: `scale(${p}) rotate(${(1 - p) * -40}deg)`, boxShadow: '0 6px 0 rgba(37,34,31,0.15)'}}>
     <div style={{fontFamily: 'LPop7', fontSize: 64, lineHeight: 1}}>{n}</div>
     <div style={{fontFamily: 'LPop6', fontSize: 22, letterSpacing: 2, opacity: 0.9}}>OF {of}</div>
@@ -172,7 +172,7 @@ const Badge: React.FC<{n: number; of: number; p: number; x?: number; y: number}>
 );
 
 const Words: React.FC<{text: string; t: number; a: number; per: number; style: React.CSSProperties}> = ({text, t, a, per, style}) => (
-  <div style={style}>{text.replace(/ (\S+)$/, '\u00a0$1').split(' ').map((w, i) => {
+  <div data-qa="text:words" style={style}>{text.replace(/ (\S+)$/, '\u00a0$1').split(' ').map((w, i) => {
     const q = k(t, a + i * per, 0.3);
     return <span key={i} style={{display: 'inline-block', marginRight: '0.24em', opacity: q, transform: `translateY(${(1 - q) * 12}px)`}}>{w}</span>;
   })}</div>
@@ -192,25 +192,25 @@ export const List: React.FC<{spec: any}> = ({spec}) => {
     <AbsoluteFill style={{background: '#f4ecdf'}}>
       <Img src={staticFile('list/paper.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H}} />
       {/* sketchbook margin + series mark */}
-      <div style={{position: 'absolute', left: 64, top: 0, bottom: 0, width: 3, background: 'rgba(216,105,45,0.18)'}} />
-      <div style={{position: 'absolute', top: 176, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop6', fontSize: 26, letterSpacing: 6, color: C.mute,
+      <div data-qa="text:l195" style={{position: 'absolute', left: 64, top: 0, bottom: 0, width: 3, background: 'rgba(216,105,45,0.18)'}} />
+      <div data-qa="text:l196" style={{position: 'absolute', top: 176, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop6', fontSize: 26, letterSpacing: 6, color: C.mute,
         opacity: inI ? 1 : 0}}>{spec.header}</div>
 
       {/* ---------- intro: builds in from blank paper (growth sprint, 10 Dec 2026) ---------- */}
-      {introO > 0 && <div style={{position: 'absolute', inset: 0, opacity: introO}}>
-        <div style={{position: 'absolute', top: 380, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 40, letterSpacing: 8, color: C.acc, ...en(0.1)}}>{spec.hook.kicker}</div>
-        <div style={{position: 'absolute', top: 470, left: 70, right: 70, textAlign: 'center', fontFamily: 'LPop7', fontSize: 150, lineHeight: 1.0, color: C.ink, letterSpacing: -3, ...en(0.25)}}>
+      {introO > 0 && <div data-qa="text:l200" style={{position: 'absolute', inset: 0, opacity: introO}}>
+        <div data-qa="text:l201" style={{position: 'absolute', top: 380, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 40, letterSpacing: 8, color: C.acc, ...en(0.1)}}>{spec.hook.kicker}</div>
+        <div data-qa="text:l202" style={{position: 'absolute', top: 470, left: 70, right: 70, textAlign: 'center', fontFamily: 'LPop7', fontSize: 150, lineHeight: 1.0, color: C.ink, letterSpacing: -3, ...en(0.25)}}>
           {spec.hook.big}</div>
-        <div style={{position: 'absolute', top: 800, left: 80, right: 80, textAlign: 'center', fontFamily: 'LCorm', fontSize: 78, lineHeight: 1.1, color: C.ink2, ...en(0.7)}}>{spec.hook.sub}</div>
-        <div style={{position: 'absolute', top: 1010, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, alignItems: 'baseline', ...en(1.2)}}>
+        <div data-qa="text:l204" style={{position: 'absolute', top: 800, left: 80, right: 80, textAlign: 'center', fontFamily: 'LCorm', fontSize: 78, lineHeight: 1.1, color: C.ink2, ...en(0.7)}}>{spec.hook.sub}</div>
+        <div data-qa="text:l205" style={{position: 'absolute', top: 1010, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, alignItems: 'baseline', ...en(1.2)}}>
           {I.map((it, i) => <div key={i} dir="rtl" lang="ar" style={{fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri', fontSize: 50, color: i % 2 ? C.ink : C.acc,
             opacity: 0.35 + 0.65 * clamp(Math.sin(t * 2.2 - i * 0.5) * 0.5 + 0.5)}}>{it.ar_intro || it.ar}</div>).slice(0, Math.ceil(N / 2))}
         </div>
-        <div style={{position: 'absolute', top: 1095, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, alignItems: 'baseline', ...en(1.3)}}>
+        <div data-qa="text:l209" style={{position: 'absolute', top: 1095, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22, alignItems: 'baseline', ...en(1.3)}}>
           {I.map((it, i) => <div key={i} dir="rtl" lang="ar" style={{fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri', fontSize: 50, color: i % 2 ? C.ink : C.acc,
             opacity: 0.35 + 0.65 * clamp(Math.sin(t * 2.2 - i * 0.5) * 0.5 + 0.5)}}>{it.ar_intro || it.ar}</div>).slice(Math.ceil(N / 2))}
         </div>
-        <div style={{position: 'absolute', top: 1235, left: 0, right: 0, textAlign: 'center', fontFamily: 'LHand', fontSize: 54, color: C.teal, transform: `rotate(-2deg) translateY(${(1 - (t < INTRO ? k(t, 1.8, 0.35) : 1)) * 28}px)`, opacity: t < INTRO ? k(t, 1.8, 0.35) : 1}}>{spec.hook.save}</div>
+        <div data-qa="text:l213" style={{position: 'absolute', top: 1235, left: 0, right: 0, textAlign: 'center', fontFamily: 'LHand', fontSize: 54, color: C.teal, transform: `rotate(-2deg) translateY(${(1 - (t < INTRO ? k(t, 1.8, 0.35) : 1)) * 28}px)`, opacity: t < INTRO ? k(t, 1.8, 0.35) : 1}}>{spec.hook.save}</div>
       </div>}
 
       {/* ---------- one card per item ---------- */}
@@ -218,19 +218,19 @@ export const List: React.FC<{spec: any}> = ({spec}) => {
         const it = I[qi];
         const inP = k(lt, 0, 0.32), outP = k(lt, ITEM - 0.25, 0.25);
         const o = inP * (1 - outP); const slide = (1 - inP) * 120 - outP * 120;
-        return <div style={{position: 'absolute', inset: 0, opacity: o, transform: `translateX(${slide}px) rotate(${(1 - inP) * 1.5 - outP * 1.5}deg)`}}>
+        return <div data-qa="text:l221" style={{position: 'absolute', inset: 0, opacity: o, transform: `translateX(${slide}px) rotate(${(1 - inP) * 1.5 - outP * 1.5}deg)`}}>
           <Badge n={qi + 1} of={N} p={k(lt, 0.1, 0.45, ob)} y={236} />
-          <Sketch name={it.symbol} p={k(lt, 0.25, 2.0, (x) => clamp(x))} t={t} y={398} s={1.06} />
-          <div dir="rtl" lang="ar" style={{position: 'absolute', top: it.ar_font === 'quran' ? 852 : 880, left: 40, right: 40, textAlign: 'center', fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri',
+          <Sketch name={it.symbol} p={k(lt, 0.25, 2.0, (x) => clamp(x))} t={t} y={398} s={1.0} />   {/* 15 Dec: 1.06 let the sketch's base touch the Arabic word (QA TEXT-ON-FIGURE, l07) */}
+          <div data-qa="text:l224" dir="rtl" lang="ar" style={{position: 'absolute', top: it.ar_font === 'quran' ? 860 : 888, left: 40, right: 40, textAlign: 'center', fontFamily: it.ar_font === 'quran' ? 'LQuran' : 'LAmiri',
             fontSize: it.ar_font === 'quran' ? Math.max(64, Math.min(104, 2300 / it.ar.length)) : 128, lineHeight: it.ar_font === 'quran' ? 1.75 : 1.45, color: C.ink,
             opacity: k(lt, 0.6, 0.4), transform: `scale(${0.85 + 0.15 * k(lt, 0.6, 0.5, ob)})`}}>{it.ar}</div>
-          <div style={{position: 'absolute', top: 1085, left: 0, right: 0, textAlign: 'center', opacity: k(lt, 1.0, 0.4), transform: `translateY(${(1 - k(lt, 1.0, 0.4)) * 14}px)`}}>
+          <div data-qa="text:l227" style={{position: 'absolute', top: 1085, left: 0, right: 0, textAlign: 'center', opacity: k(lt, 1.0, 0.4), transform: `translateY(${(1 - k(lt, 1.0, 0.4)) * 14}px)`}}>
             <span style={{fontFamily: 'LPop7', fontSize: 50, letterSpacing: 4, color: C.acc}}>{it.key}</span>
             <span style={{fontFamily: 'LPop5', fontSize: 42, color: C.ink2}}>{'  ·  ' + it.gloss}</span>
           </div>
           <Words text={'“' + it.line + '”'} t={lt} a={1.6} per={Math.min(0.11, 1.6 / it.line.split(' ').length)}
-            style={{position: 'absolute', top: 1172, left: 100, right: 100, textAlign: 'center', fontFamily: 'LCorm', fontSize: 50, lineHeight: 1.22, color: C.ink}} />
-          <div style={{position: 'absolute', top: 1365, left: 0, right: 0, textAlign: 'center', opacity: k(lt, 3.2, 0.5)}}>
+            style={{position: 'absolute', top: 1172, left: 140, right: 140, textAlign: 'center', fontFamily: 'LCorm', fontSize: 50, lineHeight: 1.22, color: C.ink}} />
+          <div data-qa="text:l233" style={{position: 'absolute', top: 1365, left: 0, right: 0, textAlign: 'center', opacity: k(lt, 3.2, 0.5)}}>
             <div dir="rtl" lang="ar" style={{fontFamily: 'LQuran', fontSize: 40, lineHeight: 1.9, color: C.teal}}>{it.verse_ar}</div>
             <div style={{fontFamily: 'LPop5', fontSize: 24, letterSpacing: 2, color: C.mute, marginTop: 4}}>{it.ref.toUpperCase()}  ·  {it.page.toUpperCase()}</div>
           </div>
@@ -240,17 +240,17 @@ export const List: React.FC<{spec: any}> = ({spec}) => {
       {/* ---------- end card ---------- */}
       {outroT >= 0 && (() => {
         const p = (d: number) => k(outroT, d - 0.1, 0.45, ob); const o = 1 - loopIn;
-        return <div style={{position: 'absolute', inset: 0, opacity: o}}>
-          <div style={{position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 104, color: C.ink, letterSpacing: -2,
+        return <div data-qa="text:l243" style={{position: 'absolute', inset: 0, opacity: o}}>
+          <div data-qa="text:l244" style={{position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 104, color: C.ink, letterSpacing: -2,
             opacity: p(0.1), transform: `scale(${0.85 + 0.15 * p(0.1)})`}}>{spec.end.done}</div>
-          <div style={{position: 'absolute', top: 455, left: 60, right: 60, textAlign: 'center', fontFamily: 'LCorm', fontSize: 60, lineHeight: 1.15, color: C.ink2, opacity: p(0.6)}}>{spec.end.ask}</div>
-          <div style={{position: 'absolute', top: 640, left: 110, right: 110, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18}}>
+          <div data-qa="text:l246" style={{position: 'absolute', top: 455, left: 60, right: 60, textAlign: 'center', fontFamily: 'LCorm', fontSize: 60, lineHeight: 1.15, color: C.ink2, opacity: p(0.6)}}>{spec.end.ask}</div>
+          <div data-qa="text:l247" style={{position: 'absolute', top: 640, left: 110, right: 110, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18}}>
             {I.map((it, i) => <div key={i} style={{padding: '14px 26px', borderRadius: 40, border: `3px solid ${C.ink}`, background: C.chip, fontFamily: 'LPop7', fontSize: 38, letterSpacing: 2,
               color: C.ink, opacity: p(1.0 + i * 0.12), transform: `translateY(${(1 - p(1.0 + i * 0.12)) * 20}px) rotate(${((i * 37) % 7) - 3}deg)`}}>{it.key}</div>)}
           </div>
-          <div style={{position: 'absolute', top: 1040, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 84, color: '#fffaf2', opacity: p(2.4)}}>
+          <div data-qa="text:l251" style={{position: 'absolute', top: 1040, left: 0, right: 0, textAlign: 'center', fontFamily: 'LPop7', fontSize: 74, color: '#fffaf2', opacity: p(2.4)}}>
             <span style={{background: C.acc, padding: '10px 40px', borderRadius: 24, display: 'inline-block', transform: `scale(${0.8 + 0.2 * p(2.4)}) rotate(-1.5deg)`}}>{spec.end.cta}</span></div>
-          <div style={{position: 'absolute', top: 1215, left: 0, right: 0, textAlign: 'center', fontFamily: 'LHand', fontSize: 56, color: C.teal, opacity: p(3.2)}}>{spec.end.follow}</div>
+          <div data-qa="text:l253" style={{position: 'absolute', top: 1215, left: 0, right: 0, textAlign: 'center', fontFamily: 'LHand', fontSize: 56, color: C.teal, opacity: p(3.2)}}>{spec.end.follow}</div>
         </div>;
       })()}
     </AbsoluteFill>

@@ -98,3 +98,6 @@ fawazahmed0/quran-api edition `eng-ummmuhammad` on raw.githubusercontent.com), a
 
 ## Results
 Compare saves, shares and comments per 1,000 views with Track A, Track B and the quiz in the Monday/Thursday audit.
+
+## Quality gate (15 Dec 2026, Ahmed: "how do we ensure the quality of output?")
+No reel is published until it passes `QA.md`: poses only from the checked library (prayer sitting = `P.jalsa`, never `P.sit`; no outBack overshoot on big pose changes), `cd remotion && node qa_layout.mjs <comp> 0.5` prints PASS, full-size stills of every pose change are looked at, and the sound checks pass. If the check fails and cannot be fixed in the run, do not post: report it instead.
