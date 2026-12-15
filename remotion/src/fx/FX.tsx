@@ -167,9 +167,9 @@ export const FX2: React.FC = () => {
   const verseO = win(t, L[2].s - 0.4, L[3].s - 0.15, 0.4, 0.3);
   const iO = win(t, L[3].s - 0.2, L[5].s - 0.3, 0.3, 0.3);
   const bow = k(t, L[4].s - 0.1, 0.9, inOut);
-  const walker = stroll(t, L[5].s - 0.2, L[5].e + 0.6, 120, 470, P.stand, 1.0);
-  const pick = k(t, L[5].e + 0.6, 0.4);
-  const wp: Pose = pick > 0 ? lerpPose(walker.pose, P.carry, pick * 0.4) : walker.pose;
+  const walker = stroll(t, L[5].s - 0.2, L[5].e + 0.4, 100, 400, P.stand, 1.0);
+  const pick = k(t, L[5].e + 0.4, 0.6);
+  const wp: Pose = pick > 0 ? lerpPose(walker.pose, P.dua, inOut(pick)) : walker.pose;
   const panX = mix(0, -60, clamp(t / TOT));
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${lerpColor(NAVY, '#24345c', dawn)} 0%, ${lerpColor('#13224a', '#b77a45', dawn * 0.8)} 100%)`}}>
@@ -310,11 +310,11 @@ export const FX4: React.FC = () => {
       {grid > 0 && CD.map((cc, i) => {const gx = 200 + (i % 3) * 340, gy = 700 + Math.floor(i / 3) * 360; const p = k(t, L[1].s - 0.3 + i * 0.07, 0.35);
         return <div key={i} data-qa={`over:grid${i}`} dir="rtl" lang="ar" style={{position: 'absolute', left: gx - 150, width: 300, top: gy + 6, textAlign: 'center', fontFamily: FXF.amiri, fontSize: i === 8 ? 26 : 32, color: BROWN, opacity: p}}>{cc.ph}</div>;})}
       {/* the card: number, phrase, transliteration, the book's line */}
-      {c && cardO > 0 && <div data-qa="text:card" style={{position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', opacity: cardO}}>
-        <div style={{fontFamily: FXF.cin, fontSize: 40, letterSpacing: 6, color: BROWN}}>{ci + 1} <span style={{opacity: 0.5}}>/ 9</span></div>
-        <div dir="rtl" lang="ar" style={{fontFamily: FXF.amiri, fontSize: 112, lineHeight: 1.5, color: INK4, transform: `scale(${0.92 + 0.08 * outBack(k(t, c.a0 - 0.2, 0.4))})`}}>{c.ph}</div>
-        <div style={{fontFamily: FT.enB, fontSize: 38, color: BROWN, marginTop: -8}}>{c.tr}</div>
-        <div style={{marginTop: 26, minHeight: 130}}><Typed t={t} l={{s: c.en0, e: Math.min(c.en1, c.en0 + 3.4), en: c.en, ar: '', kind: 'line'}} size={48} font={FXF.spec} ink={INK4} lh={1.22} /></div>
+      {c && cardO > 0 && <div style={{position: 'absolute', left: 60, right: 60, top: 300, textAlign: 'center', opacity: cardO}}>
+        <div data-qa="text:num" style={{fontFamily: FXF.cin, fontSize: 40, letterSpacing: 6, color: BROWN}}>{ci + 1} <span style={{opacity: 0.5}}>/ 9</span></div>
+        <div data-qa="text:ph" dir="rtl" lang="ar" style={{fontFamily: FXF.amiri, fontSize: 104, lineHeight: 1.6, marginTop: 34, color: INK4, transform: `scale(${0.92 + 0.08 * outBack(k(t, c.a0 - 0.2, 0.4))})`}}>{c.ph}</div>
+        <div data-qa="text:tr" style={{fontFamily: FT.enB, fontSize: 38, color: BROWN, marginTop: 30}}>{c.tr}</div>
+        <div data-qa="text:mean" style={{marginTop: 26, minHeight: 130}}><Typed t={t} l={{s: c.en0, e: Math.min(c.en1, c.en0 + 3.4), en: c.en, ar: '', kind: 'line'}} size={48} font={FXF.spec} ink={INK4} lh={1.22} /></div>
         <div dir="rtl" lang="ar" style={{fontFamily: FT.arB, fontSize: 38, color: '#6b5640', opacity: k(t, c.en0 + 0.9, 0.4)}}>{c.ar}</div>
         <div style={{fontFamily: FT.enM, fontSize: 24, letterSpacing: 3, color: '#8a7358', marginTop: 12, opacity: k(t, c.en0 + 1.2, 0.4)}}>MY PRAYER · {c.page.toUpperCase()}</div>
       </div>}
@@ -417,9 +417,9 @@ export const FX6: React.FC = () => {
           </g>
           {/* footprints of years of searching */}
           {Array.from({length: 22}).map((_, i) => {const x = -560 + i * 64; return x < fa.x - 40 ? <ellipse key={i} cx={x} cy={1452 + (i % 2) * 14} rx={12} ry={5} fill={AMB} opacity={0.5} /> : null;})}
-          <g data-qa="fig:father"><Figure x={fa.x} y={1440} pose={fatherPose} s={1.05} c="#0d0812" /></g>
+          <g data-qa="fig:father" style={{filter: 'drop-shadow(0 0 5px rgba(240,162,74,0.95))'}}><Figure x={fa.x} y={1440} pose={fatherPose} s={1.05} c="#0d0812" /></g>
           {coins > 0 && <g opacity={coins}><Sack x={fa.x + 90} y={1440} s={0.9} glow={0.6} ink="#0d0812" /></g>}
-          {boyIn > 0 && <g data-qa="fig:boy" opacity={boyIn}><Figure x={boy.x} y={1440} pose={boy.pose} s={0.72} c="#0d0812" flip={boy.flip} /></g>}
+          {boyIn > 0 && <g data-qa="fig:boy" opacity={boyIn} style={{filter: 'drop-shadow(0 0 6px rgba(255,214,150,1))'}}><Figure x={boy.x} y={1440} pose={boy.pose} s={0.72} c="#0d0812" flip={boy.flip} /></g>}
           {heart > 0.01 && <Heart x={chestAt(boy.x, boy.pose, 0.72, 1440)[0]} y={chestAt(boy.x, boy.pose, 0.72, 1440)[1]} r={14} o={heart} glow={1} c={AMB} />}
         </g>
       </svg>
