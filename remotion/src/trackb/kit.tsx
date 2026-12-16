@@ -219,7 +219,7 @@ export const Bubble: React.FC<{x: number; y: number; r: number; o?: number; from
   </g>
 );
 // tiny pictograms for bubbles (drawn, ink)
-export const Glyph: React.FC<{kind: 'clock' | 'phone' | 'bill' | 'chat' | 'check'; s?: number; c?: string}> = ({kind, s = 1, c = C.ink}) => {
+export const Glyph: React.FC<{kind: 'clock' | 'phone' | 'bill' | 'chat' | 'check' | 'question' | 'eye' | 'photo'; s?: number; c?: string}> = ({kind, s = 1, c = C.ink}) => {
   const st = {stroke: c, strokeWidth: 7, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   return (
     <g transform={`scale(${s})`}>
@@ -227,6 +227,10 @@ export const Glyph: React.FC<{kind: 'clock' | 'phone' | 'bill' | 'chat' | 'check
       {kind === 'phone' && <><rect x={-18} y={-32} width={36} height={64} rx={7} {...st} /><circle cy={22} r={3} fill={c} /></>}
       {kind === 'bill' && <><path d="M-22 -30 L22 -30 L22 30 L-22 30 Z" {...st} /><path d="M-12 -14 L12 -14 M-12 0 L12 0 M-12 14 L4 14" {...st} /></>}
       {kind === 'check' && <path d="M-26 2 L-8 22 L28 -22" {...st} strokeWidth={11} stroke={C.acc} />}
+      {/* B21 (16 Dec 2026): a drawn question mark, an eye (someone watching), a framed picture (a memory) */}
+      {kind === 'question' && <><path d="M-16 -16 Q -16 -34 0 -34 Q 18 -34 18 -17 Q 18 -5 4 2 Q 0 5 0 12" {...st} strokeWidth={9} stroke={C.acc} /><circle cy={27} r={6} fill={C.acc} /></>}
+      {kind === 'eye' && <><path d="M-32 0 Q 0 -30 32 0 Q 0 30 -32 0 Z" {...st} /><circle r={10} fill={c} /></>}
+      {kind === 'photo' && <><rect x={-28} y={-24} width={56} height={48} rx={5} {...st} /><path d="M-22 16 L-6 -2 L6 10 L14 2 L22 16" {...st} strokeWidth={5} /><circle cx={12} cy={-10} r={5} fill={c} /></>}
       {kind === 'chat' && <><path d="M-30 -20 Q -30 -30 -20 -30 L 20 -30 Q 30 -30 30 -20 L 30 8 Q 30 18 20 18 L -6 18 L -20 30 L -18 18 L -20 18 Q -30 18 -30 8 Z" {...st} /></>}
     </g>
   );
@@ -1063,3 +1067,29 @@ export const Armchair: React.FC<{x: number; s?: number; o?: number; rot?: number
     <path d="M-50 -232 Q 0 -212 50 -232" stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.5} />
   </g>
 );
+
+
+// =====================================================================================
+// B21 props (16 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// the thread of intention: a golden cord from (x0, y0) (his chest or hand) to (x1, y1) (the light above), world space.
+// sag 0 = taut, 1 = slack and drifting (it hangs in a loose curve); p 0→1 draws it in from x0; glow 0→1 lights it.
+export const Thread: React.FC<{x0: number; y0: number; x1: number; y1: number; p?: number; sag?: number; glow?: number; o?: number; t?: number; c?: string; sw?: number}> = ({x0, y0, x1, y1, p = 1, sag = 0, glow = 0, o = 1, t = 0, c = '#e6a93b', sw = 9}) => {
+  if (o <= 0.001 || p <= 0.001) return null;
+  const n = 40; const pts: string[] = [];
+  const len = Math.hypot(x1 - x0, y1 - y0); const nx = -(y1 - y0) / (len || 1), ny = (x1 - x0) / (len || 1);
+  for (let i = 0; i <= Math.round(n * clamp(p)); i++) {
+    const u = i / n; const bow = Math.sin(Math.PI * u);
+    const drop = sag * len * 0.32 * bow;                                       // hangs down when slack
+    const wave = (0.15 + sag) * 26 * Math.sin(u * 9 + t * 3.2) * bow;        // a gentle sway (more when slack)
+    pts.push(`${(x0 + (x1 - x0) * u + nx * wave).toFixed(1)} ${(y0 + (y1 - y0) * u + drop + ny * wave).toFixed(1)}`);
+  }
+  const d = `M${pts.join(' L')}`;
+  return (
+    <g opacity={o} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      {glow > 0 && <path d={d} stroke={C.sun} strokeWidth={sw * 4} opacity={0.35 * glow} />}
+      <path d={d} stroke={C.ink} strokeWidth={sw + 6} opacity={0.55} />
+      <path d={d} stroke={c} strokeWidth={sw} />
+    </g>
+  );
+};

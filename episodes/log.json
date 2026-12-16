@@ -2023,6 +2023,42 @@
    ],
    "check": "frame 0 no text, figure walking from frame 0 (legs apart by frame 9), no series label, big phrase enters with the voice at 4.9 s (two rows, as the adhan says it twice); whisper-ar: الله أكبر الله أكبر and الله أكبر, no re-take; no verse, no music mask needed; music ~9 dB under the voice in pauses; mix −14.0 LUFS, TP −1.0 dB; parakeet transcribes every English line of the mix (checked in line slices; full-file pass mishears 'your fear' once from context).",
    "version": "v1 (kit v2; no new kit props: Door, Desk, Sack, Armchair, Cloud, Rain, Briefcase, Phone, Mosque, PraiseWaves, Mat, Heart, Bubble, Glyph, Cross, House, Tree reused; loop: the final walk is two full strides and ends exactly at the frame-0 position at the frame-0 speed)"
+  },
+  {
+   "track": "B",
+   "id": "b21",
+   "n": 21,
+   "word": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ (Niyyah, transliteration only)",
+   "slug": "niyyah",
+   "date": "2026-12-16",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.2 'Answering the Call - Intention and Response', p.22–23",
+   "verses": [
+    "1:5"
+   ],
+   "duration_s": 53.8,
+   "hook": "Before prayer, the heart asks one question: who am I standing for?",
+   "hook_type": "subject-first: the moment before prayer (the book's question of sincerity)",
+   "hook_score": 47.2,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "In Chapter 2 of My Prayer, the mind wanders to a memory, a worry, or someone watching. Which pulls at yours most in prayer? One word below.",
+   "last_line": "Intention isn't only a moment at the start. It's a thread you take hold of again.",
+   "qa": "pass",
+   "zernio_post_id": "6b222a42216bb0f5e6a3264f",
+   "zernio_post_id_tt_yt": "6b222a4f216bb0f5e6a326a6",
+   "dm_automation_ids": [
+    "6b222a5ff6865416ae772426",
+    "6b222a60e1794acf7252e76b"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/for-whom-am-i-standing/",
+   "scheduled_for": "2026-12-16T23:15+08:00",
+   "files": [
+    "2026-12-16_my-prayer_phrase-21-niyyah_9x16_v1.mp4",
+    "2026-12-16_my-prayer_phrase-21-niyyah_9x16_v1_cover.jpg"
+   ],
+   "check": "qa_layout b21 0.5: PASS (no warnings); frame 0 no text, figure walking from frame 0; 'Niyyah' enters with the voice at 5.1 s; verse 1:5 from verse.py (key 1:5-full) in two rows at 35.9 s; VERSE window 35.85–42.89 s (lines 9–10): music −240 dB, whooshes only; whisper-ar: إياك نعبد وإياك نستعين; the voice says 'niyyat' (no re-take); mix −14.0 LUFS, TP −1.0 dB; parakeet transcribes every English line of the mix; full-size stills at +0.2/0.4/0.6/0.8 s of 14 pose changes looked at (takbir in/out fixed to travel in front: left forearm written as 188°).",
+   "version": "v1 (kit v2; new kit props: Thread, Glyph question/eye/photo)"
   }
  ]
 }
