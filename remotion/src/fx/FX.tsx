@@ -436,4 +436,119 @@ export const FX6: React.FC = () => {
   );
 };
 
-export const FX_TOTALS = {fx1: S.fx1.total, fx2: S.fx2.total, fx3: S.fx3.total, fx4: S.fx4.total, fx5: S.fx5.total, fx6: S.fx6.total};
+// =====================================================================================
+// fx7 · NUMBERS (16 Dec 2026; pattern of a 1M-like reel: counted word pairs + the verse that pairs them; our own look)
+// Counts checked in two Hafs texts (scripts/fx/fx_spec.py). Ink-navy ledger, copper for this world, gold for the Hereafter,
+// a balance that tips with 87:16–17 and the copper side turning to sand on "only one of them lasts".
+// =====================================================================================
+const N7_NAVY = '#0b1020', N7_CREAM = '#f3ead8', N7_GOLD = '#f0d28a', N7_COPPER = '#c08a5a', N7_DIM = '#8b8578';
+const Count: React.FC<{t: number; c: number[]; x: number; y: number; size: number; color: string; o?: number; tag: string}> = ({t, c, x, y, size, color, o = 1, tag}) => {
+  if (t < c[0] - 0.12 || o <= 0.001) return null;
+  const p = clamp((t - c[0]) / (c[1] - c[0])); const n = Math.round(c[2] * (1 - Math.pow(1 - p, 2.2)));
+  const pop = p >= 1 ? 1 + 0.12 * Math.exp(-(t - c[1]) * 7) : 1;
+  return <div data-qa={`text:${tag}`} style={{position: 'absolute', left: x - 260, width: 520, top: y, textAlign: 'center', fontFamily: FXF.spec, fontSize: size, lineHeight: 1, color, opacity: o * k(t, c[0] - 0.12, 0.15),
+    transform: `scale(${pop})`, textShadow: `0 0 ${30 * (pop - 1) * 8 + 18}px ${color}55`, fontVariantNumeric: 'tabular-nums'}}>{n}</div>;
+};
+const Word: React.FC<{t: number; at: number; w: string; x: number; y: number; size: number; color: string; o?: number; tag: string}> = ({t, at, w, x, y, size, color, o = 1, tag}) => {
+  if (t < at - 0.05 || o <= 0.001) return null; const p = k(t, at, 0.45);
+  return <div data-qa={`text:${tag}`} dir="rtl" lang="ar" style={{position: 'absolute', left: x - 300, width: 600, top: y, textAlign: 'center', fontFamily: FT.quran, fontSize: size, lineHeight: 1.6, color,
+    opacity: o * p, transform: `translateY(${(1 - p) * 30}px)`, filter: `blur(${(1 - p) * 6}px)`}}>{w}</div>;
+};
+export const FX7: React.FC = () => {
+  const t = useT(); const R = S.fx7; const L: Ln[] = R.lines; const TOT = R.total; const Wd = R.words; const Cn = R.counts;
+  const sA = 1 - k(t, L[1].s, 0.5, inOut);                                  // scene A: one big column → two columns
+  const pairDW = win(t, 0, L[2].s - 0.05, 0.01, 0.35);                      // dunya/akhira pair
+  const pairAI = win(t, L[2].s - 0.1, L[6].s - 0.1, 0.3, 0.4);              // Adam/Jesus pair
+  const dimAI = 1 - 0.7 * k(t, L[4].s, 0.5);                                // dims as the verse arrives
+  const v1 = win(t, L[5].s - 0.4, L[5].e + 0.45, 0.4, 0.35);
+  const scl = k(t, L[6].s - 0.1, 0.6, inOut);                               // balance from "So is this world equal…"
+  const v2 = win(t, L[8].s - 0.4, L[8].e + 0.4, 0.4, 0.35);
+  const lab = 1 - win(t, L[8].s - 0.8, L[8].e + 0.45, 0.3, 0.35);                // pan labels clear before the card arrives
+  const tip = 9 * k(t, L[8].s + 1.2, 2.6, inOut);                           // the Hereafter's pan goes down (weight)
+  const sway = (1 - k(t, L[8].s, 0.5)) * 1.2 * Math.sin(t * 1.7);
+  const ang = (tip + sway) * Math.PI / 180;
+  const sand = k(t, L[10].s + 0.8, 2.2);                                    // "Only one of them lasts": the copper side turns to sand
+  const book = win(t, L[9].s - 0.2, L[9].e + 0.3, 0.4, 0.4);
+  const gold = k(t, L[10].s, 1.0);
+  const lo = loopIn(t, TOT);
+  // single column (scene A) → left column (scene B)
+  const cxL = mix(290, 540, sA), wsz = mix(104, 150, sA), nsz = mix(150, 230, sA);
+  const PV = {x: 540, y: 430}, arm = 330, str = 250;
+  const end = (s: number) => ({x: PV.x + s * arm * Math.cos(ang), y: PV.y + s * arm * Math.sin(ang)});
+  const eL = end(-1), eR = end(1);
+  const ticks = Math.round(115 * clamp((t - Cn.dunya[0]) / (Cn.dunya[1] - Cn.dunya[0])));
+  const bg = lerpColor(N7_NAVY, '#1a1408', gold * 0.6);
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(110% 70% at 50% 34%, ${lerpColor(bg, '#22304a', 0.45)} 0%, ${bg} 72%)`}}>
+      {/* ledger rules + a light sweeping across them from frame 0 */}
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+        <defs>{glowF('g7', 10)}<linearGradient id="sw7" x1="0" x2="1"><stop offset="0" stopColor={N7_GOLD} stopOpacity="0" /><stop offset="0.5" stopColor={N7_GOLD} stopOpacity="0.55" /><stop offset="1" stopColor={N7_GOLD} stopOpacity="0" /></linearGradient></defs>
+        {Array.from({length: 26}).map((_, i) => <line key={i} x1={60} x2={W - 60} y1={160 + i * 56} y2={160 + i * 56} stroke="#ffffff" strokeOpacity={0.045} strokeWidth={2} />)}
+        <rect x={-300 + ((t * 520) % (W + 600))} y={0} width={300} height={H} fill="url(#sw7)" opacity={0.10 * (1 - k(t, 2.0, 1.0))} />
+        <circle cx={120 + 840 * clamp(t / 2.1)} cy={720} r={7} fill={N7_GOLD} filter="url(#g7)" opacity={1 - k(t, 1.9, 0.3)} />
+        {/* tally: one mark per mention of al-dunya (scene A) */}
+        <g opacity={sA * pairDW}>
+          {Array.from({length: ticks}).map((_, i) => {const g5 = Math.floor(i / 5), r = Math.floor(g5 / 5), cI = g5 % 5, j = i % 5;
+            const x0 = 150 + cI * 160, y0 = 830 + r * 54; return j < 4 ? <line key={i} x1={x0 + j * 22} x2={x0 + j * 22} y1={y0} y2={y0 + 44} stroke={N7_COPPER} strokeWidth={5} strokeLinecap="round" />
+              : <line key={i} x1={x0 - 10} x2={x0 + 76} y1={y0 + 40} y2={y0 + 4} stroke={N7_GOLD} strokeWidth={5} strokeLinecap="round" />;})}
+        </g>
+      </svg>
+
+      {/* pair 1: this world / the Hereafter */}
+      <Word t={t} at={L[0].s + 1.25} w={Wd.dunya} x={cxL} y={mix(330, 300, sA)} size={wsz} color={N7_COPPER} o={pairDW} tag="w1" />
+      <Count t={t} c={Cn.dunya} x={cxL} y={mix(560, 560, sA)} size={nsz} color={N7_CREAM} o={pairDW} tag="n1" />
+      <Word t={t} at={L[1].s + 0.2} w={Wd.akhira} x={790} y={330} size={104} color={N7_GOLD} o={pairDW} tag="w2" />
+      <Count t={t} c={Cn.akhira} x={790} y={560} size={150} color={N7_CREAM} o={pairDW} tag="n2" />
+      {t > Cn.akhira[1] && <div data-qa="text:eq1" style={{position: 'absolute', left: 490, width: 100, top: 560, textAlign: 'center', fontFamily: FXF.spec, fontSize: 130, lineHeight: 1, color: N7_GOLD, opacity: pairDW * k(t, Cn.akhira[1] + 0.05, 0.3)}}>=</div>}
+
+      {/* pair 2: Adam / Jesus (names as text only) */}
+      <div style={{position: 'absolute', inset: 0, opacity: pairAI * dimAI, transform: `translateY(${-140 * k(t, L[4].s, 0.6, inOut)}px)`}}>
+        <Word t={t} at={L[2].s + 0.05} w={Wd.adam} x={290} y={330} size={104} color={N7_CREAM} tag="w3" />
+        <Count t={t} c={Cn.adam} x={290} y={560} size={150} color={N7_CREAM} tag="n3" />
+        <Word t={t} at={L[3].s + 0.2} w={Wd.isa} x={790} y={330} size={104} color={N7_CREAM} tag="w4" />
+        <Count t={t} c={Cn.isa} x={790} y={560} size={150} color={N7_CREAM} tag="n4" />
+        {t > Cn.isa[1] && <div data-qa="text:eq2" style={{position: 'absolute', left: 490, width: 100, top: 560, textAlign: 'center', fontFamily: FXF.spec, fontSize: 130, lineHeight: 1, color: N7_GOLD, opacity: k(t, Cn.isa[1] + 0.05, 0.3)}}>=</div>}
+      </div>
+
+      {/* the balance */}
+      {scl > 0.001 && <>
+        <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: scl * (1 - 0.55 * v2)}}>
+          <g>
+            <line data-qa="fig:stand" x1={PV.x} x2={PV.x} y1={PV.y} y2={1060} stroke={N7_GOLD} strokeWidth={10} strokeLinecap="round" />
+            <path data-qa="fig:base" d={`M ${PV.x - 120} 1080 Q ${PV.x} 1040 ${PV.x + 120} 1080 Z`} fill={N7_GOLD} />
+            <line data-qa="fig:beam" x1={eL.x} y1={eL.y} x2={eR.x} y2={eR.y} stroke={N7_GOLD} strokeWidth={12} strokeLinecap="round" />
+            <circle cx={PV.x} cy={PV.y} r={18} fill={N7_GOLD} filter="url(#g7)" />
+          </g>
+          {[eL, eR].map((e, i) => <g key={i}>
+            <line x1={e.x} y1={e.y} x2={e.x - 130} y2={e.y + str} stroke={N7_GOLD} strokeOpacity={0.7} strokeWidth={3} />
+            <line x1={e.x} y1={e.y} x2={e.x + 130} y2={e.y + str} stroke={N7_GOLD} strokeOpacity={0.7} strokeWidth={3} />
+            <path data-qa={`fig:pan${i}`} d={`M ${e.x - 150} ${e.y + str} Q ${e.x} ${e.y + str + 70} ${e.x + 150} ${e.y + str} Z`} fill={i ? N7_GOLD : N7_COPPER} opacity={i ? 1 : 1 - 0.75 * sand} />
+          </g>)}
+          {/* sand falling from the copper pan */}
+          {sand > 0 && Array.from({length: 140}).map((_, i) => {const st = L[10].s + 0.8 + rnd(i) * 2.0, dt = t - st; if (dt < 0) return null;
+            const x = eL.x - 120 + rnd(i + 5) * 240, y = eL.y + str + 230 + 900 * dt * dt * 0.5 + 60 * dt; if (y > 1560) return null;
+            return <circle key={i} cx={x + 18 * Math.sin(i + dt * 3)} cy={y} r={2 + rnd(i + 9) * 3} fill={N7_COPPER} opacity={0.85 * (1 - clamp(dt / 1.6))} />;})}
+        </svg>
+        <Word t={t} at={L[6].s} w={Wd.dunya} x={eL.x} y={eL.y + str + 30} size={68} color={N7_COPPER} o={scl * lab * (1 - sand)} tag="w5" />
+        <Count t={t} c={[L[6].s, L[6].s + 0.01, 115]} x={eL.x} y={eL.y + str + 150} size={56} color={N7_CREAM} o={scl * lab * (1 - sand)} tag="n5" />
+        <Word t={t} at={L[6].s} w={Wd.akhira} x={eR.x} y={eR.y + str + 30} size={68} color={N7_GOLD} o={scl * lab} tag="w6" />
+        <Count t={t} c={[L[6].s, L[6].s + 0.01, 115]} x={eR.x} y={eR.y + str + 150} size={56} color={N7_CREAM} o={scl * lab} tag="n6" />
+      </>}
+
+      <Verse t={t} l={L[5]} o={v1} y={560} paper={N7_CREAM} ink="#1d1a14" acc="#a8812f" refTxt="QUR'AN 3:59" w={900} arSize={66} />
+      <Verse t={t} l={L[8]} o={v2} y={300} paper={N7_CREAM} ink="#1d1a14" acc="#a8812f" refTxt="QUR'AN 87:16–17" w={900} arSize={62} />
+
+      {book > 0.001 && <div data-qa="text:book" style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: FT.enM, fontSize: 30, letterSpacing: 4, color: N7_GOLD, opacity: 0.9 * book}}>MY PRAYER · YASSER FARES · P. 39</div>}
+
+      <div style={{position: 'absolute', left: 76, right: 76, top: 0, height: H}}>
+        <Cap t={t} L={L} top={1170} size={50} ink={N7_CREAM} inkAr={N7_GOLD} kinds={['line']} arSize={42} />
+      </div>
+      <div style={{position: 'absolute', left: 80, right: 80, top: 0, height: H}}><Big t={t} l={L[10]} top={1160} ink={N7_CREAM} inkAr={N7_GOLD} size={62} /></div>
+      {t > L[10].e + 0.1 && <div data-qa="text:method" style={{position: 'absolute', left: 160, right: 160, top: 1478, textAlign: 'center', fontFamily: FT.enM, fontSize: 25, lineHeight: 1.4, letterSpacing: 1, color: N7_DIM, opacity: k(t, L[10].e + 0.1, 0.5)}}>
+        Counted in two Hafs Qur'an texts, every form of the word. Method in the first comment.</div>}
+      <AbsoluteFill style={{background: N7_NAVY, opacity: lo}} />
+    </AbsoluteFill>
+  );
+};
+
+export const FX_TOTALS = {fx1: S.fx1.total, fx2: S.fx2.total, fx3: S.fx3.total, fx4: S.fx4.total, fx5: S.fx5.total, fx6: S.fx6.total, fx7: S.fx7.total};

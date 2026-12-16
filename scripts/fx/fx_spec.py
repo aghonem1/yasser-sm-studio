@@ -122,5 +122,25 @@ R["fx6"] = dict(total=round(41.44 + o + 3.4, 2), off=o, moods=[[0, "dawn"], [24.
            L(35.67 + o, 40.88 + o, "Yasser Fares tells the story live, on Saturday, the ninth of January.", "يرويها ياسر فارس مباشرةً، يومَ السبت التاسع من يناير.", "invite")],
     silent=[], src="Ibn Hisham, al-Sirah 1/264 · Ibn Sa'd, al-Tabaqat 1/497")
 
+# 7 · numbers (pattern of @frames.of.quran, 16 Dec: counted pairs + a verse; our own look and script).
+# Counts checked 16 Dec in two Hafs texts (fawazahmed0 ara-quranuthmanihaf + quran-json): every form of the word,
+# with و ف ب ل and the vocative attached. al-dunya 115 / al-akhira 115; Adam 25 / Isa 25 (both sources agree).
+# Month (12) dropped: the two texts differ by one. "They said / Say" (332/332) dropped: 337 by this method.
+R["fx7"] = dict(total=round(33.80 + o + 3.2, 2), off=o, moods=[[0, "night"], [18.0, "night"], [31.6, "gold"]], voice=[[o, 0.0, 34.28]],
+    lines=[L(0.30 + o, 3.16 + o, "The Qur'an mentions this world 115 times.", "يذكرُ القرآنُ الدنيا ١١٥ مرّة."),
+           L(3.97 + o, 6.61 + o, "And the Hereafter? 115 times.", "والآخرة؟ ١١٥ مرّة."),
+           L(7.13 + o, 9.09 + o, "Adam is named 25 times.", "ويُذكَرُ آدمُ باسمه ٢٥ مرّة."),
+           L(9.60 + o, 11.39 + o, "And Jesus? 25 times.", "وعيسى؟ ٢٥ مرّة."),
+           L(11.81 + o, 13.81 + o, "Then one verse puts them side by side:", "ثمّ تجمعُ بينهما آيةٌ واحدة:"),
+           L(14.20 + o, 17.48 + o, "Indeed, the example of Jesus to Allah is like that of Adam.", EX["fx7_3_59a"], "verse"),
+           L(18.16 + o, 20.08 + o, "So is this world equal to the Hereafter?", "فهل تُساوي الدنيا الآخرة؟"),
+           L(20.74 + o, 21.43 + o, "Allah answers:", "يُجيبُ الله:"),
+           L(22.02 + o, 26.21 + o, "But you prefer the worldly life, while the Hereafter is better and more enduring.", EX["fx7_87_16"] + " " + EX["fx7_87_17"], "verse"),
+           L(27.23 + o, 31.33 + o, "My Prayer calls this world a passage, and the Hereafter the lasting home.", "الدنيا ممرّ، والآخرةُ الدارُ الباقية."),
+           L(31.79 + o, 33.80 + o, "Same count. Only one of them lasts.", "العددُ واحد. ولا يبقى إلا إحداهما.", "last")],
+    words=dict(dunya=EX["fx7_w_dunya"], akhira=EX["fx7_w_akhira"], adam=EX["fx7_w_adam"], isa=EX["fx7_w_isa"]),
+    counts=dict(dunya=[2.0 + o, 3.1 + o, 115], akhira=[5.38 + o, 6.5 + o, 115], adam=[8.28 + o, 9.0 + o, 25], isa=[10.58 + o, 11.3 + o, 25]),
+    silent=[[14.1 + o, 17.7 + o], [21.9 + o, 26.4 + o]], refs=["Qur'an 3:59", "Qur'an 87:16–17"], book="My Prayer p.39")
+
 json.dump(R, open(os.path.join(ROOT, "remotion/src/fx/spec.json"), "w"), ensure_ascii=False, indent=0)
 for k_, v in R.items(): print(k_, v["total"], len(v["lines"]))

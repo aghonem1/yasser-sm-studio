@@ -882,5 +882,152 @@
 ],
 "silent": [],
 "src": "Ibn Hisham, al-Sirah 1/264 · Ibn Sa'd, al-Tabaqat 1/497"
+},
+"fx7": {
+"total": 37.1,
+"off": 0.1,
+"moods": [
+[
+0,
+"night"
+],
+[
+18.0,
+"night"
+],
+[
+31.6,
+"gold"
+]
+],
+"voice": [
+[
+0.1,
+0.0,
+34.28
+]
+],
+"lines": [
+{
+"s": 0.4,
+"e": 3.2600000000000002,
+"en": "The Qur'an mentions this world 115 times.",
+"ar": "يذكرُ القرآنُ الدنيا ١١٥ مرّة.",
+"kind": "line"
+},
+{
+"s": 4.07,
+"e": 6.71,
+"en": "And the Hereafter? 115 times.",
+"ar": "والآخرة؟ ١١٥ مرّة.",
+"kind": "line"
+},
+{
+"s": 7.2299999999999995,
+"e": 9.19,
+"en": "Adam is named 25 times.",
+"ar": "ويُذكَرُ آدمُ باسمه ٢٥ مرّة.",
+"kind": "line"
+},
+{
+"s": 9.7,
+"e": 11.49,
+"en": "And Jesus? 25 times.",
+"ar": "وعيسى؟ ٢٥ مرّة.",
+"kind": "line"
+},
+{
+"s": 11.91,
+"e": 13.91,
+"en": "Then one verse puts them side by side:",
+"ar": "ثمّ تجمعُ بينهما آيةٌ واحدة:",
+"kind": "line"
+},
+{
+"s": 14.299999999999999,
+"e": 17.580000000000002,
+"en": "Indeed, the example of Jesus to Allah is like that of Adam.",
+"ar": "إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَ",
+"kind": "verse"
+},
+{
+"s": 18.26,
+"e": 20.18,
+"en": "So is this world equal to the Hereafter?",
+"ar": "فهل تُساوي الدنيا الآخرة؟",
+"kind": "line"
+},
+{
+"s": 20.84,
+"e": 21.53,
+"en": "Allah answers:",
+"ar": "يُجيبُ الله:",
+"kind": "line"
+},
+{
+"s": 22.12,
+"e": 26.310000000000002,
+"en": "But you prefer the worldly life, while the Hereafter is better and more enduring.",
+"ar": "بَلۡ تُؤۡثِرُونَ ٱلۡحَيَوٰةَ ٱلدُّنۡيَا وَٱلۡأٓخِرَةُ خَيۡرࣱ وَأَبۡقَىٰٓ",
+"kind": "verse"
+},
+{
+"s": 27.330000000000002,
+"e": 31.43,
+"en": "My Prayer calls this world a passage, and the Hereafter the lasting home.",
+"ar": "الدنيا ممرّ، والآخرةُ الدارُ الباقية.",
+"kind": "line"
+},
+{
+"s": 31.89,
+"e": 33.9,
+"en": "Same count. Only one of them lasts.",
+"ar": "العددُ واحد. ولا يبقى إلا إحداهما.",
+"kind": "last"
+}
+],
+"words": {
+"dunya": "ٱلدُّنۡيَا",
+"akhira": "ٱلۡأٓخِرَةَ",
+"adam": "ءَادَمَ",
+"isa": "عِيسَىٰ"
+},
+"counts": {
+"dunya": [
+2.1,
+3.2,
+115
+],
+"akhira": [
+5.4799999999999995,
+6.6,
+115
+],
+"adam": [
+8.379999999999999,
+9.1,
+25
+],
+"isa": [
+10.68,
+11.4,
+25
+]
+},
+"silent": [
+[
+14.2,
+17.8
+],
+[
+22.0,
+26.5
+]
+],
+"refs": [
+"Qur'an 3:59",
+"Qur'an 87:16–17"
+],
+"book": "My Prayer p.39"
 }
 }

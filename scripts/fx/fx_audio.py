@@ -11,7 +11,7 @@ g = ns; place = g["place"]
 sys.path.insert(0, os.path.join(ROOT, "scripts")); from trackb_music import ambient
 
 ID = sys.argv[1]; R = json.load(open(os.path.join(ROOT, "remotion/src/fx/spec.json")))[ID]
-SLUG = dict(fx1="ca1", fx2="musa", fx3="key", fx4="set9", fx5="desk", fx6="zayd")[ID]
+SLUG = dict(fx1="ca1", fx2="musa", fx3="key", fx4="set9", fx5="desk", fx6="zayd", fx7="nums")[ID]
 D = f"/home/claude/fx/{SLUG}"; TOT = R["total"]; N = int(TOT * SR) + SR
 v, vsr = sf.read(f"{D}/src.wav");  v = v.mean(1) if v.ndim > 1 else v
 if vsr != SR:
@@ -57,6 +57,17 @@ elif ID == "fx6":
     P(g["rattle"](0.6, 8, 0.8), L[1]["s"] + 2.0, 0.14); Q(g["whoosh2"](0.8), L[2]["s"] - 0.2, 0.08)
     P(g["boom"](1.6), L[4]["s"] - 0.05, 0.22); P(g["riser"](1.4), L[7]["s"] - 1.4, 0.12); P(g["shimmer"](2.0), L[7]["s"] + 0.2, 0.28)
     P(g["boom"](1.6), L[10]["s"] - 0.15, 0.2); P(g["chime"](1568.0, 2.0, 0.6), L[10]["s"] + 0.2, 0.1)
+elif ID == "fx7":
+    Q(g["whoosh"](0.5, up=True), 0.02, 0.10)
+    for key in ("dunya", "akhira", "adam", "isa"):
+        c0, c1, n = R["counts"][key]
+        for j in range(14): P(g["clink"](0.25), c0 + (c1 - c0) * (1 - (1 - j / 13) ** 1.6), 0.05)
+        P(g["chime"](1318.5 if key in ("dunya", "adam") else 1568.0, 1.4, 0.6), c1 + 0.02, 0.10)
+    Q(g["whoosh2"](0.7), L[1]["s"] - 0.25, 0.08); Q(g["whoosh2"](0.7), L[2]["s"] - 0.25, 0.08)
+    P(g["shimmer"](1.4), L[5]["s"] - 0.45, 0.18)
+    P(g["boom"](1.4), L[6]["s"] - 0.05, 0.18); P(g["popdown"](0.8), L[6]["s"] + 0.3, 0.14)
+    P(g["shimmer"](1.4), L[8]["s"] - 0.45, 0.18); P(g["rumble"](1.6), L[8]["e"] + 0.2, 0.14)
+    P(g["wind"](2.6), L[10]["s"] + 0.8, 0.10); P(g["chime"](1568.0, 2.0, 0.6), L[10]["s"] + 0.95, 0.12)
 music = ambient(TOT, [(m[0], m[1]) for m in R["moods"]], SR)
 music = np.concatenate([music, np.zeros(max(0, N - len(music)))])[:N]
 mask = np.ones(N)

@@ -68,7 +68,7 @@ import {B20, TOTAL as TB20} from './trackb/B20_AdhanTakbir';
 import {B21, TOTAL as TB21} from './trackb/B21_Niyyah';
 // Track B episodes: import {BNN, TOTAL as TBNN} from './trackb/BNN_<slug>';
 // Register each new episode here: import {EpNN, TOTAL as TNN} from './episodes/EpNN_<slug>';
-import {FX1, FX2, FX3, FX4, FX5, FX6, FX_TOTALS} from './fx/FX';
+import {FX1, FX2, FX3, FX4, FX5, FX6, FX7, FX_TOTALS} from './fx/FX';
 import {PoseSheet} from './qa/PoseSheet';
 export const Root: React.FC = () => (<>
   <Composition id="ep03" component={withQA(Ep03)} durationInFrames={Math.round(T03 * FPS)} fps={FPS} width={1080} height={1920} />
@@ -132,6 +132,7 @@ export const Root: React.FC = () => (<>
   <Composition id="fx4" component={withQA(FX4)} durationInFrames={Math.round(FX_TOTALS.fx4 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="fx5" component={withQA(FX5)} durationInFrames={Math.round(FX_TOTALS.fx5 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="fx6" component={withQA(FX6)} durationInFrames={Math.round(FX_TOTALS.fx6 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="fx7" component={withQA(FX7)} durationInFrames={Math.round(FX_TOTALS.fx7 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="b17" component={withQA(B17)} durationInFrames={Math.round(TB17 * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="b18" component={withQA(B18)} durationInFrames={Math.round(TB18 * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="b19" component={withQA(B19)} durationInFrames={Math.round(TB19 * FPS)} fps={FPS} width={1080} height={1920} />
