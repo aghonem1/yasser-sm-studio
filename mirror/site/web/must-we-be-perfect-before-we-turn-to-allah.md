@@ -65,7 +65,11 @@ Keep reading
 
 ## More reflections
 
-Hold Firmly · 15 Dec 2026 ·
+My Prayer · 17 Dec 2026 ·
+### Is worship only what happens in the mosque?
+
+In al-Fatihah, remembering the Master of the Day of Judgement turns the one praying from speaking about Allah to speaking to Him, and the promise that follows reaches far beyond the prayer mat.
+Read the reflection · Hold Firmly · 15 Dec 2026 ·
 ### What happens when desire guides religion?
 
 Hold Firmly’s fifth chapter says division begins not with different minds but with hearts that let personal desire become the guide.
@@ -73,10 +77,6 @@ Read the reflection · The Mirror · 14 Dec 2026 ·
 ### How should we speak about faith with those who differ?
 
 The Mirror leaves the final verdict on every person to God, and asks us to invite with wisdom and to argue in the best manner.
-Read the reflection · My Prayer · 13 Dec 2026 ·
-### What does al-hamdu lillah really mean?
-
-Praise is wider than thanks for one blessing, and in al-Fatihah it leads straight to a Lord whose authority is joined to mercy.
 Read the reflection ·
 
 Watch and follow
