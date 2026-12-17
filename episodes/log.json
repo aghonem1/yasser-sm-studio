@@ -2059,6 +2059,40 @@
    ],
    "check": "qa_layout b21 0.5: PASS (no warnings); frame 0 no text, figure walking from frame 0; 'Niyyah' enters with the voice at 5.1 s; verse 1:5 from verse.py (key 1:5-full) in two rows at 35.9 s; VERSE window 35.85–42.89 s (lines 9–10): music −240 dB, whooshes only; whisper-ar: إياك نعبد وإياك نستعين; the voice says 'niyyat' (no re-take); mix −14.0 LUFS, TP −1.0 dB; parakeet transcribes every English line of the mix; full-size stills at +0.2/0.4/0.6/0.8 s of 14 pose changes looked at (takbir in/out fixed to travel in front: left forearm written as 188°).",
    "version": "v1 (kit v2; new kit props: Thread, Glyph question/eye/photo)"
+  },
+  {
+   "track": "B",
+   "id": "b22",
+   "n": 22,
+   "word": "اللهُ أَكْبَرُ (between the rak'ahs)",
+   "slug": "takbir-next-rakah",
+   "date": "2026-12-17",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.9 'The Next Rak'ah - A Return That Is Never Mere Repetition', p.48",
+   "verses": [],
+   "duration_s": 51.3,
+   "hook": "The second rak'ah looks like a copy of the first. It isn't.",
+   "hook_type": "subject-first: the book's claim about the second rak'ah (not an empty copy)",
+   "hook_score": 37.2,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "In Chapter 9 of My Prayer, the second rak'ah meets your need for praise, mercy and guidance. Which do you need most today? One word below.",
+   "last_line": "The heart will wander. The return itself is worship.",
+   "qa": "pass",
+   "zernio_post_id": "6b237b94b4b3b61bc86f3b40",
+   "zernio_post_id_tt_yt": "6b237b9657b918d8881ed7c6",
+   "dm_automation_ids": [
+    "6b237ba5d84e65e9d5362c36",
+    "6b237ba688ffd3e3fc3505a9"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/allahu-akbar-greater-than-what/",
+   "scheduled_for": "2026-12-17T23:15+08:00",
+   "files": [
+    "2026-12-17_my-prayer_phrase-22-takbir-next-rakah_9x16_v1.mp4",
+    "2026-12-17_my-prayer_phrase-22-takbir-next-rakah_9x16_v1_cover.jpg"
+   ],
+   "check": "qa_layout b22 0.5: PASS; frame 0 no text, figure walking from frame 0 (stride visible at 0.3 s); اللهُ أَكْبَرُ from phrases.json enters with the voice at 5.0 s; no verse read (no VERSE window); music −240 dB in the three spoken-takbir windows (4.85–6.20, 31.98–33.51, 37.89–39.54 s), whooshes only; whisper-ar: الله أكبر ×3 and الفاتحة clean, رَكْعَة heard as 'راكا' inside the English line (parakeet: 'rakah'), no re-take; mix −14.0 LUFS, TP −2.0 dB; parakeet transcribes every English line of the mix; full-size stills at +0.2/0.4/0.6/0.8 s of 18 pose changes looked at (ruku → jalsa → sujud and sujud → jalsa → standing eased, no overshoot); 1 fps contact sheet looked at. Relay: HeyGen now returns heygen-resources-prod.s3.amazonaws.com URLs, which the relay allowlist refuses; the same file fetched from resource2.heygen.ai.",
+   "version": "v1 (kit v2; no new kit props)"
   }
  ]
 }

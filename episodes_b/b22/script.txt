@@ -1,0 +1,19 @@
+Track B · 22 · اللهُ أَكْبَرُ between the rak'ahs (Allahu Akbar, the next rak'ah) — sprint-v2 build (GROWTH SPRINT, research/learnings.md). 17 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt). Duration 51.3 s (120 spoken words incl. the phrase).
+Source: My Prayer, Ch.9 "The Next Rak'ah - A Return That Is Never Mere Repetition", printed p.48 (whole section). Not used: "Do not let familiarity rob you of wonder";
+  the covenant 'You alone we worship' (left out so no verse is read). Phrase Arabic: trackb/phrases.json "takbir". No verse window; music silent under the three spoken takbirs.
+  ASR (whisper-ar): الله أكبر ×3, الفاتحة clean; رَكْعَة heard as 'راكا' (parakeet 'rakah'), no re-take.
+
+0  The second rak’ah looks like a copy of the first. It isn’t.                      | الركعةُ الثانية تبدو نسخةً من الأولى. لكنها ليست كذلك.
+1  You rise with Allahu Akbar, and it all comes back.                               | تقومُ بالتكبير، فيعودُ كلُّ شيء.
+2  Standing. Al-Fatihah. Bowing. Prostration.                                       | القيام. الفاتحة. الركوع. السجود.
+3  Same words, because your need for praise, mercy and guidance hasn’t ended.       | الكلماتُ نفسُها، لأن حاجتك إلى الحمد والرحمة والهداية لم تنتهِ.
+4  Leaning on Allah isn’t used up in a single moment.                               | والاعتمادُ على الله لا ينفدُ في لحظةٍ واحدة.
+5  Repetition in worship can become a road into depth.                              | التكرارُ في العبادة قد يصيرُ طريقًا إلى العمق.
+6  You’ve changed, so the same verse knocks on another place in your heart.         | لقد تغيّرتَ، فتطرقُ الآيةُ نفسُها موضعًا آخر في قلبك.
+7  In your next prayer, if thoughts slip in, each Allahu Akbar is a way back.       | في صلاتك القادمة، إذا تسلّلت الأفكار، فكلُّ تكبيرةٍ طريقُ عودة.
+8  Don’t wait for a prayer where your focus never breaks.                           | لا تنتظر صلاةً لا ينقطعُ فيها تركيزُك.
+9  Allahu Akbar. Back to the foundation of the prayer.                              | (the phrase, large) عودةٌ إلى أساس الصلاة.
+10 LAST LINE: The heart will wander. The return itself is worship.                             | سيشرُدُ القلب. والعودةُ نفسُها عبادة.
+11 One phrase from your prayer, every day.                                          | كلَّ يوم، عبارةٌ من صلاتك.
+firstComment question: In Chapter 9 of My Prayer, the second rak'ah meets your need for praise, mercy and guidance. Which do you need most today? One word below.
