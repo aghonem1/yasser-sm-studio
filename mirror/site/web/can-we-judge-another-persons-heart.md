@@ -65,7 +65,11 @@ Keep reading
 
 ## More reflections
 
-My Prayer · 17 Dec 2026 ·
+The Mirror · 18 Dec 2026 ·
+### Where does extremism begin?
+
+The Mirror traces extremism back to one step, judging another person's heart, and asks us to let our conduct show what faith has made of us.
+Read the reflection · My Prayer · 17 Dec 2026 ·
 ### Is worship only what happens in the mosque?
 
 In al-Fatihah, remembering the Master of the Day of Judgement turns the one praying from speaking about Allah to speaking to Him, and the promise that follows reaches far beyond the prayer mat.
@@ -73,10 +77,6 @@ Read the reflection · The Evil I · 16 Dec 2026 ·
 ### Must we be perfect before we turn to Allah?
 
 The Evil I’s fifth chapter finds one of the soul’s heaviest veils in quiet self-admiration, and says the road to Allah begins not with perfection but with honesty.
-Read the reflection · Hold Firmly · 15 Dec 2026 ·
-### What happens when desire guides religion?
-
-Hold Firmly’s fifth chapter says division begins not with different minds but with hearts that let personal desire become the guide.
 Read the reflection ·
 
 Watch and follow
