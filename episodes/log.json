@@ -2093,6 +2093,40 @@
    ],
    "check": "qa_layout b22 0.5: PASS; frame 0 no text, figure walking from frame 0 (stride visible at 0.3 s); اللهُ أَكْبَرُ from phrases.json enters with the voice at 5.0 s; no verse read (no VERSE window); music −240 dB in the three spoken-takbir windows (4.85–6.20, 31.98–33.51, 37.89–39.54 s), whooshes only; whisper-ar: الله أكبر ×3 and الفاتحة clean, رَكْعَة heard as 'راكا' inside the English line (parakeet: 'rakah'), no re-take; mix −14.0 LUFS, TP −2.0 dB; parakeet transcribes every English line of the mix; full-size stills at +0.2/0.4/0.6/0.8 s of 18 pose changes looked at (ruku → jalsa → sujud and sujud → jalsa → standing eased, no overshoot); 1 fps contact sheet looked at. Relay: HeyGen now returns heygen-resources-prod.s3.amazonaws.com URLs, which the relay allowlist refuses; the same file fetched from resource2.heygen.ai.",
    "version": "v1 (kit v2; no new kit props)"
+  },
+  {
+   "track": "B",
+   "id": "b23",
+   "n": 23,
+   "word": "السَّلَامُ عَلَيْكُمْ (after the prayer: peace in the gaze, the word and the deed)",
+   "slug": "salam-after-prayer",
+   "date": "2026-12-18",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.11 'Peace in the Gaze, the Word and the Deed', p.54",
+   "verses": [],
+   "duration_s": 59.1,
+   "hook": "Humble in sujud before Allah. Then he rises, looking down on people.",
+   "hook_type": "subject-first: a small story from the book's sentence on prostration (p.54)",
+   "hook_score": 61.2,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "In Chapter 11 of My Prayer, the salam goes with you in three places: your look, your words, your hands. Which is hardest to keep? One word below.",
+   "last_line": "Humble before Allah in sujud. Never rise arrogant toward His creation.",
+   "qa": "pass",
+   "zernio_post_id": "6b24cf8812796c45d309c785",
+   "zernio_post_id_tt_yt": "6b24cf978ca2ef860786592c",
+   "dm_automation_ids": [
+    "6b24cfa5b2d6f7c9fe541d73",
+    "6b24cfa5bbefb1fb98d6fd15"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-prayer-separate-from-the-rest-of-life/",
+   "scheduled_for": "2026-12-18T23:15+08:00",
+   "files": [
+    "2026-12-18_my-prayer_phrase-23-salam-after-prayer_9x16_v1.mp4",
+    "2026-12-18_my-prayer_phrase-23-salam-after-prayer_9x16_v1_cover.jpg"
+   ],
+   "check": "qa_layout b23 0.5: PASS (after the last fixes and on the rendered build); frame 0 no text, figure going down into sujud from frame 0; the taslim from phrases.json enters with the voice at 7.6 s; no verse read; music −240 dB in both spoken-salam windows (7.59–10.36, 42.82–44.78 s), whooshes only; whisper-ar: السلام عليكم ورحمة الله / السلام عليكم clean; mix −14.0 LUFS, TP −1.0 dB; parakeet transcribes every English line; full-size stills at +0.2/0.4/0.6/0.8 s of the pose changes looked at (jalsa ↔ sujud ↔ standing eased, no overshoot; takbir → folded → reach so the arm never crosses the head); 1 fps contact sheet looked at. Relay: S3 audio URL refused by the relay allowlist again; fetched from resource2.heygen.ai.",
+   "version": "v1 (kit v2; new kit props OpenBook, DarkWord)"
   }
  ]
 }

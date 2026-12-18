@@ -1093,3 +1093,28 @@ export const Thread: React.FC<{x0: number; y0: number; x1: number; y1: number; p
     </g>
   );
 };
+
+
+// =====================================================================================
+// B23 props (18 Dec 2026): flat, inked, simple.
+// =====================================================================================
+// an open book, no writing on it (reading, recitation); x, y = centre of the spine
+export const OpenBook: React.FC<{x: number; y: number; s?: number; o?: number; rot?: number; glow?: number; ink?: string}> = ({x, y, s = 1, o = 1, rot = 0, glow = 0, ink = C.ink}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o} strokeLinejoin="round" strokeLinecap="round">
+    {glow > 0 && <circle r={95} fill={C.sun} opacity={0.5 * glow} />}
+    <path d="M0 -28 Q -30 -42 -66 -36 L -66 30 Q -30 24 0 38 Z" fill={C.white} stroke={ink} strokeWidth={6} />
+    <path d="M0 -28 Q 30 -42 66 -36 L 66 30 Q 30 24 0 38 Z" fill={C.white} stroke={ink} strokeWidth={6} />
+    <path d="M-66 30 Q -30 24 0 38 Q 30 24 66 30 L 66 40 Q 30 34 0 48 Q -30 34 -66 40 Z" fill={C.acc} stroke={ink} strokeWidth={5} />
+    {[-14, 0, 14].map((dy, i) => <g key={i}><path d={`M-54 ${dy - 6} Q -30 ${dy - 12} -12 ${dy - 2}`} stroke={ink} strokeWidth={4} fill="none" opacity={0.45} />
+      <path d={`M12 ${dy - 2} Q 30 ${dy - 12} 54 ${dy - 6}`} stroke={ink} strokeWidth={4} fill="none" opacity={0.45} /></g>)}
+  </g>
+);
+// a dark, jagged speech bubble (a hurtful or false word); x, y = centre
+export const DarkWord: React.FC<{x: number; y: number; r?: number; o?: number; s?: number; kind?: 'lie' | 'whisper'}> = ({x, y, r = 56, o = 1, s = 1, kind = 'lie'}) => o <= 0.001 || s <= 0 ? null : (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o} strokeLinecap="round" strokeLinejoin="round">
+    <path d={`M${-r} ${-r * 0.55} Q ${-r} ${-r * 0.8} ${-r * 0.75} ${-r * 0.8} L ${r * 0.75} ${-r * 0.8} Q ${r} ${-r * 0.8} ${r} ${-r * 0.55} L ${r} ${r * 0.35} Q ${r} ${r * 0.6} ${r * 0.75} ${r * 0.6} L ${-r * 0.2} ${r * 0.6} L ${-r * 0.55} ${r} L ${-r * 0.5} ${r * 0.6} L ${-r * 0.75} ${r * 0.6} Q ${-r} ${r * 0.6} ${-r} ${r * 0.35} Z`}
+      fill="#4a4540" stroke={C.ink} strokeWidth={5} />
+    {kind === 'lie' && <path d={`M${-r * 0.6} ${-r * 0.1} L ${-r * 0.3} ${-r * 0.4} L 0 ${-r * 0.05} L ${r * 0.3} ${-r * 0.4} L ${r * 0.6} ${-r * 0.1}`} stroke={C.white} strokeWidth={7} fill="none" />}
+    {kind === 'whisper' && [-0.45, 0, 0.45].map((f, i) => <circle key={i} cx={f * r} cy={-r * 0.12} r={r * 0.1} fill={C.white} />)}
+  </g>
+);

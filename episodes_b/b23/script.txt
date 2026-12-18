@@ -1,0 +1,27 @@
+Track B · 23 · السَّلَامُ عَلَيْكُمْ after the prayer (peace in the gaze, the word and the deed) — sprint-v2 build (GROWTH SPRINT, research/learnings.md). 18 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt). Duration 59.1 s (125 spoken words; this take is slower than B22's, so it runs past the 40–50 s target).
+Source: My Prayer, Ch.11 "Peace in the Gaze, the Word and the Deed", printed p.54 (whole section). B17 told p.52–53 and gave p.54 one line each; B23 goes deeper on p.54.
+  Not used: "not to make disagreement a justification for injustice", "glorification", "wounding", "consume another person's right" (cut for length). No hadith, no verse.
+Phrase Arabic: trackb/phrases.json "taslim" only (all four words in line 1, the first two in the callback). No verse window; the music is silent under each spoken salam.
+Hook (GROWTH SPRINT rule 3; 3 subject-first options in hooks_options.txt): a small story taken from the book's sentence on prostration. hookscore 61.2, logged only, not rewritten.
+Last line (sendable, said and shown large; answers the hook): "Humble before Allah in sujud. Never rise arrogant toward His creation." (p.54)
+ASR: whisper-ar on src and the final mix: "السلام عليكم ورحمة الله", "السلام عليكم". parakeet on the mix: every line ("leave" heard as "live" twice; the take says "leave").
+Audio: MUSIC=ambient, moods dawn → gold → dawn → dusk → gold → dawn → dusk → dawn → night → gold → dawn; footsteps on both walks. Mix −14.0 LUFS, true peak −1.0 dBFS.
+
+0  Humble in sujud before Allah. Then he rises, looking down on people.                 | متواضعٌ في السجود بين يدي الله. ثم يقوم ناظرًا إلى الناس باستعلاء.
+1  Prayer ends with peace: As-salamu ʿalaykum wa rahmatullah.                         | تنتهي الصلاةُ بالسلام: (the phrase, large, word by word)
+2  That peace leaves with you. First, in your eyes.                                   | وهذا السلامُ يخرجُ معك. أولًا، في عينيك.
+3  No pride. No contempt. They stood as servants of Allah too.                        | لا كِبْر. لا احتقار. فقد وقفوا هم أيضًا عبيدًا لله.
+4  Then your tongue. It has just passed through takbir, Qur'an and supplication.      | ثم لسانُك. لقد مرَّ للتوِّ بالتكبير والقرآن والدعاء.
+5  Let it leave further from lying and backbiting, nearer to truth and mercy.          | فليخرج أبعدَ عن الكذب والغيبة، وأقربَ إلى الصدق والرحمة.
+6  Then your hands. Raised in takbir, they don't reach for what's unlawful.           | ثم يداك. رُفعتا بالتكبير، فلا تمتدّان إلى الحرام.
+7  Folded in humility, they don't wrong the weak.                                     | وُضعتا في خشوع، فلا تظلمان الضعيف.
+8  Next prayer, mean your salam. Your tongue carries it beyond the prayer.            | في صلاتك القادمة، اقصد سلامك. فلسانُك يحمله إلى ما بعد الصلاة.
+9  As-salamu ʿalaykum. Peace in your look, your words, your hands.                    | (the phrase, large) سلامٌ في نظرتك، وكلامك، ويديك.
+10 LAST LINE: Humble before Allah in sujud. Never rise arrogant toward His creation.          | متواضعٌ لله في السجود. فلا تقُم متكبّرًا على خلقه.
+11 One phrase from your prayer, every day.                                            | كلَّ يوم، عبارةٌ من صلاتك.
+firstComment question: In Chapter 11 of My Prayer, the salam goes with you in three places: your look, your words, your hands. Which is hardest to keep? One word below.
+Captions: humanize → detect → caption.py, 3 rounds: ig 73.6 REVIEW, fb 73.8 PASS, tt 71.6 REVIEW, yt 73.8 PASS; first comments 88.5 PASS; caption.py READY (ig). IG/TT 487–490 characters; FB/YT 526–527 with the required tracked link.
+DM reflection: is-prayer-separate-from-the-rest-of-life (My Prayer; prayer reaching into the rest of life); no approved reflection on the salam yet.
+Zernio: IG+FB 6b24cf8812796c45d309c785 (trackb-b23), TikTok+YouTube 6b24cf978ca2ef860786592c (trackb-b23-tt-yt), both 18 Dec 23:15 SGT.
+Comment-to-DM: IG 6b24cfa5b2d6f7c9fe541d73, FB 6b24cfa5bbefb1fb98d6fd15 (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
