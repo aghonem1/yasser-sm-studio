@@ -65,7 +65,11 @@ Keep reading
 
 ## More reflections
 
-My Prayer · 17 Dec 2026 ·
+Hold Firmly · 19 Dec 2026 ·
+### Can we disagree and still be brothers?
+
+Hold Firmly’s sixth chapter says brotherhood is not a reward for agreeing with us; it is a bond that faith creates, and disagreement must be kept from breaking it.
+Read the reflection · My Prayer · 17 Dec 2026 ·
 ### Is worship only what happens in the mosque?
 
 In al-Fatihah, remembering the Master of the Day of Judgement turns the one praying from speaking about Allah to speaking to Him, and the promise that follows reaches far beyond the prayer mat.
@@ -73,10 +77,6 @@ Read the reflection · The Evil I · 16 Dec 2026 ·
 ### Must we be perfect before we turn to Allah?
 
 The Evil I’s fifth chapter finds one of the soul’s heaviest veils in quiet self-admiration, and says the road to Allah begins not with perfection but with honesty.
-Read the reflection · Hold Firmly · 15 Dec 2026 ·
-### What happens when desire guides religion?
-
-Hold Firmly’s fifth chapter says division begins not with different minds but with hearts that let personal desire become the guide.
 Read the reflection ·
 
 Watch and follow
