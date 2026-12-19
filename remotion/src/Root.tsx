@@ -38,6 +38,7 @@ import {B01, TOTAL as TB01} from './trackb/B01_AllahuAkbar';
 import {Q01, TOTAL as TQ01} from './quiz/Q01';
 import {Q02, TOTAL as TQ02} from './quiz/Q02';
 import {Q03, TOTAL as TQ03} from './quiz/Q03';
+import {Q04, TOTAL as TQ04} from './quiz/Q04';
 import {L01, TOTAL as TL01} from './list/L01';
 import {L02, TOTAL as TL02} from './list/L02';
 import {L03, TOTAL as TL03} from './list/L03';
@@ -102,6 +103,7 @@ export const Root: React.FC = () => (<>
   <Composition id="q01" component={withQA(Q01)} durationInFrames={Math.round(TQ01 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="q02" component={withQA(Q02)} durationInFrames={Math.round(TQ02 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="q03" component={withQA(Q03)} durationInFrames={Math.round(TQ03 * FPS)} fps={FPS} width={1080} height={1920} />
+  <Composition id="q04" component={withQA(Q04)} durationInFrames={Math.round(TQ04 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l01" component={withQA(L01)} durationInFrames={Math.round(TL01 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l02" component={withQA(L02)} durationInFrames={Math.round(TL02 * FPS)} fps={FPS} width={1080} height={1920} />
   <Composition id="l03" component={withQA(L03)} durationInFrames={Math.round(TL03 * FPS)} fps={FPS} width={1080} height={1920} />

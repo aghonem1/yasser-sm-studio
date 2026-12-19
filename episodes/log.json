@@ -2127,6 +2127,38 @@
    ],
    "check": "qa_layout b23 0.5: PASS (after the last fixes and on the rendered build); frame 0 no text, figure going down into sujud from frame 0; the taslim from phrases.json enters with the voice at 7.6 s; no verse read; music −240 dB in both spoken-salam windows (7.59–10.36, 42.82–44.78 s), whooshes only; whisper-ar: السلام عليكم ورحمة الله / السلام عليكم clean; mix −14.0 LUFS, TP −1.0 dB; parakeet transcribes every English line; full-size stills at +0.2/0.4/0.6/0.8 s of the pose changes looked at (jalsa ↔ sujud ↔ standing eased, no overshoot; takbir → folded → reach so the arm never crosses the head); 1 fps contact sheet looked at. Relay: S3 audio URL refused by the relay allowlist again; fetched from resource2.heygen.ai.",
    "version": "v1 (kit v2; new kit props OpenBook, DarkWord)"
+  },
+  {
+   "track": "quiz",
+   "id": "q04",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "scheduled_for": "2026-12-19T20:00+08:00",
+   "duration_s": 62.0,
+   "questions": [
+    "al-falah = true flourishing (C)",
+    "17:70 honoured the children of Adam (A)",
+    "1:5 You alone we ask for help (D)",
+    "16:90 justice and kindness (B)",
+    "17:15 until We had sent a messenger (C)"
+   ],
+   "bonus": "first verse of Al-Isra names two mosques → al-Masjid al-Haram and al-Masjid al-Aqsa (17:1)",
+   "last_bonus_revealed": "q03: 31 (55:13 to 55:77)",
+   "zernio_post_id": "6b25ede50d4df0199d958845",
+   "zernio_post_id_tt_yt": "6b25edf10d4df0199d958884",
+   "dm_automation_ids": [
+    "6b25edfb0d925ff9cdc33024",
+    "6b25edfcc6d0b169bb489303"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-al-fatihah-a-recitation-or-a-conversation/ (My Prayer; closest to Q3, 1:5)",
+   "files": [
+    "2026-12-19_one-word-challenge-04_9x16_v1.mp4",
+    "2026-12-19_one-word-challenge-04_9x16_v1_cover.jpg"
+   ],
+   "test": "growth-sprint opening on the quiz (same as q03; spec open=sprint)",
+   "check": "qa_layout q04 0.5: PASS, no warnings (first run failed UNDER-IG-BUTTONS on the end-card follow line at 58-61.5 s; shortened to 'Follow for daily prayer phrases'). Full-size stills of intro, cover (0.6 s), each question's reveal and explanation, end card looked at; Q1 reworded to avoid an orphan line; Q2 explanation reworded so 'God-given' no longer breaks across lines. Review sheet every 3 s at 270 px looked at.",
+   "captions": "humanize → detect, 3 rounds: PASS ig 76.2, fb 77.0, tt 77.1, yt 76.3; caption.py READY ig/tt, fb/yt REVIEW only for the runbook-required tracked link; first comment 74.0 REVIEW (bonus + READ, same as q03)",
+   "loudness": "-14.2 LUFS integrated, true peak -1.5 dBFS (no voice, no verse audio)"
   }
  ]
 }

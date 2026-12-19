@@ -1,0 +1,84 @@
+{
+  "id": "q04",
+  "date": "2026-12-19",
+  "title": "THE ONE WORD CHALLENGE",
+  "episode": 4,
+  "open": "sprint",
+  "questions": [
+    {
+      "q": "In the adhan: Hayya 'ala al-falah. What does al-falah mean?",
+      "ar": "حَيَّ عَلَى الْفَلَاحِ",
+      "options": [
+        "Rest and comfort",
+        "Ease and wealth",
+        "True flourishing",
+        "Peace and quiet"
+      ],
+      "correct": 2,
+      "explain": "More than comfort, more than reward: a sound life here, and a good end.",
+      "source": "My Prayer, Ch.1 'Come to Prayer; Come to Flourishing' p.20 (the book's English of the phrase: 'Come to true flourishing'; falah = more than comfort, more than reward; a sound life here and a good end); Track B 18 (13 Dec); Arabic trackb/phrases.json falah. The Arabic phrase on screen does not give the English answer away."
+    },
+    {
+      "q": "Finish 17:70: \"We have certainly honoured…\"",
+      "ar": "وَلَقَدۡ كَرَّمۡنَا",
+      "options": [
+        "The children of Adam",
+        "The believers",
+        "The prophets",
+        "The scholars"
+      ],
+      "correct": 0,
+      "explain": "Not one race, nation or faith. Every human being is honoured by God.",
+      "source": "The Mirror, Ch.3 'Human Dignity Comes Before Our Labels' p.26 (17:70 in the book's English: 'We have certainly honoured the children of Adam.'; 'The verse does not say that God honoured only one race, nation or religious community.'); One Word 26 karramna (14 Dec); Saheeh International 17:70 'And We have certainly honored the children of Adam' (quran-json quran_en). Arabic 17:70 words 0-1 via quran/verse.py (sources agree) + quran/display.py"
+    },
+    {
+      "q": "In al-Fatihah (1:5): \"You alone we worship, and You alone we…\"",
+      "ar": "إِيَّاكَ نَعۡبُدُ",
+      "options": [
+        "Thank and praise",
+        "Fear and love",
+        "Obey in all things",
+        "Ask for help"
+      ],
+      "correct": 3,
+      "explain": "Mind wandered in prayer? This line turns the heart back to Him.",
+      "source": "My Prayer, Ch.2 'Answering the Call - Intention and Response' p.22-23; Track B 21 niyyah (16 Dec: 'You alone we worship, and You alone we ask for help.'); Saheeh International 1:5 'It is You we worship and You we ask for help' (quran-json quran_en). Arabic 1:5 words 0-1 via quran/verse.py (sources agree) + quran/display.py; the answer word (nasta'in) is not shown."
+    },
+    {
+      "q": "Finish 16:90: \"Surely, God commands justice and…\"",
+      "ar": "إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ",
+      "options": [
+        "Patience",
+        "Kindness",
+        "Obedience",
+        "Gratitude"
+      ],
+      "correct": 1,
+      "explain": "Justice returns a greeting. Kindness returns it with something better.",
+      "source": "The Mirror, Ch.4 'Beyond Fairness' p.35-36 (16:90 in the book's English: 'Surely, God commands justice and kindness.'; 'We act justly when we return a greeting. We act kindly when we return it with something better.'); One Word 25 al-'adl (13 Dec). Distractors checked against the whole verse (it commands justice, ihsan and giving to relatives; none of patience, obedience, gratitude). Arabic 16:90 words 0-3 via quran/verse.py (sources agree) + quran/display.py"
+    },
+    {
+      "q": "Finish 17:15: \"We would never punish until We had sent a…\"",
+      "ar": "وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ",
+      "options": [
+        "Warning sign",
+        "Holy book",
+        "Messenger",
+        "Second chance"
+      ],
+      "correct": 2,
+      "explain": "Responsibility follows clear communication. First ask: what reached them?",
+      "source": "The Mirror, Ch.1 'The Difference Between Ignorance and Rejection' p.9-10 (17:15 in the book's English: 'We would never punish until We had sent a messenger.'; 'responsibility follows clear communication'); One Word 24 rasul (12 Dec); Saheeh International 17:15 '...never would We punish until We sent a messenger'. Arabic 17:15 words 15-18 via quran/verse.py (sources agree) + quran/display.py; the answer word (rasulan) is not shown."
+    }
+  ],
+  "bonus": {
+    "q": "The first verse of Surah Al-Isra names two mosques. Which two?",
+    "answer": "al-Masjid al-Haram and al-Masjid al-Aqsa (17:1)",
+    "source": "General knowledge, checked: 17:1 words 6-10 ٱلۡمَسۡجِدِ ٱلۡحَرَامِ إِلَى ٱلۡمَسۡجِدِ ٱلۡأَقۡصَا via quran/verse.py (sources agree); Saheeh International 17:1 'from al-Masjid al-Haram to al-Masjid al-Aqsa'; surah 17 = Al-Isra (quran-json transliteration, 'The Night Journey'). Ties to Q2 (17:70) and Q5 (17:15), both from Al-Isra. Factual only, no political framing."
+  },
+  "end": {
+    "score": "COMMENT YOUR SCORE",
+    "share": "Send this to a friend who'd get 5/5",
+    "follow": "Follow for daily prayer phrases"
+  }
+}
