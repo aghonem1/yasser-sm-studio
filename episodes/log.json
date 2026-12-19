@@ -2159,6 +2159,42 @@
    "check": "qa_layout q04 0.5: PASS, no warnings (first run failed UNDER-IG-BUTTONS on the end-card follow line at 58-61.5 s; shortened to 'Follow for daily prayer phrases'). Full-size stills of intro, cover (0.6 s), each question's reveal and explanation, end card looked at; Q1 reworded to avoid an orphan line; Q2 explanation reworded so 'God-given' no longer breaks across lines. Review sheet every 3 s at 270 px looked at.",
    "captions": "humanize → detect, 3 rounds: PASS ig 76.2, fb 77.0, tt 77.1, yt 76.3; caption.py READY ig/tt, fb/yt REVIEW only for the runbook-required tracked link; first comment 74.0 REVIEW (bonus + READ, same as q03)",
    "loudness": "-14.2 LUFS integrated, true peak -1.5 dBFS (no voice, no verse audio)"
+  },
+  {
+   "track": "B",
+   "id": "b24",
+   "n": 24,
+   "word": "إِيَّاكَ نَعۡبُدُ (between two prayers: the promise)",
+   "slug": "iyyaka-promise",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "book": "My Prayer, Ch.11 'Between Two Prayers: Carry the Light', p.56",
+   "verses": [
+    "1:5"
+   ],
+   "duration_s": 45.3,
+   "hook": "He gave his word at noon. His prayer had already named it.",
+   "hook_type": "subject-first: a small story (the promise, p.56)",
+   "hook_score": 52.4,
+   "test": "sprint-v2",
+   "music": "ambient-v2",
+   "end_question": "My Prayer, p.56, asks where the connection breaks: between what you said and what you did. Which slips first for you, words or deeds? One word below.",
+   "last_line": "Keeping your word is part of worship.",
+   "qa": "pass",
+   "zernio_post_id": "6b262043dbc8c1f94b153638",
+   "zernio_post_id_tt_yt": "6b262053c464d028b3f77f8b",
+   "dm_automation_ids": [
+    "6b2620644bf0044f4445da08",
+    "6b262065603100e5065566af"
+   ],
+   "dm_reflection": "https://yasserfares.com/reflections/is-worship-only-what-happens-in-the-mosque/",
+   "scheduled_for": "2026-12-19T23:15+08:00",
+   "files": [
+    "2026-12-19_my-prayer_phrase-24-iyyaka-promise_9x16_v1.mp4",
+    "2026-12-19_my-prayer_phrase-24-iyyaka-promise_9x16_v1_cover.jpg"
+   ],
+   "check": "qa_layout b24 0.5: PASS, no warnings; full-size stills at +0.2/0.4/0.6/0.8 s into 12 pose changes; 1 fps contact sheet looked at; music −240 dB in the three 1:5 windows",
+   "loudness": "-14.0 LUFS integrated, true peak -1.0 dBFS"
   }
  ]
 }

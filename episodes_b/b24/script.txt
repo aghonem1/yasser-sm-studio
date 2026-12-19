@@ -1,0 +1,28 @@
+Track B · 24 · إِيَّاكَ نَعۡبُدُ between two prayers (the promise) — sprint-v2 build (GROWTH SPRINT, research/learnings.md). 19 Dec 2026 SGT.
+HeyGen: Yasser clone 2c1e0005b48c4690a322867cea82a58f, one generation, withTimestamps (voice_input.txt; url.txt = the CDN form; the S3-signed URL was not fetched by the relay, same as B23). Duration 45.3 s (114 spoken words).
+Source: My Prayer, Ch.11 "Between Two Prayers: Carry the Light", printed p.56 (the promise; the aim; provision for the road; "Where did the connection break between what I said and what I did?"; return to prayer).
+  Not used: the decision, success, failure, being wronged (rows B25, B29, B30 and a later row); p.57 (family, colleagues).
+Qur'an: 1:5 words 0–1 via `python3 quran/verse.py 1:5 0 1 --save 1:5` (sources agree): إِيَّاكَ نَعۡبُدُ. VERSE windows (no music, whooshes only): line 1 whole, "You alone we worship" in line 5, the verse in line 9; music.wav peak −240 dB in all three.
+Hook (GROWTH SPRINT rule 3; 3 subject-first options in hooks_options.txt): a small story, 12 words. hookscore 52.4, logged only, not rewritten.
+Last line (sendable, said and shown large; the book's "keeping faith is part of worship"): "Keeping your word is part of worship."
+ASR: whisper-ar hears "إياك نابد" (drops the ʿayn) on src, as B06 documented for the same phrase (a re-take transcribed the same, so it is the recogniser); on the final mix the line-9 phrase reads "إيه كنعبود". parakeet on the mix: every line (line 4 "spent" and line 9's English confirmed on isolated windows).
+Audio: MUSIC=ambient, moods gold → dawn → gold → dusk → night → gold → dawn → gold; footsteps on all three walks. Mix −14.0 LUFS, true peak −1.0 dBFS.
+QA: qa_layout b24 0.5 PASS (no warnings); full-size stills at +0.2/0.4/0.6/0.8 s into 12 pose changes looked at; 1 fps contact sheet looked at. Fixes after the first stills: hook hand-out keeps the walking legs, A moved to 740 so the thread reads, the road glow fades instead of shrinking (stray dot), bubbles and sack enlarged.
+
+0  He gave his word at noon. His prayer had already named it.             | أعطى كلمتَه عند الظهر. وكانت صلاتُه قد سمّتها من قبل.
+1  Iyyaka na'budu. You alone we worship.                                    | إِيَّاكَ نَعۡبُدُ (verse.py)
+2  Prayer isn't meant to keep you on the mat all day.                       | ليست الغايةُ أن تبقى على سجّادة الصلاة طوال اليوم.
+3  Something of it should stay in your heart.                               | بل أن يبقى شيءٌ منها في قلبك.
+4  Prayer is provision for the road, spent between two prayers.            | الصلاةُ زادٌ للطريق، يُنفَق بين صلاتين.
+5  When you make a promise, remember: You alone we worship.                 | إذا وعدتَ وعدًا، فتذكّر: إِيَّاكَ نَعۡبُدُ
+6  If your prayer hasn't changed your conduct yet, don't despair.           | وإن لم تُغيّر صلاتُك شيئًا من سلوكك بعد، فلا تيأس.
+7  Ask honestly: where did it break, between what I said and what I did?   | اسأل بصدق: أين انقطعت الصلة بين ما قلتُ وما فعلتُ؟
+8  Then return to prayer. Say it again, and mean it.                        | ثم عُد إلى الصلاة. قُلها من جديد، واقصِدها.
+9  Iyyaka na'budu. Even in a promise made at noon.                          | إِيَّاكَ نَعۡبُدُ. حتى في وعدٍ قطعتَه عند الظهر.
+10 LAST LINE: Keeping your word is part of worship.                         | الوفاءُ بالكلمة جزءٌ من العبادة.
+11 One phrase from your prayer, every day.                                  | كلَّ يوم، عبارةٌ من صلاتك.
+firstComment question: My Prayer, p.56, asks where the connection breaks: between what you said and what you did. Which slips first for you, words or deeds? One word below.
+Captions: humanize → detect → caption.py, 3 rounds: ig 59.4 REVIEW, fb/yt ~58 REVIEW, tt ~57 REVIEW (no FLAGGED; weakest signal burstiness); caption.py READY (ig). IG 496, TT 499 characters; FB/YT 542–543 with the required tracked link. First comments 75.5 PASS.
+DM reflection: is-worship-only-what-happens-in-the-mosque (My Prayer, "You alone we worship", worship beyond the prayer mat); no approved reflection on p.56 yet.
+Zernio: IG+FB 6b262043dbc8c1f94b153638 (trackb-b24), TikTok+YouTube 6b262053c464d028b3f77f8b (trackb-b24-tt-yt), both 19 Dec 23:15 SGT.
+Comment-to-DM: IG 6b2620644bf0044f4445da08, FB 6b262065603100e5065566af (read back: bound to the IG+FB post, exact READ/اقرأ/اقرا, active).
